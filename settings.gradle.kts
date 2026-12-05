@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Senioren Beheerder"
+rootProject.name = "Seniorenlauncher Nanny"
 include(":app")
  

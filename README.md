@@ -4,75 +4,94 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 15+](https://img.shields.io/badge/Android-15%2B-green.svg)](https://developer.android.com)
 
-Een krachtige, moderne Android-applicatie ontworpen voor mantelzorgers om de veiligheid en het toestelgebruik van senioren op afstand te beheren via een robuust SMS-commandosysteem.
+**🌐 Language / Язык / Taal:** **English** · [Русский](README_RU.md) · [Nederlands](README_NL.md)
 
-**100% Gratis & Open Source – Geen trackers, geen abonnementen, gewoon pure rust voor de familie.**
+A powerful, modern Android application designed for caregivers to remotely manage the safety and device usage of seniors through a robust SMS command system.
 
----
-
-## ⚠️ Belangrijke Informatie: Het Ecosysteem
-
-Deze app is de **Seniorenlauncher Nanny-app** (voor de mantelzorger) en maakt deel uit van een ecosysteem. Deze app werkt **uitsluitend** in combinatie met de **Senioren Launcher** app die op het toestel van de senior geïnstalleerd moet zijn.
-
-*   **Seniorenlauncher Nanny** (deze repo): Voor de mantelzorger om commando's te sturen en de status te bekijken.
-*   **Senioren Launcher**: De vereenvoudigde interface voor de senior die de commando's ontvangt en uitvoert.
-    *   👉 **Download/Bekijk de Senioren Launcher hier:** [https://github.com/cma58/senioren-launcher.git](https://github.com/cma58/senioren-launcher.git)
+**100% Free & Open Source – No trackers, no subscriptions, just pure peace of mind for the family.**
 
 ---
 
-## ✨ Nieuw in Versie 1.1
+## ⚠️ Important: The Ecosystem
 
-*   **Modern Material 3 Design**: Een volledige visuele update met een professionele interface, geoptimaliseerd voor de nieuwste Android toestellen.
-*   **Intelligente Setup Flow**: Gebruikers worden direct bij de eerste start begeleid bij machtigingen en configuratie.
-*   **Data Persistentie**: Instellingen worden veilig lokaal opgeslagen.
-*   **Live Dashboard**: Direct overzicht van batterij, netwerk en volume.
-*   **Locatie Integratie**: Interactieve OpenStreetMap (OSM) weergave met directe focus.
+This app is the **Seniorenlauncher Nanny app** (for the caregiver) and is part of an ecosystem. It works **only** together with the **Senioren Launcher** app, which must be installed on the senior's phone.
 
-## 🌟 Werkende Functionaliteiten (100%)
+*   **Seniorenlauncher Nanny** (this repo): For the caregiver, to send commands and view the status.
+*   **Senioren Launcher**: The simplified interface for the senior, which receives and executes the commands.
+    *   👉 **Download/view the Senioren Launcher here:** [https://github.com/cma58/senioren-launcher.git](https://github.com/cma58/senioren-launcher.git)
 
-- **Dashboard**: Real-time statusoverzicht van het toestel van de senior.
-- **Setup-Wizard**: Snelle configuratie van machtigingen en telefoonnummer.
-- **Locatie Opvragen**: Directe weergave van de GPS-positie op de kaart (`#WAAR`).
-- **Snelle Interactie**: Directe knoppen voor "Bel mij terug" en "Zoek toestel (Roepen)".
-- **Afstandsbediening**:
-    - Zaklamp bediening (Aan/Uit/Knipperen).
-    - Tekstberichten direct op het scherm van de senior tonen.
-    - Volledige status synchronisatie met één druk op de knop.
+---
 
-## 📜 Geteste Commando's
+## ✨ New in Version 1.1
 
-| Commando | Actie |
+*   **Modern Material 3 Design**: A complete visual update with a professional interface, optimized for the latest Android devices.
+*   **Smart Setup Flow**: Users are guided through permissions and configuration right at first launch.
+*   **Data Persistence**: Settings are stored securely on the device.
+*   **Live Dashboard**: Instant overview of battery, network and volume.
+*   **Location Integration**: Interactive OpenStreetMap (OSM) view with direct focus.
+
+## 🌟 Working Features (100%)
+
+- **Dashboard**: Real-time status overview of the senior's phone.
+- **Setup Wizard**: Quick configuration of permissions and phone number.
+- **Location Request**: Instant display of the GPS position on the map (`#WAAR`).
+- **Quick Interaction**: Direct buttons for "Call me back" and "Find device (Ring)".
+- **Remote Control**:
+    - Flashlight control (On/Off/Blink).
+    - Show text messages directly on the senior's screen.
+    - Full status synchronization with a single tap.
+
+## 📜 Tested Commands
+
+| Command | Action |
 | :--- | :--- |
-| `#WAAR` | Toont de actuele GPS-positie op de kaart |
-| `#STATUS` | Update batterij, volume en netwerkgegevens |
-| `#BEL_TERUG` | Laat de senior automatisch naar u bellen |
-| `LAUN_ZOEK` | Activeert een luid geluidssignaal op het toestel |
-| `#LAMP ON/OFF` | Schakelt de zaklamp op afstand aan of uit |
-| `#BERICHT [tekst]` | Toont een pop-up bericht op het scherm van de senior |
+| `#WAAR` | Shows the current GPS position on the map |
+| `#STATUS` | Updates battery, volume and network information |
+| `#BEL_TERUG` | Makes the senior's phone call you back automatically |
+| `LAUN_ZOEK` | Plays a loud sound signal on the device |
+| `#LAMP ON/OFF` | Turns the flashlight on or off remotely |
+| `#BERICHT [text]` | Shows a pop-up message on the senior's screen |
 
-## 🛠️ Gebruikte Technieken
+## 🛠️ Technologies Used
 
-- **Jetpack Compose**: Voor een snelle en vloeiende gebruikerservaring.
-- **Material 3**: Volgens de modernste Google design-standaarden.
-- **SharedPreferences**: Voor veilige lokale opslag.
-- **Osmdroid**: Privacy-vriendelijke kaarten zonder Google-tracking.
+- **Jetpack Compose**: For a fast and smooth user experience.
+- **Material 3**: Following Google's latest design standards.
+- **SharedPreferences**: For secure local storage.
+- **Osmdroid**: Privacy-friendly maps without Google tracking.
 
-## 🚀 Aan de slag
+## 🚀 Getting Started
 
-1.  **Installatie Senior**: Installeer de [Senioren Launcher](https://github.com/cma58/senioren-launcher.git) op het toestel van de senior.
-2.  **Installatie Seniorenlauncher Nanny**: Installeer deze app op uw eigen toestel.
-3.  **Machtigingen**: Geef toegang tot SMS en Telefoon-status bij de eerste start.
-4.  **Configuratie**: Voer het nummer van de senior in via de wizard.
+1.  **Senior's installation**: Install the [Senioren Launcher](https://github.com/cma58/senioren-launcher.git) on the senior's phone.
+2.  **Seniorenlauncher Nanny installation**: Install this app on your own phone.
+3.  **Permissions**: Grant access to SMS and phone state at first launch.
+4.  **Configuration**: Enter the senior's phone number in the wizard.
 
 ---
 
-## ❤️ Ondersteun dit project
+## ℹ️ About
 
-Seniorenlauncher Nanny is en blijft **100% gratis en open source**. Wij geloven dat veiligheid voor ouderen een recht is, geen luxe.
+**Seniorenlauncher Nanny** is the caregiver companion to the [Senioren Launcher](https://github.com/cma58/senioren-launcher). Together they let family members and caregivers look after an elderly relative from a distance: checking the phone's status, locating it, ringing it or sending a message, all over plain SMS, with no internet connection, account or cloud service required.
 
-Vindt u de app nuttig? Overweeg dan een kleine donatie om de verdere ontwikkeling te steunen. Elke bijdrage wordt enorm gewaardeerd!
+- **Purpose:** Give caregivers peace of mind while letting seniors keep a simple, familiar phone.
+- **Privacy:** All communication goes directly between the two phones by SMS. No servers, no analytics, no trackers.
+- **License:** [GNU GPL-3.0](LICENSE). You are free to use, study, modify and share it.
+- **Source code:** [github.com/yhurynovich/senioren-launcher-nanny](https://github.com/yhurynovich/senioren-launcher-nanny)
+- **Bugs & ideas:** Please open an [issue](https://github.com/yhurynovich/senioren-launcher-nanny/issues) on GitHub.
+- **Authors:** The Senioren Launcher contributors.
+
+## 🌐 Other languages
+- 🇷🇺 **[README_RU.md](README_RU.md)**: Русская версия
+- 🇳🇱 **[README_NL.md](README_NL.md)**: Nederlandse versie
+
+---
+
+## ❤️ Support this project
+
+Seniorenlauncher Nanny is and will always remain **100% free and open source**. We believe safety for the elderly is a right, not a luxury.
+
+Do you find the app useful? Please consider a small donation to support further development. Every contribution is greatly appreciated!
 
 [![Donate via PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=for-the-badge&logo=paypal)](https://www.paypal.com/ncp/payment/U42MC9YY623QA)
 
 ---
-*Ontwikkeld met zorg voor maximale rust en veiligheid voor zowel de senior als de verzorger.*
+*Developed with care for maximum peace of mind and safety for both the senior and the caregiver.*

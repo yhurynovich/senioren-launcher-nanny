@@ -12,9 +12,9 @@ Een krachtige, moderne Android-applicatie ontworpen voor mantelzorgers om de vei
 
 ## ⚠️ Belangrijke Informatie: Het Ecosysteem
 
-Deze app is de **Beheerder-app** (voor de mantelzorger) en maakt deel uit van een ecosysteem. Deze app werkt **uitsluitend** in combinatie met de **Senioren Launcher** app die op het toestel van de senior geïnstalleerd moet zijn.
+Deze app is de **Seniorenlauncher Nanny-app** (voor de mantelzorger) en maakt deel uit van een ecosysteem. Deze app werkt **uitsluitend** in combinatie met de **Senioren Launcher** app die op het toestel van de senior geïnstalleerd moet zijn.
 
-*   **Beheerder App** (deze repo): Voor de mantelzorger om commando's te sturen en de status te bekijken.
+*   **Seniorenlauncher Nanny** (deze repo): Voor de mantelzorger om commando's te sturen en de status te bekijken.
 *   **Senioren Launcher**: De vereenvoudigde interface voor de senior die de commando's ontvangt en uitvoert.
     *   👉 **Download/Bekijk de Senioren Launcher hier:** [https://github.com/cma58/senioren-launcher.git](https://github.com/cma58/senioren-launcher.git)
 
@@ -60,7 +60,7 @@ Deze app is de **Beheerder-app** (voor de mantelzorger) en maakt deel uit van ee
 ## 🚀 Aan de slag
 
 1.  **Installatie Senior**: Installeer de [Senioren Launcher](https://github.com/cma58/senioren-launcher.git) op het toestel van de senior.
-2.  **Installatie Beheerder**: Installeer deze app op uw eigen toestel.
+2.  **Installatie Seniorenlauncher Nanny**: Installeer deze app op uw eigen toestel.
 3.  **Machtigingen**: Geef toegang tot SMS en Telefoon-status bij de eerste start.
 4.  **Configuratie**: Voer het nummer van de senior in via de wizard.
 

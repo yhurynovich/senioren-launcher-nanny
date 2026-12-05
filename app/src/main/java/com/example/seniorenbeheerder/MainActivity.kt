@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val context = LocalContext.current
             LaunchedEffect(Unit) {
-                Configuration.getInstance().userAgentValue = "SeniorenlauncherNanny/1.0"
+                Configuration.getInstance().userAgentValue = "SeniorenLauncherNanny/1.0"
                 Configuration.getInstance().load(context, context.getSharedPreferences("osmdroid", Context.MODE_PRIVATE))
             }
             SeniorenBeheerderTheme {
@@ -140,7 +140,7 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     Text(
-                        "Welkom bij Seniorenlauncher Nanny. Wij hechten grote waarde aan uw privacy en die van de senior.",
+                        "Welkom bij Senioren Launcher Nanny. Wij hechten grote waarde aan uw privacy en die van de senior.",
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(8.dp))

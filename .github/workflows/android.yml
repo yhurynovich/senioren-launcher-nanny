@@ -52,7 +52,7 @@ jobs:
       uses: softprops/action-gh-release@v2
       with:
         tag_name: release-${{ steps.date.outputs.date }}
-        name: Seniorenlauncher Nanny - Build ${{ steps.date.outputs.date }}
+        name: Senioren Launcher Nanny - Build ${{ steps.date.outputs.date }}
         body: |
           ### 🚀 Nieuwe Build Status
 

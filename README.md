@@ -1,4 +1,4 @@
-# Seniorenlauncher Nanny 🛡️
+# Senioren Launcher Nanny 🛡️
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/yhurynovich/senioren-launcher-nanny)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
@@ -14,9 +14,9 @@ A powerful, modern Android application designed for caregivers to remotely manag
 
 ## ⚠️ Important: The Ecosystem
 
-This app is the **Seniorenlauncher Nanny app** (for the caregiver) and is part of an ecosystem. It works **only** together with the **Senioren Launcher** app, which must be installed on the senior's phone.
+This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part of an ecosystem. It works **only** together with the **Senioren Launcher** app, which must be installed on the senior's phone.
 
-*   **Seniorenlauncher Nanny** (this repo): For the caregiver, to send commands and view the status.
+*   **Senioren Launcher Nanny** (this repo): For the caregiver, to send commands and view the status.
 *   **Senioren Launcher**: The simplified interface for the senior, which receives and executes the commands.
     *   👉 **Download/view the Senioren Launcher here:** [https://github.com/cma58/senioren-launcher.git](https://github.com/cma58/senioren-launcher.git)
 
@@ -62,7 +62,7 @@ This app is the **Seniorenlauncher Nanny app** (for the caregiver) and is part o
 ## 🚀 Getting Started
 
 1.  **Senior's installation**: Install the [Senioren Launcher](https://github.com/cma58/senioren-launcher.git) on the senior's phone.
-2.  **Seniorenlauncher Nanny installation**: Install this app on your own phone.
+2.  **Senioren Launcher Nanny installation**: Install this app on your own phone.
 3.  **Permissions**: Grant access to SMS and phone state at first launch.
 4.  **Configuration**: Enter the senior's phone number in the wizard.
 
@@ -70,7 +70,7 @@ This app is the **Seniorenlauncher Nanny app** (for the caregiver) and is part o
 
 ## ℹ️ About
 
-**Seniorenlauncher Nanny** is the caregiver companion to the [Senioren Launcher](https://github.com/cma58/senioren-launcher). Together they let family members and caregivers look after an elderly relative from a distance: checking the phone's status, locating it, ringing it or sending a message, all over plain SMS, with no internet connection, account or cloud service required.
+**Senioren Launcher Nanny** is the caregiver companion to the [Senioren Launcher](https://github.com/cma58/senioren-launcher). Together they let family members and caregivers look after an elderly relative from a distance: checking the phone's status, locating it, ringing it or sending a message, all over plain SMS, with no internet connection, account or cloud service required.
 
 - **Purpose:** Give caregivers peace of mind while letting seniors keep a simple, familiar phone.
 - **Privacy:** All communication goes directly between the two phones by SMS. No servers, no analytics, no trackers.
@@ -87,7 +87,7 @@ This app is the **Seniorenlauncher Nanny app** (for the caregiver) and is part o
 
 ## ❤️ Support this project
 
-Seniorenlauncher Nanny is and will always remain **100% free and open source**. We believe safety for the elderly is a right, not a luxury.
+Senioren Launcher Nanny is and will always remain **100% free and open source**. We believe safety for the elderly is a right, not a luxury.
 
 Do you find the app useful? Please consider a small donation to support further development. Every contribution is greatly appreciated!
 

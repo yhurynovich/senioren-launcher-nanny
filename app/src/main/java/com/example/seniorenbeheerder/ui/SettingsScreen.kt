@@ -1,5 +1,7 @@
 package com.example.seniorenbeheerder.ui
 
+import com.example.seniorenbeheerder.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -50,10 +52,10 @@ fun SettingsContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        Text("Toestel Instellingen", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.device_settings), style = MaterialTheme.typography.headlineMedium)
 
         // Volume Sliders
-        SettingsCard(title = "Volume Beltoon", icon = Icons.Default.VolumeUp) {
+        SettingsCard(title = stringResource(R.string.ringtone_volume), icon = Icons.Default.VolumeUp) {
             Slider(
                 value = localVolume,
                 onValueChange = { localVolume = it },
@@ -64,7 +66,7 @@ fun SettingsContent(
             Text("${localVolume.roundToInt()}/15", modifier = Modifier.align(Alignment.End))
         }
 
-        SettingsCard(title = "Media Volume", icon = Icons.Default.MusicNote) {
+        SettingsCard(title = stringResource(R.string.media_volume), icon = Icons.Default.MusicNote) {
             Slider(
                 value = localMediaVolume,
                 onValueChange = { localMediaVolume = it },
@@ -75,7 +77,7 @@ fun SettingsContent(
             Text("${localMediaVolume.roundToInt()}/10", modifier = Modifier.align(Alignment.End))
         }
 
-        SettingsCard(title = "Helderheid", icon = Icons.Default.BrightnessMedium) {
+        SettingsCard(title = stringResource(R.string.brightness), icon = Icons.Default.BrightnessMedium) {
             Slider(
                 value = localBrightness,
                 onValueChange = { localBrightness = it },
@@ -102,16 +104,16 @@ fun SettingsContent(
                 )
                 HorizontalDivider()
                 ToggleRow(
-                    label = "Stille Modus",
+                    label = stringResource(R.string.silent_mode),
                     checked = state.isSilentMode,
                     onCheckedChange = { onSendCommand("#STIL ${if (it) "ON" else "OFF"}") }
                 )
             }
         }
 
-        Text("UI & Weergave", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.ui_display), style = MaterialTheme.typography.titleMedium)
         
-        SettingsCard(title = "Tekstgrootte", icon = Icons.Default.TextFormat) {
+        SettingsCard(title = stringResource(R.string.text_size), icon = Icons.Default.TextFormat) {
             Slider(
                 value = localTextSize,
                 onValueChange = { localTextSize = it },
@@ -119,36 +121,36 @@ fun SettingsContent(
                 valueRange = 1f..5f,
                 steps = 3
             )
-            val labels = listOf("Klein", "Normaal", "Groot", "Extra Groot", "Enorm")
+            val labels = listOf(stringResource(R.string.text_size_small), stringResource(R.string.text_size_normal), stringResource(R.string.text_size_large), stringResource(R.string.text_size_extra_large), stringResource(R.string.text_size_huge))
             Text(labels[localTextSize.roundToInt() - 1], modifier = Modifier.align(Alignment.End))
         }
 
-        SettingsCard(title = "Scherm Timeout", icon = Icons.Default.Timer) {
+        SettingsCard(title = stringResource(R.string.screen_timeout), icon = Icons.Default.Timer) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("1", "2", "5", "MAX").forEach { min ->
                     OutlinedButton(
                         onClick = { onSendCommand("#SCHERM_TIJD $min") },
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("${min}m")
+                        Text(if (min == "MAX") stringResource(R.string.timeout_max) else stringResource(R.string.minutes_short, min))
                     }
                 }
             }
         }
 
-        Text("App Management", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.app_management), style = MaterialTheme.typography.titleMedium)
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { showOpenAppDialog = true }, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.OpenInNew, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("App Openen")
+                    Text(stringResource(R.string.open_app))
                 }
                 Button(onClick = { onSendCommand("#APP_LIJST") }, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.List, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("App Lijst")
+                    Text(stringResource(R.string.app_list))
                 }
             }
             Button(
@@ -158,17 +160,17 @@ fun SettingsContent(
             ) {
                 Icon(Icons.Default.NotificationsOff, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text("Notificaties opschonen")
+                Text(stringResource(R.string.clear_notifications))
             }
         }
 
-        Text("Systeem & Beveiliging", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.system_security), style = MaterialTheme.typography.titleMedium)
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { showPinDialog = true }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Default.Lock, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text("PIN Code wijzigen")
+                Text(stringResource(R.string.change_pin))
             }
             
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -179,7 +181,7 @@ fun SettingsContent(
                 ) {
                     Icon(Icons.Default.SystemUpdate, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
-                    Text("Check Update")
+                    Text(stringResource(R.string.check_update))
                 }
                 Button(
                     onClick = { onSendCommand("#RESTART") },
@@ -188,7 +190,7 @@ fun SettingsContent(
                 ) {
                     Icon(Icons.Default.RestartAlt, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
-                    Text("Herstart App")
+                    Text(stringResource(R.string.restart_app))
                 }
             }
         }
@@ -197,13 +199,13 @@ fun SettingsContent(
     if (showPinDialog) {
         AlertDialog(
             onDismissRequest = { showPinDialog = false },
-            title = { Text("PIN wijzigen") },
+            title = { Text(stringResource(R.string.pin_dialog_title)) },
             text = {
                 OutlinedTextField(
                     value = pinInput,
                     onValueChange = { if (it.length <= 4) pinInput = it },
-                    label = { Text("Nieuwe 4-cijferige PIN") },
-                    placeholder = { Text("Bijv: 1234") }
+                    label = { Text(stringResource(R.string.new_pin)) },
+                    placeholder = { Text(stringResource(R.string.pin_hint)) }
                 )
             },
             confirmButton = {
@@ -212,12 +214,12 @@ fun SettingsContent(
                     showPinDialog = false
                     pinInput = ""
                 }) {
-                    Text("Opslaan")
+                    Text(stringResource(R.string.save))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showPinDialog = false }) {
-                    Text("Annuleren")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -226,13 +228,13 @@ fun SettingsContent(
     if (showOpenAppDialog) {
         AlertDialog(
             onDismissRequest = { showOpenAppDialog = false },
-            title = { Text("App openen op afstand") },
+            title = { Text(stringResource(R.string.open_app_title)) },
             text = {
                 OutlinedTextField(
                     value = appNameInput,
                     onValueChange = { appNameInput = it },
-                    label = { Text("Naam van de app") },
-                    placeholder = { Text("Bijv: Photos of Camera") }
+                    label = { Text(stringResource(R.string.app_name_label)) },
+                    placeholder = { Text(stringResource(R.string.app_name_hint)) }
                 )
             },
             confirmButton = {
@@ -241,12 +243,12 @@ fun SettingsContent(
                     showOpenAppDialog = false
                     appNameInput = ""
                 }) {
-                    Text("Open")
+                    Text(stringResource(R.string.open))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showOpenAppDialog = false }) {
-                    Text("Annuleren")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )

@@ -1,5 +1,7 @@
 package com.example.seniorenbeheerder.ui
 
+import com.example.seniorenbeheerder.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -76,12 +78,12 @@ fun DashboardContent(
             ) {
                 Column {
                     Text(
-                        "Beheer van Senior",
+                        stringResource(R.string.dashboard_managing),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = if (state.phoneNumber.isBlank()) "Niet ingesteld" else state.phoneNumber,
+                        text = if (state.phoneNumber.isBlank()) stringResource(R.string.not_set) else state.phoneNumber,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -94,7 +96,7 @@ fun DashboardContent(
                             contentColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
-                        Icon(Icons.Default.Edit, contentDescription = "Bewerken")
+                        Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit))
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(
@@ -103,7 +105,7 @@ fun DashboardContent(
                     ) {
                         Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Sync")
+                        Text(stringResource(R.string.sync))
                     }
                 }
             }
@@ -125,22 +127,22 @@ fun DashboardContent(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             StatusCard(
-                "Batterij",
+                stringResource(R.string.battery),
                 "${state.batteryLevel}%",
                 if (state.batteryLevel > 20) Icons.Outlined.BatteryFull else Icons.Outlined.BatteryAlert,
                 if (state.batteryLevel > 20) MaterialTheme.colorScheme.primary else Color.Red,
                 Modifier.weight(1f)
             )
             StatusCard(
-                "Netwerk",
-                "Signaal",
+                stringResource(R.string.network),
+                stringResource(R.string.signal),
                 Icons.Outlined.NetworkCheck,
                 MaterialTheme.colorScheme.secondary,
                 Modifier.weight(1f),
                 onClick = { onSendCommand("#NETWERK") }
             )
             StatusCard(
-                "Volume",
+                stringResource(R.string.volume),
                 "${state.volumeLevel}/15",
                 Icons.Outlined.VolumeUp,
                 MaterialTheme.colorScheme.tertiary,
@@ -149,7 +151,7 @@ fun DashboardContent(
         }
 
         // Section: Location
-        SectionHeader("Locatie & Veiligheid")
+        SectionHeader(stringResource(R.string.section_location))
         
         if (state.latitude != null && state.longitude != null) {
             val geoPoint = GeoPoint(state.latitude, state.longitude)
@@ -173,7 +175,7 @@ fun DashboardContent(
                                 val marker = Marker(this)
                                 marker.position = geoPoint
                                 marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-                                marker.title = "Locatie Senior"
+                                marker.title = context.getString(R.string.senior_location)
                                 overlays.add(marker)
 
                                 setOnTouchListener { v, _ ->
@@ -200,25 +202,25 @@ fun DashboardContent(
                         tonalElevation = 4.dp
                     ) {
                         IconButton(onClick = { onHandleIncomingSms("Locatie: ") }) {
-                            Icon(Icons.Default.Close, contentDescription = "Sluiten", modifier = Modifier.size(20.dp))
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close), modifier = Modifier.size(20.dp))
                         }
                     }
                 }
             }
         } else {
             OutlinedActionTile(
-                title = "Locatie Opvragen",
-                subtitle = "Vraag de huidige GPS positie op",
+                title = stringResource(R.string.request_location),
+                subtitle = stringResource(R.string.request_location_desc),
                 icon = Icons.Outlined.LocationOn,
                 onClick = { onSendCommand("#WAAR") }
             )
         }
 
         // Quick Actions
-        SectionHeader("Directe Interactie")
+        SectionHeader(stringResource(R.string.section_interaction))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ModernActionButton(
-                text = "Roepen",
+                text = stringResource(R.string.ring),
                 icon = Icons.Outlined.NotificationsActive,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -226,7 +228,7 @@ fun DashboardContent(
                 onClick = { onSendCommand("LAUN_ZOEK") }
             )
             ModernActionButton(
-                text = "Bel mij",
+                text = stringResource(R.string.call_me),
                 icon = Icons.Outlined.Call,
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -242,19 +244,19 @@ fun DashboardContent(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text("Hulpmiddelen", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.tools), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Text("Zaklamp", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.flashlight), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                     
                     Row {
                         FilledTonalIconButton(onClick = { onSendCommand("#LAMP ON") }) {
-                            Icon(Icons.Default.FlashlightOn, contentDescription = "Aan")
+                            Icon(Icons.Default.FlashlightOn, contentDescription = stringResource(R.string.on))
                         }
                         Spacer(Modifier.width(4.dp))
                         FilledTonalIconButton(onClick = { onSendCommand("#LAMP OFF") }) {
-                            Icon(Icons.Default.FlashlightOff, contentDescription = "Uit")
+                            Icon(Icons.Default.FlashlightOff, contentDescription = stringResource(R.string.off))
                         }
                     }
                 }
@@ -262,19 +264,19 @@ fun DashboardContent(
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Bericht op scherm", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.screen_message), style = MaterialTheme.typography.bodyMedium)
                     OutlinedTextField(
                         value = popupMessage,
                         onValueChange = { popupMessage = it },
                         modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("Typ een bericht voor de senior...") },
+                        placeholder = { Text(stringResource(R.string.screen_message_hint)) },
                         shape = RoundedCornerShape(12.dp),
                         trailingIcon = {
                             IconButton(onClick = { 
                                 onSendCommand("#BERICHT $popupMessage")
                                 popupMessage = ""
                             }) {
-                                Icon(Icons.Default.Send, contentDescription = "Verstuur", tint = MaterialTheme.colorScheme.primary)
+                                Icon(Icons.Default.Send, contentDescription = stringResource(R.string.send), tint = MaterialTheme.colorScheme.primary)
                             }
                         }
                     )
@@ -289,12 +291,12 @@ fun DashboardContent(
     if (showPhoneDialog) {
         AlertDialog(
             onDismissRequest = { showPhoneDialog = false },
-            title = { Text("Instellen telefoonnummer") },
+            title = { Text(stringResource(R.string.phone_dialog_title)) },
             text = {
                 OutlinedTextField(
                     value = phoneNumberInput,
                     onValueChange = { phoneNumberInput = it },
-                    label = { Text("Telefoonnummer Senior") },
+                    label = { Text(stringResource(R.string.senior_phone_number)) },
                     shape = RoundedCornerShape(12.dp)
                 )
             },
@@ -303,12 +305,12 @@ fun DashboardContent(
                     onUpdatePhoneNumber(phoneNumberInput)
                     showPhoneDialog = false
                 }) {
-                    Text("Opslaan")
+                    Text(stringResource(R.string.save))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showPhoneDialog = false }) {
-                    Text("Annuleren")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )

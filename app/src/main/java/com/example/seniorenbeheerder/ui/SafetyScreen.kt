@@ -1,5 +1,7 @@
 package com.example.seniorenbeheerder.ui
 
+import com.example.seniorenbeheerder.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -45,17 +47,17 @@ fun SafetyContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        Text("Veiligheid & Beveiliging", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.safety_title), style = MaterialTheme.typography.headlineMedium)
 
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ToggleRow(
-                    label = "Anti-Scam Modus",
+                    label = stringResource(R.string.anti_scam),
                     checked = state.antiScamEnabled,
                     onCheckedChange = { onSendCommand("#VEILIG ${if (it) "ON" else "OFF"}") }
                 )
                 Text(
-                    "Blokkeert automatisch oproepen van onbekende nummers die niet in de contactenlijst staan.",
+                    stringResource(R.string.anti_scam_desc),
                     style = MaterialTheme.typography.bodySmall
                 )
                 
@@ -65,7 +67,7 @@ fun SafetyContent(
                 ) {
                     Icon(Icons.Default.Block, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Specifiek nummer blokkeren")
+                    Text(stringResource(R.string.block_specific))
                 }
             }
         }
@@ -73,18 +75,18 @@ fun SafetyContent(
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ToggleRow(
-                    label = "Instellingen Vergrendelen",
+                    label = stringResource(R.string.lock_settings),
                     checked = state.settingsLocked,
                     onCheckedChange = { onSendCommand("#SLOT ${if (it) "ON" else "OFF"}") }
                 )
                 Text(
-                    "Voorkomt dat de senior per ongeluk belangrijke systeeminstellingen wijzigt.",
+                    stringResource(R.string.lock_settings_desc),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
         }
 
-        Text("Hulp & Welzijn op afstand", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.remote_help), style = MaterialTheme.typography.titleMedium)
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
@@ -93,7 +95,7 @@ fun SafetyContent(
             ) {
                 Icon(Icons.Default.CheckCircle, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text("Vraag: 'Gaat het?'")
+                Text(stringResource(R.string.ask_ok))
             }
             Button(
                 onClick = { onSendCommand("#SPEAKER") },
@@ -101,11 +103,11 @@ fun SafetyContent(
             ) {
                 Icon(Icons.Default.VolumeUp, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text("Forceer Luidspreker")
+                Text(stringResource(R.string.force_speaker))
             }
         }
 
-        Text("Diagnose & Systeem", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.diagnostics), style = MaterialTheme.typography.titleMedium)
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
@@ -114,7 +116,7 @@ fun SafetyContent(
             ) {
                 Icon(Icons.Default.Shield, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text("Privacy Status")
+                Text(stringResource(R.string.privacy_status))
             }
             Button(
                 onClick = { onSendCommand("#INFO_PLUS") },
@@ -122,7 +124,7 @@ fun SafetyContent(
             ) {
                 Icon(Icons.Default.Info, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text("Info Plus")
+                Text(stringResource(R.string.info_plus))
             }
         }
 
@@ -133,17 +135,17 @@ fun SafetyContent(
         ) {
             Icon(Icons.Default.Call, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text("Details laatste oproep")
+            Text(stringResource(R.string.last_call_details))
         }
 
         // Weergave van resultaten
         state.privacyReport?.let { report ->
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Privacy Rapport:", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.privacy_report), style = MaterialTheme.typography.titleSmall)
                     Text(report, style = MaterialTheme.typography.bodyMedium)
                     TextButton(onClick = { onHandleIncomingSms("Privacy Status: ") }, modifier = Modifier.align(Alignment.End)) {
-                        Text("Sluiten")
+                        Text(stringResource(R.string.close))
                     }
                 }
             }
@@ -152,10 +154,10 @@ fun SafetyContent(
         state.systemInfo?.let { info ->
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Systeem Informatie:", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.system_info), style = MaterialTheme.typography.titleSmall)
                     Text(info, style = MaterialTheme.typography.bodyMedium)
                     TextButton(onClick = { onHandleIncomingSms("Info: ") }, modifier = Modifier.align(Alignment.End)) {
-                        Text("Sluiten")
+                        Text(stringResource(R.string.close))
                     }
                 }
             }
@@ -171,15 +173,15 @@ fun SafetyContent(
         ) {
             Icon(Icons.Default.Warning, contentDescription = null, modifier = Modifier.size(32.dp))
             Spacer(Modifier.width(12.dp))
-            Text("FORCEER SOS NU", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.force_sos), style = MaterialTheme.typography.headlineSmall)
         }
     }
 
     if (showSosDialog) {
         AlertDialog(
             onDismissRequest = { showSosDialog = false },
-            title = { Text("Bevestig SOS") },
-            text = { Text("Weet u zeker dat u de SOS-modus op afstand wilt activeren? Dit zal noodcontacten waarschuwen en de sirene activeren.") },
+            title = { Text(stringResource(R.string.sos_confirm_title)) },
+            text = { Text(stringResource(R.string.sos_confirm_text)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -188,12 +190,12 @@ fun SafetyContent(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("JA, ACTIVEER")
+                    Text(stringResource(R.string.sos_confirm_yes))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showSosDialog = false }) {
-                    Text("Annuleren")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -202,13 +204,13 @@ fun SafetyContent(
     if (showBlockDialog) {
         AlertDialog(
             onDismissRequest = { showBlockDialog = false },
-            title = { Text("Nummer blokkeren") },
+            title = { Text(stringResource(R.string.block_number_title)) },
             text = {
                 OutlinedTextField(
                     value = blockNumberInput,
                     onValueChange = { blockNumberInput = it },
-                    label = { Text("Telefoonnummer") },
-                    placeholder = { Text("Bijv: 0484123456") }
+                    label = { Text(stringResource(R.string.phone_number)) },
+                    placeholder = { Text(stringResource(R.string.block_number_hint)) }
                 )
             },
             confirmButton = {
@@ -217,12 +219,12 @@ fun SafetyContent(
                     showBlockDialog = false
                     blockNumberInput = ""
                 }) {
-                    Text("Blokkeer")
+                    Text(stringResource(R.string.block))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showBlockDialog = false }) {
-                    Text("Annuleren")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )

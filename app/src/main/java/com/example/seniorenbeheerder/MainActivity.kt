@@ -1,5 +1,7 @@
 package com.example.seniorenbeheerder
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -89,6 +91,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun SetupHandler(viewModel: SeniorenViewModel) {
     val context = LocalContext.current
+    val permissionsEssentialMsg = stringResource(R.string.permissions_essential)
+    val invalidNumberMsg = stringResource(R.string.invalid_number)
     var showPrivacyDialog by remember { mutableStateOf(!viewModel.state.isPrivacyAccepted) }
     var showPermissionDialog by remember { mutableStateOf(false) }
     var showPhoneSetupDialog by remember { mutableStateOf(false) }
@@ -111,7 +115,7 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
     ) { permissions ->
         val allGranted = permissions.values.all { it }
         if (!allGranted) {
-            Toast.makeText(context, "Machtigingen zijn essentieel voor de werking van de app.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, permissionsEssentialMsg, Toast.LENGTH_LONG).show()
         }
         // Check phone number after permissions
         if (viewModel.state.phoneNumber.isEmpty()) {
@@ -136,18 +140,18 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
     if (showPrivacyDialog) {
         AlertDialog(
             onDismissRequest = { },
-            title = { Text("Privacy & GDPR", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.privacy_title), fontWeight = FontWeight.Bold) },
             text = {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     Text(
-                        "Welkom bij Senioren Launcher Nanny. Wij hechten grote waarde aan uw privacy en die van de senior.",
+                        stringResource(R.string.privacy_welcome),
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text("1. Gegevens: Wij verzamelen GEEN gegevens op externe servers. Alle data (telefoonnummers, locaties) blijft lokaal op uw toestel.")
-                    Text("2. SMS: De app gebruikt SMS om commando's te sturen. Er kunnen kosten verbonden zijn aan het verzenden van SMS-berichten via uw provider.")
-                    Text("3. Locatie: Locatiegegevens worden alleen opgevraagd wanneer u daarom vraagt en worden direct op uw kaart getoond via Osmdroid (privacy-vriendelijk).")
-                    Text("4. Rechten: U kunt uw gegevens op elk moment wissen door de app-gegevens te wissen in de instellingen.")
+                    Text(stringResource(R.string.privacy_point_data))
+                    Text(stringResource(R.string.privacy_point_sms))
+                    Text(stringResource(R.string.privacy_point_location))
+                    Text(stringResource(R.string.privacy_point_rights))
                 }
             },
             confirmButton = {
@@ -155,7 +159,7 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
                     viewModel.acceptPrivacy()
                     showPrivacyDialog = false
                 }) {
-                    Text("Ik ga akkoord")
+                    Text(stringResource(R.string.privacy_accept))
                 }
             }
         )
@@ -164,14 +168,14 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
     if (showPermissionDialog) {
         AlertDialog(
             onDismissRequest = { },
-            title = { Text("Machtigingen Nodig", fontWeight = FontWeight.Bold) },
-            text = { Text("Voor een goede werking heeft deze app toegang nodig tot SMS (lezen/verzenden) en meldingen. Dit is nodig om de senior op afstand te beheren.") },
+            title = { Text(stringResource(R.string.permissions_title), fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.permissions_text)) },
             confirmButton = {
                 Button(onClick = {
                     launcher.launch(requiredPermissions.toTypedArray())
                     showPermissionDialog = false
                 }) {
-                    Text("Machtigingen Geven")
+                    Text(stringResource(R.string.permissions_grant))
                 }
             }
         )
@@ -181,15 +185,15 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
         var tempNumber by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { /* Don't dismiss without action */ },
-            title = { Text("Telefoonnummer Instellen", fontWeight = FontWeight.Bold) },
+            title = { Text(stringResource(R.string.phone_setup_title), fontWeight = FontWeight.Bold) },
             text = {
                 Column {
-                    Text("Voer het telefoonnummer in van de senior die u wilt beheren.")
+                    Text(stringResource(R.string.phone_setup_text))
                     Spacer(modifier = Modifier.height(16.dp))
                     OutlinedTextField(
                         value = tempNumber,
                         onValueChange = { tempNumber = it },
-                        label = { Text("Telefoonnummer") },
+                        label = { Text(stringResource(R.string.phone_number)) },
                         placeholder = { Text("+316...") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                         singleLine = true,
@@ -204,11 +208,11 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
                             viewModel.updatePhoneNumber(tempNumber)
                             showPhoneSetupDialog = false
                         } else {
-                            Toast.makeText(context, "Voer een geldig nummer in", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, invalidNumberMsg, Toast.LENGTH_SHORT).show()
                         }
                     }
                 ) {
-                    Text("Opslaan")
+                    Text(stringResource(R.string.save))
                 }
             }
         )
@@ -249,8 +253,8 @@ fun SeniorenBeheerderApp(viewModel: SeniorenViewModel) {
                     NavigationBarItem(
                         selected = currentDestination == destination,
                         onClick = { currentDestination = destination },
-                        icon = { Icon(destination.icon, contentDescription = destination.label) },
-                        label = { Text(destination.label) }
+                        icon = { Icon(destination.icon, contentDescription = stringResource(destination.label)) },
+                        label = { Text(stringResource(destination.label)) }
                     )
                 }
             }
@@ -266,9 +270,9 @@ fun SeniorenBeheerderApp(viewModel: SeniorenViewModel) {
     }
 }
 
-enum class AppDestinations(val label: String, val icon: ImageVector) {
-    DASHBOARD("Dashboard", Icons.Default.Home),
-    ZORG("Zorg", Icons.Default.DateRange),
-    INSTELLINGEN("Instellingen", Icons.Default.Settings),
-    VEILIGHEID("Veiligheid", Icons.Default.Lock)
+enum class AppDestinations(@StringRes val label: Int, val icon: ImageVector) {
+    DASHBOARD(R.string.nav_dashboard, Icons.Default.Home),
+    ZORG(R.string.nav_care, Icons.Default.DateRange),
+    INSTELLINGEN(R.string.nav_settings, Icons.Default.Settings),
+    VEILIGHEID(R.string.nav_safety, Icons.Default.Lock)
 }

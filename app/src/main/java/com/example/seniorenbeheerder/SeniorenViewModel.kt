@@ -19,6 +19,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         private set
 
     private val smsSender = SmsSender(context)
+    private val res = context.resources
 
     fun acceptPrivacy() {
         state = state.copy(isPrivacyAccepted = true)
@@ -120,13 +121,13 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         // 6. Netwerk Status
         if (cleanBody.startsWith("Netwerk:") || cleanBody.contains("Provider:")) {
             Log.d("SeniorenViewModel", "Processing Network Status SMS")
-            newState = newState.copy(systemInfo = "Netwerk Status:\n$cleanBody")
+            newState = newState.copy(systemInfo = "${res.getString(R.string.network_status_header)}\n$cleanBody")
         }
 
         // 7. Oproep Details
         if (cleanBody.startsWith("Oproep:") || cleanBody.contains("Laatste oproep:")) {
             Log.d("SeniorenViewModel", "Processing Call Details SMS")
-            newState = newState.copy(systemInfo = "Oproep Details:\n$cleanBody")
+            newState = newState.copy(systemInfo = "${res.getString(R.string.call_details_header)}\n$cleanBody")
         }
 
         // 8. Lege Agenda meldingen

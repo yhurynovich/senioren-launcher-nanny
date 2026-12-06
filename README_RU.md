@@ -2,9 +2,9 @@
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/yhurynovich/senioren-launcher-nanny)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
-[![Android 15+](https://img.shields.io/badge/Android-15%2B-green.svg)](https://developer.android.com)
+[![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐 Language / Язык / Taal:** [English](README.md) · **Русский** · [Nederlands](README_NL.md)
+**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · **Русский**
 
 Мощное современное Android-приложение для тех, кто ухаживает за пожилыми людьми: оно позволяет удалённо следить за безопасностью пожилого человека и использованием его телефона с помощью надёжной системы команд по SMS или через Telegram.
 
@@ -21,14 +21,6 @@
     *   👉 **Скачать / посмотреть Senioren Launcher:** [https://github.com/yhurynovich/senioren-launcher-ru](https://github.com/yhurynovich/senioren-launcher-ru)
 
 ---
-
-## ✨ Новое в версии 1.1
-
-*   **Современный дизайн Material 3**: полностью обновлённый внешний вид с профессиональным интерфейсом, оптимизированный для новейших Android-устройств.
-*   **Умная первоначальная настройка**: при первом запуске приложение сразу проводит пользователя через выдачу разрешений и настройку.
-*   **Сохранение данных**: настройки надёжно хранятся на устройстве.
-*   **Живая панель**: мгновенный обзор заряда батареи, сети и громкости.
-*   **Интеграция с картой**: интерактивная карта OpenStreetMap (OSM) с автоматическим центрированием.
 
 ## 🌟 Работающие функции (100 %)
 
@@ -81,6 +73,7 @@ apiHash=ваш_api_hash
 - **Material 3**: в соответствии с актуальными стандартами дизайна Google.
 - **SharedPreferences**: для надёжного локального хранения.
 - **Osmdroid**: карты, уважающие приватность, без отслеживания Google.
+- **TDLib**: официальная библиотека Telegram, для канала Telegram.
 
 ## 🚀 Начало работы
 
@@ -104,8 +97,12 @@ apiHash=ваш_api_hash
 - **Авторы:** участники проекта Senioren Launcher.
 
 ## 🌐 Другие языки
-- 🇬🇧 **[README.md](README.md)** — English version
-- 🇳🇱 **[README_NL.md](README_NL.md)** — Nederlandse versie
+- [English](README.md)
+- [Nederlands](README_NL.md)
+- [Français](README_FR.md)
+- [Deutsch](README_DE.md)
+- [Türkçe](README_TR.md)
+- [العربية](README_AR.md)
 
 ---
 

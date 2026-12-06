@@ -2,9 +2,9 @@
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/yhurynovich/senioren-launcher-nanny)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
-[![Android 15+](https://img.shields.io/badge/Android-15%2B-green.svg)](https://developer.android.com)
+[![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐 Language / Язык / Taal:** **English** · [Русский](README_RU.md) · [Nederlands](README_NL.md)
+**🌐** **English** · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
 
 A powerful, modern Android application designed for caregivers to remotely manage the safety and device usage of seniors through a robust command system over SMS or Telegram.
 
@@ -21,14 +21,6 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
     *   👉 **Download/view the Senioren Launcher here:** [https://github.com/yhurynovich/senioren-launcher-ru](https://github.com/yhurynovich/senioren-launcher-ru)
 
 ---
-
-## ✨ New in Version 1.1
-
-*   **Modern Material 3 Design**: A complete visual update with a professional interface, optimized for the latest Android devices.
-*   **Smart Setup Flow**: Users are guided through permissions and configuration right at first launch.
-*   **Data Persistence**: Settings are stored securely on the device.
-*   **Live Dashboard**: Instant overview of battery, network and volume.
-*   **Location Integration**: Interactive OpenStreetMap (OSM) view with direct focus.
 
 ## 🌟 Working Features (100%)
 
@@ -81,6 +73,7 @@ Without that file the app builds normally and works over SMS only. The build dow
 - **Material 3**: Following Google's latest design standards.
 - **SharedPreferences**: For secure local storage.
 - **Osmdroid**: Privacy-friendly maps without Google tracking.
+- **TDLib**: Telegram's official library, for the Telegram channel.
 
 ## 🚀 Getting Started
 
@@ -104,8 +97,12 @@ Without that file the app builds normally and works over SMS only. The build dow
 - **Authors:** The Senioren Launcher contributors.
 
 ## 🌐 Other languages
-- 🇷🇺 **[README_RU.md](README_RU.md)**: Русская версия
-- 🇳🇱 **[README_NL.md](README_NL.md)**: Nederlandse versie
+- [Nederlands](README_NL.md)
+- [Français](README_FR.md)
+- [Deutsch](README_DE.md)
+- [Türkçe](README_TR.md)
+- [العربية](README_AR.md)
+- [Русский](README_RU.md)
 
 ---
 

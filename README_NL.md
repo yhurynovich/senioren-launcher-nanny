@@ -2,9 +2,9 @@
 
 [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=103)](https://github.com/yhurynovich/senioren-launcher-nanny)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
-[![Android 15+](https://img.shields.io/badge/Android-15%2B-green.svg)](https://developer.android.com)
+[![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐 Taal / Язык / Language:** [English](README.md) · [Русский](README_RU.md) · **Nederlands**
+**🌐** [English](README.md) · **Nederlands** · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
 
 Een krachtige, moderne Android-applicatie ontworpen voor mantelzorgers om de veiligheid en het toestelgebruik van senioren op afstand te beheren via een robuust commandosysteem per SMS of Telegram.
 
@@ -21,14 +21,6 @@ Deze app is de **Senioren Launcher Nanny-app** (voor de mantelzorger) en maakt d
     *   👉 **Download/Bekijk de Senioren Launcher hier:** [https://github.com/yhurynovich/senioren-launcher-ru](https://github.com/yhurynovich/senioren-launcher-ru)
 
 ---
-
-## ✨ Nieuw in Versie 1.1
-
-*   **Modern Material 3 Design**: Een volledige visuele update met een professionele interface, geoptimaliseerd voor de nieuwste Android toestellen.
-*   **Intelligente Setup Flow**: Gebruikers worden direct bij de eerste start begeleid bij machtigingen en configuratie.
-*   **Data Persistentie**: Instellingen worden veilig lokaal opgeslagen.
-*   **Live Dashboard**: Direct overzicht van batterij, netwerk en volume.
-*   **Locatie Integratie**: Interactieve OpenStreetMap (OSM) weergave met directe focus.
 
 ## 🌟 Werkende Functionaliteiten (100%)
 
@@ -81,6 +73,7 @@ Zonder dat bestand bouwt de app gewoon en werkt hij alleen per SMS. De build dow
 - **Material 3**: Volgens de modernste Google design-standaarden.
 - **SharedPreferences**: Voor veilige lokale opslag.
 - **Osmdroid**: Privacy-vriendelijke kaarten zonder Google-tracking.
+- **TDLib**: De officiële bibliotheek van Telegram, voor het Telegram-kanaal.
 
 ## 🚀 Aan de slag
 
@@ -104,8 +97,12 @@ Zonder dat bestand bouwt de app gewoon en werkt hij alleen per SMS. De build dow
 - **Auteurs:** De bijdragers van Senioren Launcher.
 
 ## 🌐 Andere talen
-- 🇬🇧 **[README.md](README.md)**: English version
-- 🇷🇺 **[README_RU.md](README_RU.md)**: Русская версия
+- [English](README.md)
+- [Français](README_FR.md)
+- [Deutsch](README_DE.md)
+- [Türkçe](README_TR.md)
+- [العربية](README_AR.md)
+- [Русский](README_RU.md)
 
 ---
 

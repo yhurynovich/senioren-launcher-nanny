@@ -156,4 +156,16 @@
     <string name="tg_pending">لا يزال Telegram يرسل الأمر…</string>
     <string name="privacy_point_telegram">5. Telegram (اختياري): يمكن أن تمر الأوامر أيضًا عبر حساب Telegram الخاص بك. تمر هذه الرسائل عبر خوادم Telegram، وتبقى جلسة Telegram على هذا الجهاز فقط.</string>
     <string name="rate_limited">تم إرسال %1$d أوامر خلال هذه الساعة بالفعل: هاتف المسن يتجاهل المزيد. حاول مرة أخرى لاحقًا.</string>
+    <string name="privacy_point_updates">6. التحديثات: يسأل التطبيق GitHub (github.com) مرة واحدة يوميًا عمّا إذا كان هناك إصدار أحدث. لا تُرسَل أي بيانات عنك أو عن المسنّ.</string>
+    <string name="update_channel">تحديثات التطبيق</string>
+    <string name="update_notif_title">الإصدار %1$s من Senioren Launcher Nanny متاح</string>
+    <string name="update_notif_text">اضغط لتنزيل الإصدار الجديد.</string>
+    <string name="update_card_title">إصدار التطبيق</string>
+    <string name="update_installed">المثبّت: %1$s</string>
+    <string name="update_checking">جارٍ التحقق…</string>
+    <string name="update_up_to_date">هذا هو أحدث إصدار.</string>
+    <string name="update_failed">تعذّر الوصول إلى GitHub. حاول مرة أخرى لاحقًا.</string>
+    <string name="update_available">الإصدار %1$s متاح.</string>
+    <string name="update_check">التحقق من وجود تحديثات</string>
+    <string name="update_download">تنزيل</string>
 </resources>

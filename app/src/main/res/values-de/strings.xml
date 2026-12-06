@@ -156,4 +156,16 @@
     <string name="tg_pending">Telegram sendet den Befehl noch…</string>
     <string name="privacy_point_telegram">5. Telegram (optional): Befehle können auch über Ihr eigenes Telegram-Konto gehen. Diese Nachrichten laufen über die Server von Telegram; Ihre Telegram-Sitzung bleibt nur auf diesem Gerät.</string>
     <string name="rate_limited">Schon %1$d Befehle in dieser Stunde: Das Telefon des Seniors ignoriert weitere. Versuchen Sie es später erneut.</string>
+    <string name="privacy_point_updates">6. Updates: Einmal am Tag fragt die App bei GitHub (github.com) nach, ob es eine neuere Version gibt. Dabei werden keine Daten über Sie oder den Senior gesendet.</string>
+    <string name="update_channel">App-Updates</string>
+    <string name="update_notif_title">Senioren Launcher Nanny %1$s ist verfügbar</string>
+    <string name="update_notif_text">Tippen, um die neue Version herunterzuladen.</string>
+    <string name="update_card_title">App-Version</string>
+    <string name="update_installed">Installiert: %1$s</string>
+    <string name="update_checking">Wird geprüft…</string>
+    <string name="update_up_to_date">Das ist die neueste Version.</string>
+    <string name="update_failed">GitHub nicht erreichbar. Bitte später erneut versuchen.</string>
+    <string name="update_available">Version %1$s ist verfügbar.</string>
+    <string name="update_check">Nach Updates suchen</string>
+    <string name="update_download">Herunterladen</string>
 </resources>

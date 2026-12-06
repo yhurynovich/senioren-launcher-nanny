@@ -159,4 +159,16 @@
     <string name="tg_pending">Telegram is het commando nog aan het versturen…</string>
     <string name="privacy_point_telegram">5. Telegram (optioneel): commando\'s kunnen ook via uw eigen Telegram-account gaan. Die berichten lopen via de servers van Telegram; uw Telegram-sessie blijft alleen op dit toestel.</string>
     <string name="rate_limited">Al %1$d commando\'s dit uur: de telefoon van de senior negeert er meer. Probeer het later opnieuw.</string>
+    <string name="privacy_point_updates">6. Updates: de app vraagt GitHub (github.com) één keer per dag of er een nieuwere versie is. Daarbij worden geen gegevens over u of de senior verstuurd.</string>
+    <string name="update_channel">App-updates</string>
+    <string name="update_notif_title">Senioren Launcher Nanny %1$s is beschikbaar</string>
+    <string name="update_notif_text">Tik om de nieuwe versie te downloaden.</string>
+    <string name="update_card_title">Appversie</string>
+    <string name="update_installed">Geïnstalleerd: %1$s</string>
+    <string name="update_checking">Controleren…</string>
+    <string name="update_up_to_date">Dit is de nieuwste versie.</string>
+    <string name="update_failed">GitHub niet bereikbaar. Probeer het later opnieuw.</string>
+    <string name="update_available">Versie %1$s is beschikbaar.</string>
+    <string name="update_check">Controleren op updates</string>
+    <string name="update_download">Downloaden</string>
 </resources>

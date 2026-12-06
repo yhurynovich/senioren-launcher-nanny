@@ -153,6 +153,7 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
                     Text(stringResource(R.string.privacy_point_location))
                     Text(stringResource(R.string.privacy_point_rights))
                     Text(stringResource(R.string.privacy_point_telegram))
+                    Text(stringResource(R.string.privacy_point_updates))
                 }
             },
             confirmButton = {

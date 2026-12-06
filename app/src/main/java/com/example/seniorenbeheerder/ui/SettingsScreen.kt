@@ -17,6 +17,7 @@ import kotlin.math.roundToInt
 
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.seniorenbeheerder.data.SeniorState
+import com.example.seniorenbeheerder.update.UpdateStatus
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
 
 @Composable
@@ -26,6 +27,8 @@ fun SettingsScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier) 
         onSendCommand = viewModel::sendCommand,
         onSavePin = viewModel::updatePin,
         onChannelChange = viewModel::updateChannel,
+        update = viewModel.updateStatus,
+        onCheckUpdate = viewModel::checkForUpdate,
         modifier = modifier
     )
 }
@@ -36,7 +39,9 @@ fun SettingsContent(
     onSendCommand: (String) -> Unit,
     modifier: Modifier = Modifier,
     onSavePin: (String) -> Unit = {},
-    onChannelChange: (com.example.seniorenbeheerder.data.Channel) -> Unit = {}
+    onChannelChange: (com.example.seniorenbeheerder.data.Channel) -> Unit = {},
+    update: UpdateStatus = UpdateStatus.Idle,
+    onCheckUpdate: () -> Unit = {}
 ) {
     var helperPin by remember(state.pin) { mutableStateOf(state.pin) }
     var localVolume by remember(state.volumeLevel) { mutableStateOf(state.volumeLevel.toFloat()) }
@@ -229,6 +234,8 @@ fun SettingsContent(
                 }
             }
         }
+
+        AppUpdateCard(update, onCheckUpdate)
     }
 
     if (showPinDialog) {
@@ -335,5 +342,39 @@ fun ToggleRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
     ) {
         Text(label, style = MaterialTheme.typography.bodyLarge)
         Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
+/** This app's own version, and whether GitHub has a newer one (with a link to its release page). */
+@Composable
+fun AppUpdateCard(update: UpdateStatus, onCheck: () -> Unit) {
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+    SettingsCard(title = stringResource(R.string.update_card_title), icon = Icons.Default.Info) {
+        Text(stringResource(R.string.update_installed, com.example.seniorenbeheerder.BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge)
+        when (update) {
+            UpdateStatus.Checking -> Text(stringResource(R.string.update_checking))
+            UpdateStatus.UpToDate -> Text(stringResource(R.string.update_up_to_date))
+            UpdateStatus.Failed -> Text(stringResource(R.string.update_failed), color = MaterialTheme.colorScheme.error)
+            is UpdateStatus.Available -> Text(
+                stringResource(R.string.update_available, update.release.version),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleSmall
+            )
+            UpdateStatus.Idle -> Unit
+        }
+        Spacer(Modifier.height(8.dp))
+        if (update is UpdateStatus.Available) {
+            Button(onClick = { uriHandler.openUri(update.release.pageUrl) }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Download, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.update_download))
+            }
+        } else {
+            OutlinedButton(onClick = onCheck, enabled = update != UpdateStatus.Checking, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Refresh, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.update_check))
+            }
+        }
     }
 }

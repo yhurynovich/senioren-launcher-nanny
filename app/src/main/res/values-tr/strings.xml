@@ -156,4 +156,16 @@
     <string name="tg_pending">Telegram komutu hâlâ gönderiyor…</string>
     <string name="privacy_point_telegram">5. Telegram (isteğe bağlı): komutlar kendi Telegram hesabınız üzerinden de gidebilir. Bu mesajlar Telegram sunucularından geçer; Telegram oturumunuz yalnızca bu cihazda kalır.</string>
     <string name="rate_limited">Bu saatte zaten %1$d komut gönderildi: yaşlı kişinin telefonu fazlasını yok sayar. Daha sonra tekrar deneyin.</string>
+    <string name="privacy_point_updates">6. Güncellemeler: uygulama günde bir kez GitHub\'a (github.com) daha yeni bir sürüm olup olmadığını sorar. Sizinle veya yaşlı kişiyle ilgili hiçbir veri gönderilmez.</string>
+    <string name="update_channel">Uygulama güncellemeleri</string>
+    <string name="update_notif_title">Senioren Launcher Nanny %1$s kullanılabilir</string>
+    <string name="update_notif_text">Yeni sürümü indirmek için dokunun.</string>
+    <string name="update_card_title">Uygulama sürümü</string>
+    <string name="update_installed">Yüklü: %1$s</string>
+    <string name="update_checking">Denetleniyor…</string>
+    <string name="update_up_to_date">Bu en son sürüm.</string>
+    <string name="update_failed">GitHub\'a ulaşılamadı. Daha sonra tekrar deneyin.</string>
+    <string name="update_available">%1$s sürümü kullanılabilir.</string>
+    <string name="update_check">Güncellemeleri denetle</string>
+    <string name="update_download">İndir</string>
 </resources>

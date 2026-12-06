@@ -14,6 +14,9 @@ import com.example.seniorenbeheerder.data.SeniorState
 import com.example.seniorenbeheerder.sms.SmsSender
 import com.example.seniorenbeheerder.telegram.NannyTelegram
 import com.example.seniorenbeheerder.telegram.TgSend
+import com.example.seniorenbeheerder.update.UpdateCheckWorker
+import com.example.seniorenbeheerder.update.UpdateChecker
+import com.example.seniorenbeheerder.update.UpdateStatus
 import kotlinx.coroutines.launch
 
 class SeniorenViewModel(context: Context) : ViewModel() {
@@ -34,6 +37,10 @@ class SeniorenViewModel(context: Context) : ViewModel() {
     private val smsSender = SmsSender(context)
     private val res = context.resources
 
+    /** Whether a newer Nanny is on GitHub (Settings shows it). */
+    var updateStatus by mutableStateOf<UpdateStatus>(UpdateStatus.Idle)
+        private set
+
     init {
         // Launcher replies over Telegram are the same texts as by SMS.
         NannyTelegram.onSeniorReply = { handleIncomingSms(it) }
@@ -41,11 +48,40 @@ class SeniorenViewModel(context: Context) : ViewModel() {
             NannyTelegram.start(appContext)
             NannyTelegram.setSeniorPhone(appContext, state.phoneNumber)
         }
+        if (state.isPrivacyAccepted) startUpdateChecks()
+    }
+
+    /** After the privacy notice (it mentions the GitHub check): one check now, then daily in the background. */
+    private fun startUpdateChecks() {
+        UpdateCheckWorker.schedule(appContext)
+        checkForUpdate()
+    }
+
+    /** Asks GitHub for a newer release; when there is one, the notification is shown too (once per version). */
+    fun checkForUpdate() {
+        if (updateStatus == UpdateStatus.Checking) return
+        updateStatus = UpdateStatus.Checking
+        viewModelScope.launch {
+            updateStatus = try {
+                val release = UpdateChecker.newerRelease()
+                if (release == null) {
+                    UpdateCheckWorker.cancel(appContext)
+                    UpdateStatus.UpToDate
+                } else {
+                    UpdateCheckWorker.notifyAvailable(appContext, release)
+                    UpdateStatus.Available(release)
+                }
+            } catch (e: Exception) {
+                Log.w("SeniorenViewModel", "update check failed", e)
+                UpdateStatus.Failed
+            }
+        }
     }
 
     fun acceptPrivacy() {
         state = state.copy(isPrivacyAccepted = true)
         prefs.edit().putBoolean("privacy_accepted", true).apply()
+        startUpdateChecks()
     }
 
     fun updatePhoneNumber(number: String) {

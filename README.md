@@ -18,7 +18,7 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
 
 *   **Senioren Launcher Nanny** (this repo): For the caregiver, to send commands and view the status.
 *   **Senioren Launcher**: The simplified interface for the senior, which receives and executes the commands.
-    *   👉 **Download/view the Senioren Launcher here:** [https://github.com/cma58/senioren-launcher.git](https://github.com/cma58/senioren-launcher.git)
+    *   👉 **Download/view the Senioren Launcher here:** [https://github.com/yhurynovich/senioren-launcher-ru](https://github.com/yhurynovich/senioren-launcher-ru)
 
 ---
 
@@ -61,7 +61,7 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
 
 ## 🚀 Getting Started
 
-1.  **Senior's installation**: Install the [Senioren Launcher](https://github.com/cma58/senioren-launcher.git) on the senior's phone.
+1.  **Senior's installation**: Install the [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru) on the senior's phone.
 2.  **Senioren Launcher Nanny installation**: Install this app on your own phone.
 3.  **Permissions**: Grant access to SMS and phone state at first launch.
 4.  **Configuration**: Enter the senior's phone number in the wizard.
@@ -70,7 +70,7 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
 
 ## ℹ️ About
 
-**Senioren Launcher Nanny** is the caregiver companion to the [Senioren Launcher](https://github.com/cma58/senioren-launcher). Together they let family members and caregivers look after an elderly relative from a distance: checking the phone's status, locating it, ringing it or sending a message, all over plain SMS, with no internet connection, account or cloud service required.
+**Senioren Launcher Nanny** is the caregiver companion to the [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru). Together they let family members and caregivers look after an elderly relative from a distance: checking the phone's status, locating it, ringing it or sending a message, all over plain SMS, with no internet connection, account or cloud service required.
 
 - **Purpose:** Give caregivers peace of mind while letting seniors keep a simple, familiar phone.
 - **Privacy:** All communication goes directly between the two phones by SMS. No servers, no analytics, no trackers.

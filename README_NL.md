@@ -18,7 +18,7 @@ Deze app is de **Senioren Launcher Nanny-app** (voor de mantelzorger) en maakt d
 
 *   **Senioren Launcher Nanny** (deze repo): Voor de mantelzorger om commando's te sturen en de status te bekijken.
 *   **Senioren Launcher**: De vereenvoudigde interface voor de senior die de commando's ontvangt en uitvoert.
-    *   👉 **Download/Bekijk de Senioren Launcher hier:** [https://github.com/cma58/senioren-launcher.git](https://github.com/cma58/senioren-launcher.git)
+    *   👉 **Download/Bekijk de Senioren Launcher hier:** [https://github.com/yhurynovich/senioren-launcher-ru](https://github.com/yhurynovich/senioren-launcher-ru)
 
 ---
 
@@ -61,7 +61,7 @@ Deze app is de **Senioren Launcher Nanny-app** (voor de mantelzorger) en maakt d
 
 ## 🚀 Aan de slag
 
-1.  **Installatie Senior**: Installeer de [Senioren Launcher](https://github.com/cma58/senioren-launcher.git) op het toestel van de senior.
+1.  **Installatie Senior**: Installeer de [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru) op het toestel van de senior.
 2.  **Installatie Senioren Launcher Nanny**: Installeer deze app op uw eigen toestel.
 3.  **Machtigingen**: Geef toegang tot SMS en Telefoon-status bij de eerste start.
 4.  **Configuratie**: Voer het nummer van de senior in via de wizard.
@@ -70,7 +70,7 @@ Deze app is de **Senioren Launcher Nanny-app** (voor de mantelzorger) en maakt d
 
 ## ℹ️ Over
 
-**Senioren Launcher Nanny** is de mantelzorg-app die hoort bij de [Senioren Launcher](https://github.com/cma58/senioren-launcher). Samen stellen ze familieleden en mantelzorgers in staat om op afstand een oogje in het zeil te houden: de status van het toestel bekijken, het toestel lokaliseren, laten rinkelen of een bericht sturen, allemaal via gewone SMS, zonder internetverbinding, account of clouddienst.
+**Senioren Launcher Nanny** is de mantelzorg-app die hoort bij de [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru). Samen stellen ze familieleden en mantelzorgers in staat om op afstand een oogje in het zeil te houden: de status van het toestel bekijken, het toestel lokaliseren, laten rinkelen of een bericht sturen, allemaal via gewone SMS, zonder internetverbinding, account of clouddienst.
 
 - **Doel:** Rust voor de mantelzorger, terwijl de senior een eenvoudige, vertrouwde telefoon houdt.
 - **Privacy:** Alle communicatie verloopt rechtstreeks tussen de twee telefoons via SMS. Geen servers, geen analytics, geen trackers.

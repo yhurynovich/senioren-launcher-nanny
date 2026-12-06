@@ -152,6 +152,7 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
                     Text(stringResource(R.string.privacy_point_sms))
                     Text(stringResource(R.string.privacy_point_location))
                     Text(stringResource(R.string.privacy_point_rights))
+                    Text(stringResource(R.string.privacy_point_telegram))
                 }
             },
             confirmButton = {
@@ -227,15 +228,13 @@ fun SmsListener(viewModel: SeniorenViewModel) {
             override fun onReceive(context: Context?, intent: Intent?) {
                 Log.d("MainActivity", "Received SMS_UPDATED broadcast")
                 val body = intent?.getStringExtra("body") ?: ""
-                viewModel.handleIncomingSms(body)
+                // Only replies from the senior's phone update the dashboard.
+                if (viewModel.isFromSenior(intent?.getStringExtra("sender"))) viewModel.handleIncomingSms(body)
             }
         }
-        val filter = IntentFilter("com.example.seniorenbeheerder.SMS_UPDATED")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            context.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
-        } else {
-            context.registerReceiver(receiver, filter)
-        }
+        val filter = IntentFilter(com.example.seniorenbeheerder.sms.SmsReceiver.ACTION_SMS_UPDATED)
+        // Not exported: only this app's own SmsReceiver may deliver it.
+        androidx.core.content.ContextCompat.registerReceiver(context, receiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
         onDispose {
             context.unregisterReceiver(receiver)
         }

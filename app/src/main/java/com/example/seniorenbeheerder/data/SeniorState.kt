@@ -18,5 +18,14 @@ data class SeniorState(
     val privacyReport: String? = null,
     val systemInfo: String? = null,
     val agendaToday: List<String> = emptyList(),
-    val isPrivacyAccepted: Boolean = false
+    val isPrivacyAccepted: Boolean = false,
+    /** The helper PIN set on the senior's phone; put in front of every # command (the launcher requires it for changes). */
+    val pin: String = "",
+    /** Last reply about PIN, upgrade or a refused command ("🔒 …", "⬆️ …", "✅ Bijgewerkt …"). */
+    val remoteStatus: String? = null,
+    /** How commands are sent to the senior's phone. Replies are accepted on both channels. */
+    val channel: Channel = Channel.SMS
 )
+
+/** The way commands reach the senior's phone. */
+enum class Channel { SMS, TELEGRAM }

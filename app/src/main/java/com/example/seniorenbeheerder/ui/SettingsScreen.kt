@@ -24,6 +24,8 @@ fun SettingsScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier) 
     SettingsContent(
         state = viewModel.state,
         onSendCommand = viewModel::sendCommand,
+        onSavePin = viewModel::updatePin,
+        onChannelChange = viewModel::updateChannel,
         modifier = modifier
     )
 }
@@ -32,8 +34,11 @@ fun SettingsScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier) 
 fun SettingsContent(
     state: SeniorState,
     onSendCommand: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSavePin: (String) -> Unit = {},
+    onChannelChange: (com.example.seniorenbeheerder.data.Channel) -> Unit = {}
 ) {
+    var helperPin by remember(state.pin) { mutableStateOf(state.pin) }
     var localVolume by remember(state.volumeLevel) { mutableStateOf(state.volumeLevel.toFloat()) }
     var localMediaVolume by remember(state.mediaVolumeLevel) { mutableStateOf(state.mediaVolumeLevel.toFloat()) }
     var localBrightness by remember(state.brightnessLevel) { mutableStateOf(state.brightnessLevel.toFloat()) }
@@ -54,16 +59,20 @@ fun SettingsContent(
     ) {
         Text(stringResource(R.string.device_settings), style = MaterialTheme.typography.headlineMedium)
 
+        // SMS or Telegram: how all commands on every screen reach the senior's phone.
+        ChannelCard(channel = state.channel, onChannelChange = onChannelChange)
+
         // Volume Sliders
         SettingsCard(title = stringResource(R.string.ringtone_volume), icon = Icons.Default.VolumeUp) {
             Slider(
                 value = localVolume,
                 onValueChange = { localVolume = it },
                 onValueChangeFinished = { onSendCommand("#VOLUME ${localVolume.roundToInt()}") },
-                valueRange = 0f..15f,
-                steps = 14
+                // The launcher's #VOLUME takes 0-10 (whatever scale the phone itself has)
+                valueRange = 0f..10f,
+                steps = 9
             )
-            Text("${localVolume.roundToInt()}/15", modifier = Modifier.align(Alignment.End))
+            Text("${localVolume.roundToInt()}/10", modifier = Modifier.align(Alignment.End))
         }
 
         SettingsCard(title = stringResource(R.string.media_volume), icon = Icons.Default.MusicNote) {
@@ -167,6 +176,23 @@ fun SettingsContent(
         Text(stringResource(R.string.system_security), style = MaterialTheme.typography.titleMedium)
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // The PIN chosen on the senior's phone: sent in front of every command (changes need it).
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = helperPin,
+                    onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) helperPin = it },
+                    label = { Text(stringResource(R.string.helper_pin)) },
+                    supportingText = { Text(stringResource(R.string.helper_pin_hint)) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword),
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                    singleLine = true,
+                    modifier = Modifier.weight(1f)
+                )
+                Button(onClick = { onSavePin(helperPin) }, enabled = helperPin.length == 4 && helperPin != state.pin) {
+                    Text(stringResource(R.string.save))
+                }
+            }
+
             Button(onClick = { showPinDialog = true }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Default.Lock, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
@@ -175,13 +201,13 @@ fun SettingsContent(
             
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
-                    onClick = { onSendCommand("#UPDATE_CHECK") },
+                    onClick = { onSendCommand("#UPGRADE") },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
                 ) {
                     Icon(Icons.Default.SystemUpdate, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.check_update))
+                    Text(stringResource(R.string.upgrade_launcher))
                 }
                 Button(
                     onClick = { onSendCommand("#RESTART") },
@@ -191,6 +217,15 @@ fun SettingsContent(
                     Icon(Icons.Default.RestartAlt, contentDescription = null)
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(R.string.restart_app))
+                }
+            }
+
+            state.remoteStatus?.let { status ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(stringResource(R.string.last_reply), style = MaterialTheme.typography.titleSmall)
+                        Text(status, style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
         }
@@ -203,13 +238,16 @@ fun SettingsContent(
             text = {
                 OutlinedTextField(
                     value = pinInput,
-                    onValueChange = { if (it.length <= 4) pinInput = it },
+                    // The launcher takes exactly 4 digits for #PIN
+                    onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) pinInput = it },
                     label = { Text(stringResource(R.string.new_pin)) },
-                    placeholder = { Text(stringResource(R.string.pin_hint)) }
+                    placeholder = { Text(stringResource(R.string.pin_hint)) },
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword),
+                    singleLine = true
                 )
             },
             confirmButton = {
-                Button(onClick = {
+                Button(enabled = pinInput.length == 4, onClick = {
                     onSendCommand("#PIN $pinInput")
                     showPinDialog = false
                     pinInput = ""

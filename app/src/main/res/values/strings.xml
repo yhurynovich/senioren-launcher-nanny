@@ -127,4 +127,36 @@
     <string name="alarm_default_label">Opstaan</string>
     <string name="set_alarm">Zet Wekker</string>
     <string name="stop_radio">Stop Radio op afstand</string>
+    <string name="helper_pin">Beheerders-PIN</string>
+    <string name="helper_pin_hint">De PIN van de telefoon van de senior; gaat mee met elk commando</string>
+    <string name="upgrade_launcher">Launcher bijwerken</string>
+    <string name="last_reply">Laatste antwoord</string>
+    <string name="channel_title">Kanaal voor commando\'s</string>
+    <string name="channel_sms" translatable="false">SMS</string>
+    <string name="channel_telegram" translatable="false">Telegram</string>
+    <string name="tg_not_configured">Telegram is niet beschikbaar in deze versie van de app (geen Telegram API-sleutel).</string>
+    <string name="tg_connecting">Verbinden met Telegram…</string>
+    <string name="tg_not_signed_in">Niet aangemeld bij Telegram</string>
+    <string name="tg_sign_in">Aanmelden bij Telegram</string>
+    <string name="tg_sign_out">Afmelden</string>
+    <string name="tg_signed_in">Aangemeld bij Telegram</string>
+    <string name="tg_senior_searching">Senior zoeken op Telegram…</string>
+    <string name="tg_senior_found">Senior op Telegram: %1$s</string>
+    <string name="tg_senior_not_found">Het nummer van de senior is niet gevonden op Telegram (of verborgen). Commando\'s gaan per SMS.</string>
+    <string name="tg_search_again">Opnieuw zoeken</string>
+    <string name="tg_sos_hint">De telefoon van de senior voert alleen commando\'s uit van SOS-contacten: meld u aan met het Telegram-account van het nummer dat daar als SOS-contact staat.</string>
+    <string name="tg_failed">Telegram-fout: %1$s</string>
+    <string name="tg_phone_label">Uw telefoonnummer (internationaal, bijv. +31…)</string>
+    <string name="tg_send_code">Code versturen</string>
+    <string name="tg_code_text">Telegram heeft een code gestuurd naar uw Telegram-app (of per SMS).</string>
+    <string name="tg_code_label">Code</string>
+    <string name="tg_password_text">Dit account heeft tweestapsverificatie. Voer uw Telegram-wachtwoord in.</string>
+    <string name="tg_password_label">Wachtwoord</string>
+    <string name="tg_register_text">Dit nummer heeft nog geen Telegram-account. Maak er eerst een aan in de Telegram-app en meld u dan hier aan.</string>
+    <string name="tg_other_number">Ander nummer</string>
+    <string name="tg_next">Volgende</string>
+    <string name="tg_fallback_sms">Telegram niet beschikbaar: per SMS verstuurd</string>
+    <string name="tg_pending">Telegram is het commando nog aan het versturen…</string>
+    <string name="privacy_point_telegram">5. Telegram (optioneel): commando\'s kunnen ook via uw eigen Telegram-account gaan. Die berichten lopen via de servers van Telegram; uw Telegram-sessie blijft alleen op dit toestel.</string>
+    <string name="rate_limited">Al %1$d commando\'s dit uur: de telefoon van de senior negeert er meer. Probeer het later opnieuw.</string>
 </resources>

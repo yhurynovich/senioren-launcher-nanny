@@ -6,7 +6,7 @@
 
 **🌐 Language / Язык / Taal:** **English** · [Русский](README_RU.md) · [Nederlands](README_NL.md)
 
-A powerful, modern Android application designed for caregivers to remotely manage the safety and device usage of seniors through a robust SMS command system.
+A powerful, modern Android application designed for caregivers to remotely manage the safety and device usage of seniors through a robust command system over SMS or Telegram.
 
 **100% Free & Open Source – No trackers, no subscriptions, just pure peace of mind for the family.**
 
@@ -48,9 +48,32 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
 | `#WAAR` | Shows the current GPS position on the map |
 | `#STATUS` | Updates battery, volume and network information |
 | `#BEL_TERUG` | Makes the senior's phone call you back automatically |
-| `LAUN_ZOEK` | Plays a loud sound signal on the device |
+| `#ZOEK` | Plays a loud sound signal on the device |
 | `#LAMP ON/OFF` | Turns the flashlight on or off remotely |
 | `#BERICHT [text]` | Shows a pop-up message on the senior's screen |
+| `#UPGRADE` | Installs the newest Senioren Launcher version on the senior's phone; the reply says when it is done |
+
+**PIN:** recent Senioren Launcher versions only accept commands that change something with the helper PIN in front. Enter the PIN set on the senior's phone once under *Settings → Helper PIN*; the app adds it to every command that changes something, not to commands that only read information (and keeps it when you change it with "Change PIN", which takes exactly 4 digits). Only replies from the senior's number update the dashboard.
+
+**Command rules (same as the launcher):** every command starts with `#`; a `#` typed inside a message or app name is sent as `＃` so it can't start another command; the launcher handles at most 20 command messages an hour and blocks PIN commands for an hour after 3 wrong PINs, so the app stops at 20 and says so. The ringtone volume is set on a 0–10 scale, like the launcher's `#VOLUME`.
+
+## 📨 SMS or Telegram
+
+Commands can go to the senior's phone **by SMS or over Telegram**; choose under *Settings → Command channel*. Replies come back on the same channel and update the dashboard the same way.
+
+- **Telegram:** sign in once with your own Telegram account (phone number, the code Telegram sends, and your password if you use two-step verification). The app finds the senior's Telegram account by their phone number and sends the commands as private messages; the launcher answers in the same chat. Commands that carry the PIN are removed from your side of the chat after sending (the launcher removes them on the senior's side), and the launcher's replies are marked as read.
+- **Who may send commands:** the Senioren Launcher only runs commands from its **SOS contacts**. Sign in to Telegram with the account of the phone number that is an SOS contact on the senior's phone, and make sure Telegram is signed in in the launcher as well.
+- **Fallback:** if Telegram can't be used (not signed in, or the senior's number isn't found on Telegram), the command goes by SMS and the app says so. A Telegram command that is merely slow is not sent again by SMS, so it can't run twice.
+- **No SIM needed** for the Telegram channel, so the Nanny also works on a tablet.
+
+**Building with Telegram:** put your Telegram API credentials (from [my.telegram.org](https://my.telegram.org)) in `telegram.properties` in the repo root, the same file format as the launcher uses (it is git-ignored):
+
+```
+apiId=123456
+apiHash=your_api_hash
+```
+
+Without that file the app builds normally and works over SMS only. The build downloads TDLib (`libtdjson.so`, pinned version, SHA-256 checked), the same Telegram library the launcher uses.
 
 ## 🛠️ Technologies Used
 
@@ -65,15 +88,16 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
 2.  **Senioren Launcher Nanny installation**: Install this app on your own phone.
 3.  **Permissions**: Grant access to SMS and phone state at first launch.
 4.  **Configuration**: Enter the senior's phone number in the wizard.
+5.  **Optional – Telegram**: under *Settings → Command channel*, choose Telegram and sign in (see [SMS or Telegram](#-sms-or-telegram)).
 
 ---
 
 ## ℹ️ About
 
-**Senioren Launcher Nanny** is the caregiver companion to the [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru). Together they let family members and caregivers look after an elderly relative from a distance: checking the phone's status, locating it, ringing it or sending a message, all over plain SMS, with no internet connection, account or cloud service required.
+**Senioren Launcher Nanny** is the caregiver companion to the [Senioren Launcher](https://github.com/yhurynovich/senioren-launcher-ru). Together they let family members and caregivers look after an elderly relative from a distance: checking the phone's status, locating it, ringing it or sending a message, over plain SMS with no internet connection, account or cloud service required, or over Telegram when that suits better.
 
 - **Purpose:** Give caregivers peace of mind while letting seniors keep a simple, familiar phone.
-- **Privacy:** All communication goes directly between the two phones by SMS. No servers, no analytics, no trackers.
+- **Privacy:** Commands go directly between the two phones by SMS, or, if you choose Telegram, through your own Telegram account (and so through Telegram's servers). No servers of our own, no analytics, no trackers.
 - **License:** [GNU GPL-3.0](LICENSE). You are free to use, study, modify and share it.
 - **Source code:** [github.com/yhurynovich/senioren-launcher-nanny](https://github.com/yhurynovich/senioren-launcher-nanny)
 - **Bugs & ideas:** Please open an [issue](https://github.com/yhurynovich/senioren-launcher-nanny/issues) on GitHub.

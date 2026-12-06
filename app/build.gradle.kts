@@ -1,3 +1,8 @@
+import java.io.File
+import java.net.URI
+import java.security.MessageDigest
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -15,11 +20,28 @@ android {
         applicationId = "com.example.seniorenbeheerder"
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    // Telegram API credentials: read from telegram.properties (git-ignored), same format as in the
+    // launcher (apiId=..., apiHash=...). Without it the app builds normally and works over SMS only.
+    val telegramProps = Properties().apply {
+        val f = rootProject.file("telegram.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    defaultConfig {
+        buildConfigField("int", "TELEGRAM_API_ID", (telegramProps.getProperty("apiId") ?: "0").trim().ifEmpty { "0" })
+        buildConfigField("String", "TELEGRAM_API_HASH", "\"" + (telegramProps.getProperty("apiHash") ?: "").trim() + "\"")
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+    }
+
+    sourceSets.getByName("main").jniLibs.srcDir(File(rootProject.projectDir, "app/build/tdlib/jniLibs"))
+
+    // Compress libtdjson.so inside the APK (much smaller download; extracted at install)
+    packaging { jniLibs { useLegacyPackaging = true } }
 
     signingConfigs {
         create("release") {
@@ -56,8 +78,35 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
+
+// Downloads the prebuilt TDLib (libtdjson.so) at a pinned version and verifies its SHA-256
+// (same version as the launcher).
+val tdlibVersion = "v1.8.65"
+val tdlibSha256 = "eb777d3e7baedeb02871c691b2090daa1bc51baf9215a81bc55bf54edb76df2b"
+val fetchTdlib by tasks.registering {
+    val archive = layout.buildDirectory.file("tdlib/jniLibs.tar.gz")
+    val outDir = layout.buildDirectory.dir("tdlib/jniLibs")
+    outputs.dir(outDir)
+    doLast {
+        val f = archive.get().asFile
+        f.parentFile.mkdirs()
+        fun sha(file: File) = MessageDigest.getInstance("SHA-256")
+            .digest(file.readBytes()).joinToString("") { "%02x".format(it) }
+        if (!f.exists() || sha(f) != tdlibSha256) {
+            URI("https://github.com/up9cloud/android-libtdjson/releases/download/$tdlibVersion/jniLibs.tar.gz")
+                .toURL().openStream().use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+        }
+        check(sha(f) == tdlibSha256) { "TDLib archive SHA-256 mismatch" }
+        copy {
+            from(tarTree(resources.gzip(f))) { include("jniLibs/arm64-v8a/**", "jniLibs/armeabi-v7a/**"); eachFile { relativePath = RelativePath(true, *relativePath.segments.drop(1).toTypedArray()) }; includeEmptyDirs = false }
+            into(outDir)
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(fetchTdlib) }
 
 dependencies {
     implementation(libs.androidx.core.ktx)

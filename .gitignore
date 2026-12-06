@@ -14,3 +14,6 @@
 .cxx
 local.properties
 /keystore/
+
+# Telegram API credentials
+telegram.properties

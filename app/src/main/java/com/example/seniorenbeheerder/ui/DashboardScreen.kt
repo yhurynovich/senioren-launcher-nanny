@@ -143,7 +143,7 @@ fun DashboardContent(
             )
             StatusCard(
                 stringResource(R.string.volume),
-                "${state.volumeLevel}/15",
+                "${state.volumeLevel}/10",
                 Icons.Outlined.VolumeUp,
                 MaterialTheme.colorScheme.tertiary,
                 Modifier.weight(1f)
@@ -225,7 +225,7 @@ fun DashboardContent(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.weight(1f),
-                onClick = { onSendCommand("LAUN_ZOEK") }
+                onClick = { onSendCommand("#ZOEK") }
             )
             ModernActionButton(
                 text = stringResource(R.string.call_me),

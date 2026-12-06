@@ -2,24 +2,46 @@ package com.example.seniorenbeheerder
 
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.seniorenbeheerder.data.Channel
+import com.example.seniorenbeheerder.data.CommandFormat
 import com.example.seniorenbeheerder.data.SeniorState
 import com.example.seniorenbeheerder.sms.SmsSender
+import com.example.seniorenbeheerder.telegram.NannyTelegram
+import com.example.seniorenbeheerder.telegram.TgSend
+import kotlinx.coroutines.launch
 
 class SeniorenViewModel(context: Context) : ViewModel() {
     private val prefs = context.getSharedPreferences("senioren_beheerder", Context.MODE_PRIVATE)
 
     var state by mutableStateOf(SeniorState(
         phoneNumber = prefs.getString("phone_number", "") ?: "",
-        isPrivacyAccepted = prefs.getBoolean("privacy_accepted", false)
+        isPrivacyAccepted = prefs.getBoolean("privacy_accepted", false),
+        pin = prefs.getString("pin", "") ?: "",
+        channel = if (prefs.getString("channel", null) == Channel.TELEGRAM.name && NannyTelegram.isConfigured) Channel.TELEGRAM else Channel.SMS
     ))
+
+    /** New PIN sent with #PIN, saved once the phone confirms it. */
+    private var pendingNewPin: String? = null
         private set
 
+    private val appContext = context.applicationContext
     private val smsSender = SmsSender(context)
     private val res = context.resources
+
+    init {
+        // Launcher replies over Telegram are the same texts as by SMS.
+        NannyTelegram.onSeniorReply = { handleIncomingSms(it) }
+        if (NannyTelegram.isConfigured) {
+            NannyTelegram.start(appContext)
+            NannyTelegram.setSeniorPhone(appContext, state.phoneNumber)
+        }
+    }
 
     fun acceptPrivacy() {
         state = state.copy(isPrivacyAccepted = true)
@@ -29,14 +51,77 @@ class SeniorenViewModel(context: Context) : ViewModel() {
     fun updatePhoneNumber(number: String) {
         state = state.copy(phoneNumber = number)
         prefs.edit().putString("phone_number", number).apply()
+        if (NannyTelegram.isConfigured) NannyTelegram.setSeniorPhone(appContext, number)
     }
 
+    fun updateChannel(channel: Channel) {
+        state = state.copy(channel = channel)
+        prefs.edit().putString("channel", channel.name).apply()
+    }
+
+    fun updatePin(pin: String) {
+        state = state.copy(pin = pin)
+        prefs.edit().putString("pin", pin).apply()
+    }
+
+    /**
+     * Sends a command by SMS or Telegram ([SeniorState.channel]) in the launcher's format ([CommandFormat]): it
+     * starts with "#", commands that change something get the helper PIN in front ("#1234 #VEILIG ON"), and a
+     * "#" in free text can't start another command. When Telegram can't be used (not signed in, the senior's
+     * number not on Telegram) the command goes by SMS instead.
+     */
     fun sendCommand(command: String) {
-        Log.d("SeniorenViewModel", "Sending command: $command to ${state.phoneNumber}")
+        val withPin = CommandFormat.build(command, state.pin)
+        if (withPin == null) {
+            Log.w("SeniorenViewModel", "not a command (must start with #): ignored")
+            return
+        }
+        // The launcher ignores, without replying, more than MAX_PER_HOUR command messages an hour.
+        if (!countCommand()) {
+            Toast.makeText(appContext, appContext.getString(R.string.rate_limited, CommandFormat.MAX_PER_HOUR), Toast.LENGTH_LONG).show()
+            return
+        }
+        val trimmed = command.trim()
+        if (trimmed.uppercase().startsWith("#PIN ")) pendingNewPin = trimmed.substringAfter(" ").trim()
+        Log.d("SeniorenViewModel", "Sending command: ${trimmed.substringBefore(' ')}")
         state = state.copy(isSyncing = true)
-        smsSender.sendSms(state.phoneNumber, command)
+        if (state.channel != Channel.TELEGRAM || !NannyTelegram.isConfigured) {
+            smsSender.sendSms(state.phoneNumber, withPin)
+            return
+        }
+        val number = state.phoneNumber
+        viewModelScope.launch {
+            when (NannyTelegram.sendToSenior(withPin)) {
+                TgSend.SENT -> Unit
+                // Handed to Telegram, which keeps trying: sending it by SMS too could run it twice.
+                TgSend.PENDING -> toast(R.string.tg_pending)
+                TgSend.NOT_READY, TgSend.SENIOR_NOT_FOUND -> {
+                    toast(R.string.tg_fallback_sms)
+                    smsSender.sendSms(number, withPin)
+                }
+            }
+        }
     }
 
+    /** Counts a command message in the last hour (kept across restarts); false when the launcher's limit is reached. */
+    private fun countCommand(): Boolean {
+        val now = System.currentTimeMillis()
+        val hour = 60 * 60 * 1000L
+        val recent = (prefs.getString("command_times", "") ?: "").split(',')
+            .mapNotNull { it.toLongOrNull() }.filter { now - it in 0 until hour }
+        if (recent.size >= CommandFormat.MAX_PER_HOUR) return false
+        prefs.edit().putString("command_times", (recent + now).joinToString(",")).apply()
+        return true
+    }
+
+    private fun toast(resId: Int) = Toast.makeText(appContext, resId, Toast.LENGTH_SHORT).show()
+
+    /** True when an SMS comes from the senior's phone (other senders must not change what the app shows). */
+    fun isFromSenior(sender: String?): Boolean =
+        !sender.isNullOrBlank() && state.phoneNumber.isNotBlank() &&
+            android.telephony.PhoneNumberUtils.compare(sender, state.phoneNumber)
+
+    /** A reply from the senior's launcher, by SMS or Telegram. */
     fun handleIncomingSms(body: String) {
         Log.d("SeniorenViewModel", "Handling incoming SMS: $body")
         var newState = state.copy(isSyncing = false)
@@ -47,6 +132,25 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         } else {
             body.trim()
         }
+
+        // The launcher replies in the senior's phone language; lines are recognised by the emoji they start with
+        // (🔑 PIN changed, 🔒 PIN problem, ⬆️ upgrade, 📅 agenda, ⏰ alarms, 📶 network, ☎️ last call, 🛡️ privacy,
+        // ℹ️/💾 info). The Dutch words are for launchers older than 1.3.2.
+        val lines = cleanBody.lines().map { it.trim() }
+        fun section(marker: String) = lines.indexOfFirst { it.startsWith(marker) }.takeIf { it >= 0 }
+        val timeItem = Regex("^\\d{1,2}:\\d{2}")
+
+        // PIN and upgrade replies from the launcher
+        if (cleanBody.contains("PIN gewijzigd") || section("🔑") != null) {
+            pendingNewPin?.let { updatePin(it); newState = newState.copy(pin = it) }
+            pendingNewPin = null
+        }
+        val statusLines = cleanBody.lines().map { it.trim() }.filter { line ->
+            line.startsWith("🔒") || line.startsWith("🔑") || line.startsWith("⬆️") || line.startsWith("⏳") ||
+                line.contains("PIN") || line.contains("Upgrade") || line.contains("Bijgewerkt") ||
+                line.contains("nieuwste versie")
+        }
+        if (statusLines.isNotEmpty()) newState = newState.copy(remoteStatus = statusLines.joinToString("\n"))
 
         // Reset check
         if (cleanBody == "Locatie:") {
@@ -59,11 +163,14 @@ class SeniorenViewModel(context: Context) : ViewModel() {
             Log.d("SeniorenViewModel", "Parsed battery: $battery")
             if (battery != null) newState = newState.copy(batteryLevel = battery)
         }
-        if (cleanBody.contains("🔊")) {
-            val volumeText = cleanBody.substringAfter("🔊").trim().substringBefore("/").trim()
-            val volume = volumeText.toIntOrNull()
-            Log.d("SeniorenViewModel", "Parsed volume: $volume")
-            if (volume != null) newState = newState.copy(volumeLevel = volume)
+        // "🔊 Volume: 5/15" (🔕 when the ringer is silent), the word in any language. The phone reports its own
+        // scale (often 7 or 15 steps); #VOLUME takes 0-10, so the app shows and sets 0-10.
+        Regex("(?:🔊|🔕)\\D*(\\d+)\\s*/\\s*(\\d+)").find(cleanBody)?.let { m ->
+            val level = m.groupValues[1].toIntOrNull() ?: return@let
+            val max = m.groupValues[2].toIntOrNull()?.takeIf { it > 0 } ?: return@let
+            val volume = Math.round(level * 10f / max).coerceIn(0, 10)
+            Log.d("SeniorenViewModel", "Parsed volume: $volume/10")
+            newState = newState.copy(volumeLevel = volume, isSilentMode = cleanBody.contains("🔕"))
         }
         if (cleanBody.contains("🔕 Stil:")) {
             val silent = cleanBody.contains("🔕 Stil: JA")
@@ -97,19 +204,29 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         }
 
         // 3. Privacy Status
-        if (cleanBody.startsWith("Privacy Status:") || cleanBody.contains("GPS:") || cleanBody.contains("Permissions:")) {
+        val privacyAt = section("🛡️")
+        if (privacyAt != null) {
+            newState = newState.copy(privacyReport = lines.drop(privacyAt + 1).takeWhile { it.startsWith("📍") || it.startsWith("📩") || it.startsWith("📞") }.joinToString("\n"))
+        } else if (cleanBody.startsWith("Privacy Status:") || cleanBody.contains("GPS:") || cleanBody.contains("Permissions:")) {
             Log.d("SeniorenViewModel", "Processing Privacy SMS")
             newState = newState.copy(privacyReport = cleanBody.removePrefix("Privacy Status:").trim())
         }
 
         // 4. Systeem Info
-        if (cleanBody.startsWith("Info:") || cleanBody.contains("Android:") || cleanBody.contains("Storage:")) {
+        val infoAt = section("ℹ️")
+        if (infoAt != null) {
+            newState = newState.copy(systemInfo = lines.drop(infoAt + 1).takeWhile { it.startsWith("🔋") || it.startsWith("💾") || it.startsWith("📱") }.joinToString("\n"))
+        } else if (cleanBody.startsWith("Info:") || cleanBody.contains("Android:") || cleanBody.contains("Storage:")) {
             Log.d("SeniorenViewModel", "Processing System Info SMS")
             newState = newState.copy(systemInfo = cleanBody.removePrefix("Info:").trim())
         }
 
         // 5. Agenda en Wekkers
-        if (cleanBody.startsWith("Agenda:") || cleanBody.contains("Afspraken:") || cleanBody.contains("Wekkers:")) {
+        val listAt = section("📅") ?: section("⏰")
+        if (listAt != null) {
+            // "📅 Today's appointments:" then "14:00: Doctor" lines; one line only = nothing planned
+            newState = newState.copy(agendaToday = lines.drop(listAt + 1).takeWhile { timeItem.containsMatchIn(it) })
+        } else if (cleanBody.startsWith("Agenda:") || cleanBody.contains("Afspraken:") || cleanBody.contains("Wekkers:")) {
             Log.d("SeniorenViewModel", "Processing Agenda/Wekkers SMS")
             val items = cleanBody.substringAfter(":").trim()
                 .split("\n")
@@ -119,12 +236,14 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         }
 
         // 6. Netwerk Status
+        section("📶")?.let { newState = newState.copy(systemInfo = "${res.getString(R.string.network_status_header)}\n${lines[it].removePrefix("📶").trim()}") }
         if (cleanBody.startsWith("Netwerk:") || cleanBody.contains("Provider:")) {
             Log.d("SeniorenViewModel", "Processing Network Status SMS")
             newState = newState.copy(systemInfo = "${res.getString(R.string.network_status_header)}\n$cleanBody")
         }
 
         // 7. Oproep Details
+        section("☎️")?.let { newState = newState.copy(systemInfo = "${res.getString(R.string.call_details_header)}\n${lines[it].removePrefix("☎️").trim()}") }
         if (cleanBody.startsWith("Oproep:") || cleanBody.contains("Laatste oproep:")) {
             Log.d("SeniorenViewModel", "Processing Call Details SMS")
             newState = newState.copy(systemInfo = "${res.getString(R.string.call_details_header)}\n$cleanBody")

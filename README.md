@@ -106,6 +106,11 @@ Without that file the app builds normally and works over SMS only. The build dow
 
 ---
 
+## 🙏 Credits
+Senioren Launcher Nanny is based on **Senioren Beheerder** by **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). The dashboard, the map and the first remote commands come from that work. This fork, maintained by [Yury](https://github.com/yhurynovich), adds the Telegram channel, PIN support, update notifications and seven languages. Thank you, Amine!
+
+---
+
 ## ❤️ Support this project
 
 Senioren Launcher Nanny is and will always remain **100% free and open source**. We believe safety for the elderly is a right, not a luxury.

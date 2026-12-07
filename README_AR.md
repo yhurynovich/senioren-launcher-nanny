@@ -114,6 +114,11 @@ apiHash=your_api_hash
 
 ---
 
+## 🙏 شكر وتقدير
+يعتمد Senioren Launcher Nanny على تطبيق **Senioren Beheerder** الذي أنشأه **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). لوحة المعلومات والخريطة والأوامر عن بُعد الأولى مأخوذة من ذلك العمل. يضيف هذا الفرع، الذي يتولاه [Yury](https://github.com/yhurynovich)، قناة تيليغرام ودعم رمز PIN وإشعارات التحديث واللغات السبع. شكرًا يا Amine!
+
+---
+
 ## ❤️ ادعم هذا المشروع
 
 Senioren Launcher Nanny مجاني ومفتوح المصدر **100%** وسيبقى كذلك دائمًا. نؤمن بأن سلامة كبار السن حق وليست رفاهية.

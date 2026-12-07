@@ -108,6 +108,11 @@ Bu dosya olmadan uygulama normal şekilde derlenir ve yalnızca SMS ile çalış
 
 ---
 
+## 🙏 Teşekkürler
+Senioren Launcher Nanny, **Amine ([cma58](https://github.com/cma58))** tarafından geliştirilen **Senioren Beheerder** uygulamasına dayanır: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Gösterge paneli, harita ve ilk uzaktan komutlar bu çalışmadan gelir. [Yury](https://github.com/yhurynovich) tarafından sürdürülen bu fork; Telegram kanalı, PIN desteği, güncelleme bildirimleri ve yedi dil ekler. Teşekkürler, Amine!
+
+---
+
 ## ❤️ Bu projeyi destekleyin
 
 Senioren Launcher Nanny **%100 ücretsiz ve açık kaynaktır** ve öyle kalacaktır. Yaşlıların güvenliğinin bir lüks değil, bir hak olduğuna inanıyoruz.

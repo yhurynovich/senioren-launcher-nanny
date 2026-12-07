@@ -106,6 +106,11 @@ apiHash=ваш_api_hash
 
 ---
 
+## 🙏 Авторы
+Senioren Launcher Nanny основан на приложении **Senioren Beheerder**, которое создал **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Панель состояния, карта и первые удалённые команды взяты оттуда. Этот форк, который ведёт [Yury](https://github.com/yhurynovich), добавляет канал Telegram, поддержку PIN-кода, уведомления об обновлениях и семь языков. Спасибо, Amine!
+
+---
+
 ## ❤️ Поддержите проект
 
 Senioren Launcher Nanny был и всегда будет **100 % бесплатным и открытым**. Мы считаем, что безопасность пожилых людей — это право, а не роскошь.

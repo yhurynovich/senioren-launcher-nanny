@@ -108,6 +108,11 @@ Sans ce fichier, l'application se compile normalement et fonctionne uniquement p
 
 ---
 
+## 🙏 Remerciements
+Senioren Launcher Nanny est basé sur **Senioren Beheerder**, créé par **Amine ([cma58](https://github.com/cma58))** : [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Le tableau de bord, la carte et les premières commandes à distance viennent de ce travail. Ce fork, maintenu par [Yury](https://github.com/yhurynovich), ajoute le canal Telegram, la prise en charge du NIP, les avis de mise à jour et sept langues. Merci, Amine !
+
+---
+
 ## ❤️ Soutenir ce projet
 
 Senioren Launcher Nanny est et restera **100 % gratuite et open source**. Nous pensons que la sécurité des personnes âgées est un droit, pas un luxe.

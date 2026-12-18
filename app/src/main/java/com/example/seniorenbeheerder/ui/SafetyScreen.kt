@@ -86,6 +86,27 @@ fun SafetyContent(
             }
         }
 
+        Card {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.sos_bar), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.sos_bar_desc),
+                    style = MaterialTheme.typography.bodySmall
+                )
+                // Two buttons, not a switch: the Nanny doesn't know whether the bar is shown right now.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = { onSendCommand("#SOS_BALK ON") },
+                        modifier = Modifier.weight(1f)
+                    ) { Text(stringResource(R.string.sos_bar_show)) }
+                    OutlinedButton(
+                        onClick = { onSendCommand("#SOS_BALK OFF") },
+                        modifier = Modifier.weight(1f)
+                    ) { Text(stringResource(R.string.sos_bar_hide)) }
+                }
+            }
+        }
+
         Text(stringResource(R.string.remote_help), style = MaterialTheme.typography.titleMedium)
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

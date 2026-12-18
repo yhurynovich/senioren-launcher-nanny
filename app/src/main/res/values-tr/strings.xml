@@ -56,6 +56,10 @@
     <string name="block_specific">Belirli bir numarayı engelle</string>
     <string name="lock_settings">Ayarları Kilitle</string>
     <string name="lock_settings_desc">Yakınınızın önemli sistem ayarlarını yanlışlıkla değiştirmesini önler.</string>
+    <string name="sos_bar">Ana ekranda SOS çubuğu</string>
+    <string name="sos_bar_desc">Yakında her zaman biri varsa ve kırmızı SOS çubuğuna yanlışlıkla basılıyorsa onu gizleyin. 🆘 kutucuğu o zaman ana ekranda kalır.</string>
+    <string name="sos_bar_show">Göster</string>
+    <string name="sos_bar_hide">Gizle</string>
     <string name="remote_help">Uzaktan Yardım ve İyilik Hâli</string>
     <string name="ask_ok">Sor: \'İyi misin?\'</string>
     <string name="force_speaker">Hoparlörü Zorla</string>

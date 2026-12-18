@@ -14,6 +14,7 @@ class CommandFormatTest {
         assertEquals("#1234 #UPGRADE", CommandFormat.build("#UPGRADE", "1234"))
         assertEquals("#1234 #LAMP_AUTO 5", CommandFormat.build("#LAMP_AUTO 5", "1234"))
         assertEquals("#1234 #PIN 5678", CommandFormat.build("#PIN 5678", "1234"))
+        assertEquals("#1234 #SOS_BALK OFF", CommandFormat.build("#SOS_BALK OFF", "1234"))
     }
 
     @Test fun readOnlyCommandsGetNoPin() {

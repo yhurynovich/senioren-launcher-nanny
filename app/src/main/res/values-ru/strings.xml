@@ -56,6 +56,10 @@
     <string name="block_specific">Заблокировать номер</string>
     <string name="lock_settings">Блокировка настроек</string>
     <string name="lock_settings_desc">Не даёт пожилому человеку случайно изменить важные системные настройки.</string>
+    <string name="sos_bar">Полоса SOS на главном экране</string>
+    <string name="sos_bar_desc">Скройте красную полосу SOS, если рядом всегда кто-то есть и её нажимают случайно. Плитка 🆘 тогда остаётся на главном экране.</string>
+    <string name="sos_bar_show">Показать</string>
+    <string name="sos_bar_hide">Скрыть</string>
     <string name="remote_help">Помощь и забота на расстоянии</string>
     <string name="ask_ok">Спросить: «Всё в порядке?»</string>
     <string name="force_speaker">Включить громкую связь</string>

@@ -57,6 +57,10 @@
     <string name="block_specific">Specifiek nummer blokkeren</string>
     <string name="lock_settings">Instellingen Vergrendelen</string>
     <string name="lock_settings_desc">Voorkomt dat de senior per ongeluk belangrijke systeeminstellingen wijzigt.</string>
+    <string name="sos_bar">SOS-balk op het startscherm</string>
+    <string name="sos_bar_desc">Verberg de rode SOS-balk als er altijd iemand in de buurt is en hij per ongeluk wordt ingedrukt. De 🆘-tegel blijft dan op het startscherm.</string>
+    <string name="sos_bar_show">Tonen</string>
+    <string name="sos_bar_hide">Verbergen</string>
     <string name="remote_help">Hulp &amp; Welzijn op afstand</string>
     <string name="ask_ok">Vraag: \'Gaat het?\'</string>
     <string name="force_speaker">Forceer Luidspreker</string>

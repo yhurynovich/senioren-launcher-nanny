@@ -56,6 +56,10 @@
     <string name="block_specific">Bloquer un numéro précis</string>
     <string name="lock_settings">Verrouiller les paramètres</string>
     <string name="lock_settings_desc">Empêche le senior de modifier par erreur des paramètres système importants.</string>
+    <string name="sos_bar">Barre SOS sur l\'écran d\'accueil</string>
+    <string name="sos_bar_desc">Masquez la barre SOS rouge si quelqu\'un est toujours à proximité et qu\'elle est touchée par erreur. La tuile 🆘 reste alors sur l\'écran d\'accueil.</string>
+    <string name="sos_bar_show">Afficher</string>
+    <string name="sos_bar_hide">Masquer</string>
     <string name="remote_help">Aide &amp; bien-être à distance</string>
     <string name="ask_ok">Demander : « Ça va ? »</string>
     <string name="force_speaker">Forcer le haut-parleur</string>

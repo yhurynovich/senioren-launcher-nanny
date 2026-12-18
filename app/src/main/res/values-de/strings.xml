@@ -56,6 +56,10 @@
     <string name="block_specific">Bestimmte Nummer sperren</string>
     <string name="lock_settings">Einstellungen sperren</string>
     <string name="lock_settings_desc">Verhindert, dass der Senior versehentlich wichtige Systemeinstellungen ändert.</string>
+    <string name="sos_bar">SOS-Leiste auf dem Startbildschirm</string>
+    <string name="sos_bar_desc">Blenden Sie die rote SOS-Leiste aus, wenn immer jemand in der Nähe ist und sie versehentlich gedrückt wird. Die 🆘-Kachel bleibt dann auf dem Startbildschirm.</string>
+    <string name="sos_bar_show">Anzeigen</string>
+    <string name="sos_bar_hide">Ausblenden</string>
     <string name="remote_help">Hilfe &amp; Wohlbefinden aus der Ferne</string>
     <string name="ask_ok">Fragen: „Alles gut?“</string>
     <string name="force_speaker">Lautsprecher erzwingen</string>

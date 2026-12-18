@@ -56,6 +56,10 @@
     <string name="block_specific">حظر رقم معيّن</string>
     <string name="lock_settings">قفل الإعدادات</string>
     <string name="lock_settings_desc">يمنع كبير السن من تغيير إعدادات النظام المهمة عن طريق الخطأ.</string>
+    <string name="sos_bar">شريط SOS في الشاشة الرئيسية</string>
+    <string name="sos_bar_desc">أخفِ شريط SOS الأحمر إذا كان هناك شخص قريب دائمًا ويُضغط عليه بالخطأ. يبقى مربع 🆘 عندها في الشاشة الرئيسية.</string>
+    <string name="sos_bar_show">إظهار</string>
+    <string name="sos_bar_hide">إخفاء</string>
     <string name="remote_help">المساعدة والرعاية عن بُعد</string>
     <string name="ask_ok">اسأل: «هل أنت بخير؟»</string>
     <string name="force_speaker">فرض مكبر الصوت</string>

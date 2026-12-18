@@ -56,6 +56,10 @@
     <string name="block_specific">Block a specific number</string>
     <string name="lock_settings">Lock Settings</string>
     <string name="lock_settings_desc">Prevents the senior from accidentally changing important system settings.</string>
+    <string name="sos_bar">SOS bar on the home screen</string>
+    <string name="sos_bar_desc">Hide the red SOS bar when someone is always nearby and it gets pressed by accident. The 🆘 tile then stays on the home screen.</string>
+    <string name="sos_bar_show">Show</string>
+    <string name="sos_bar_hide">Hide</string>
     <string name="remote_help">Remote Help &amp; Wellbeing</string>
     <string name="ask_ok">Ask: \'Are you OK?\'</string>
     <string name="force_speaker">Force Speaker</string>

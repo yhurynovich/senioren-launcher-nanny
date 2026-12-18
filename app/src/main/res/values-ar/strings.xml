@@ -172,4 +172,8 @@
     <string name="update_available">الإصدار %1$s متاح.</string>
     <string name="update_check">التحقق من وجود تحديثات</string>
     <string name="update_download">تنزيل</string>
+    <string name="pin_changed_channel">تغيير PIN على الهاتف</string>
+    <string name="pin_changed_title">تم تغيير PIN على هاتف المسن</string>
+    <string name="pin_changed_text">أدخل رمز PIN الجديد في الإعدادات ← رمز PIN للمساعد. حتى ذلك الحين تُرفض الأوامر التي تغيّر شيئًا.</string>
+    <string name="pin_outdated">تم تغيير PIN على هاتف المسن: أدخل الرمز الجديد هنا.</string>
 </resources>

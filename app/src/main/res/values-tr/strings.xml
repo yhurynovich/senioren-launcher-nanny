@@ -172,4 +172,8 @@
     <string name="update_available">%1$s sürümü kullanılabilir.</string>
     <string name="update_check">Güncellemeleri denetle</string>
     <string name="update_download">İndir</string>
+    <string name="pin_changed_channel">Telefonda PIN değişti</string>
+    <string name="pin_changed_title">Yaşlı kişinin telefonunda PIN değişti</string>
+    <string name="pin_changed_text">Yeni PIN\'i Ayarlar → Yardımcı PIN\'i bölümüne girin. O zamana kadar bir şeyi değiştiren komutlar reddedilir.</string>
+    <string name="pin_outdated">PIN yaşlı kişinin telefonunda değiştirildi: yenisini buraya girin.</string>
 </resources>

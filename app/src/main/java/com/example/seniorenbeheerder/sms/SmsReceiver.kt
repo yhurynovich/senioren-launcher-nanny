@@ -19,6 +19,12 @@ class SmsReceiver : BroadcastReceiver() {
             val body = messages.joinToString("") { it.displayMessageBody ?: "" }
             Log.d("SmsReceiver", "SMS received (${body.length} chars)")
 
+            // "PIN changed on the senior's phone": handled here too, so the helper hears it with the app closed.
+            val senior = context.getSharedPreferences(PinChangedNotice.PREFS, Context.MODE_PRIVATE).getString("phone_number", "") ?: ""
+            if (senior.isNotBlank() && android.telephony.PhoneNumberUtils.compare(sender, senior) && PinChangedNotice.isNotice(body)) {
+                PinChangedNotice.handle(context)
+            }
+
             // Only to this app (explicit package): other apps must not see or fake these updates.
             val updateIntent = Intent(ACTION_SMS_UPDATED).setPackage(context.packageName)
             updateIntent.putExtra("sender", sender)

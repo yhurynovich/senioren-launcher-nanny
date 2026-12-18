@@ -172,4 +172,8 @@
     <string name="update_available">Version %1$s is available.</string>
     <string name="update_check">Check for updates</string>
     <string name="update_download">Download</string>
+    <string name="pin_changed_channel">PIN changed on the phone</string>
+    <string name="pin_changed_title">PIN changed on the senior\'s phone</string>
+    <string name="pin_changed_text">Enter the new PIN under Settings → Helper PIN. Until then, commands that change something are refused.</string>
+    <string name="pin_outdated">The PIN was changed on the senior\'s phone: enter the new one here.</string>
 </resources>

@@ -172,4 +172,8 @@
     <string name="update_available">La version %1$s est disponible.</string>
     <string name="update_check">Rechercher des mises à jour</string>
     <string name="update_download">Télécharger</string>
+    <string name="pin_changed_channel">PIN modifié sur le téléphone</string>
+    <string name="pin_changed_title">PIN modifié sur le téléphone de la personne âgée</string>
+    <string name="pin_changed_text">Saisissez le nouveau PIN dans Paramètres → PIN de l\'aidant. D\'ici là, les commandes qui modifient quelque chose sont refusées.</string>
+    <string name="pin_outdated">Le PIN a été modifié sur le téléphone de la personne âgée : saisissez ici le nouveau.</string>
 </resources>

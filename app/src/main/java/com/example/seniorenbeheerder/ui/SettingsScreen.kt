@@ -187,7 +187,11 @@ fun SettingsContent(
                     value = helperPin,
                     onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) helperPin = it },
                     label = { Text(stringResource(R.string.helper_pin)) },
-                    supportingText = { Text(stringResource(R.string.helper_pin_hint)) },
+                    supportingText = {
+                        if (state.pinOutdated) Text(stringResource(R.string.pin_outdated), color = MaterialTheme.colorScheme.error)
+                        else Text(stringResource(R.string.helper_pin_hint))
+                    },
+                    isError = state.pinOutdated,
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword),
                     visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                     singleLine = true,

@@ -175,4 +175,8 @@
     <string name="update_available">Versie %1$s is beschikbaar.</string>
     <string name="update_check">Controleren op updates</string>
     <string name="update_download">Downloaden</string>
+    <string name="pin_changed_channel">PIN gewijzigd op de telefoon</string>
+    <string name="pin_changed_title">PIN op de telefoon van de senior gewijzigd</string>
+    <string name="pin_changed_text">Vul de nieuwe PIN in bij Instellingen → Beheerders-PIN. Tot dan worden opdrachten die iets wijzigen geweigerd.</string>
+    <string name="pin_outdated">De PIN is op de telefoon van de senior gewijzigd: vul hier de nieuwe in.</string>
 </resources>

@@ -26,6 +26,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         phoneNumber = prefs.getString("phone_number", "") ?: "",
         isPrivacyAccepted = prefs.getBoolean("privacy_accepted", false),
         pin = prefs.getString("pin", "") ?: "",
+        pinOutdated = prefs.getBoolean(com.example.seniorenbeheerder.sms.PinChangedNotice.KEY_OUTDATED, false),
         channel = if (prefs.getString("channel", null) == Channel.TELEGRAM.name && NannyTelegram.isConfigured) Channel.TELEGRAM else Channel.SMS
     ))
 
@@ -96,8 +97,9 @@ class SeniorenViewModel(context: Context) : ViewModel() {
     }
 
     fun updatePin(pin: String) {
-        state = state.copy(pin = pin)
+        state = state.copy(pin = pin, pinOutdated = false)
         prefs.edit().putString("pin", pin).apply()
+        com.example.seniorenbeheerder.sms.PinChangedNotice.clear(appContext)
     }
 
     /**
@@ -176,6 +178,12 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         fun section(marker: String) = lines.indexOfFirst { it.startsWith(marker) }.takeIf { it >= 0 }
         val timeItem = Regex("^\\d{1,2}:\\d{2}")
 
+        // The PIN was changed on the senior's phone itself: the stored one is out of date (the new PIN is not sent).
+        if (com.example.seniorenbeheerder.sms.PinChangedNotice.isNotice(cleanBody)) {
+            pendingNewPin = null
+            com.example.seniorenbeheerder.sms.PinChangedNotice.handle(appContext)
+            newState = newState.copy(pinOutdated = true)
+        } else
         // PIN and upgrade replies from the launcher
         if (cleanBody.contains("PIN gewijzigd") || section("🔑") != null) {
             pendingNewPin?.let { updatePin(it); newState = newState.copy(pin = it) }

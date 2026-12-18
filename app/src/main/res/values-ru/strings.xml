@@ -172,4 +172,8 @@
     <string name="update_available">Доступна версия %1$s.</string>
     <string name="update_check">Проверить обновления</string>
     <string name="update_download">Скачать</string>
+    <string name="pin_changed_channel">PIN изменён на телефоне</string>
+    <string name="pin_changed_title">PIN изменён на телефоне пожилого человека</string>
+    <string name="pin_changed_text">Введите новый PIN в «Настройки» → «PIN помощника». До этого команды, которые что-то меняют, будут отклоняться.</string>
+    <string name="pin_outdated">PIN изменили на телефоне пожилого человека: введите здесь новый.</string>
 </resources>

@@ -172,4 +172,8 @@
     <string name="update_available">Version %1$s ist verfügbar.</string>
     <string name="update_check">Nach Updates suchen</string>
     <string name="update_download">Herunterladen</string>
+    <string name="pin_changed_channel">PIN am Telefon geändert</string>
+    <string name="pin_changed_title">PIN am Telefon der Seniorin/des Seniors geändert</string>
+    <string name="pin_changed_text">Geben Sie die neue PIN unter Einstellungen → Helfer-PIN ein. Bis dahin werden Befehle, die etwas ändern, abgelehnt.</string>
+    <string name="pin_outdated">Die PIN wurde am Telefon der Seniorin/des Seniors geändert: Geben Sie hier die neue ein.</string>
 </resources>

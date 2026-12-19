@@ -79,6 +79,9 @@
     <string name="block">Blokkeer</string>
     <string name="device_settings">Toestel Instellingen</string>
     <string name="ringtone_volume">Volume Beltoon</string>
+    <string name="volume_keep_desc">Belvolume vasthouden: wordt het belvolume op de telefoon van de senior lager gezet, of gaat die op stil of trillen, dan zet de launcher het terug. De schuif hierboven bepaalt het niveau. Stille modus hieronder werkt nog steeds.</string>
+    <string name="volume_keep_on">Vasthouden</string>
+    <string name="volume_keep_off">Vrijgeven</string>
     <string name="media_volume">Media Volume</string>
     <string name="brightness">Helderheid</string>
     <string name="silent_mode">Stille Modus</string>

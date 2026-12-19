@@ -78,6 +78,9 @@
     <string name="block">Bloquer</string>
     <string name="device_settings">Paramètres de l\'appareil</string>
     <string name="ringtone_volume">Volume de la sonnerie</string>
+    <string name="volume_keep_desc">Garder le volume de la sonnerie : s\'il est baissé sur le téléphone du senior, ou si le téléphone est mis en silencieux ou en vibreur, le lanceur le remet. Le curseur ci-dessus règle le niveau gardé. Le mode silencieux ci-dessous fonctionne toujours.</string>
+    <string name="volume_keep_on">Garder</string>
+    <string name="volume_keep_off">Libérer</string>
     <string name="media_volume">Volume multimédia</string>
     <string name="brightness">Luminosité</string>
     <string name="silent_mode">Mode silencieux</string>

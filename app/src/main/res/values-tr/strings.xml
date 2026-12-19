@@ -78,6 +78,9 @@
     <string name="block">Engelle</string>
     <string name="device_settings">Cihaz Ayarları</string>
     <string name="ringtone_volume">Zil sesi</string>
+    <string name="volume_keep_desc">Zil sesini koru: yaşlının telefonunda zil sesi kısılırsa ya da telefon sessize veya titreşime alınırsa, başlatıcı sesi geri açar. Yukarıdaki kaydırıcı korunan seviyeyi belirler. Aşağıdaki sessiz mod yine çalışır.</string>
+    <string name="volume_keep_on">Koru</string>
+    <string name="volume_keep_off">Serbest bırak</string>
     <string name="media_volume">Medya sesi</string>
     <string name="brightness">Parlaklık</string>
     <string name="silent_mode">Sessiz mod</string>

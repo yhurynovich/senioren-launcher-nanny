@@ -78,6 +78,9 @@
     <string name="block">Заблокировать</string>
     <string name="device_settings">Настройки устройства</string>
     <string name="ringtone_volume">Громкость звонка</string>
+    <string name="volume_keep_desc">Сохранять громкость звонка: если её убавят на телефоне пожилого человека или включат беззвучный режим или вибрацию, лаунчер вернёт громкость. Ползунок выше задаёт сохраняемый уровень. Беззвучный режим ниже по-прежнему работает.</string>
+    <string name="volume_keep_on">Сохранять</string>
+    <string name="volume_keep_off">Не сохранять</string>
     <string name="media_volume">Громкость медиа</string>
     <string name="brightness">Яркость</string>
     <string name="silent_mode">Беззвучный режим</string>

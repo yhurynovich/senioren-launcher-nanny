@@ -78,6 +78,9 @@
     <string name="block">Sperren</string>
     <string name="device_settings">Geräteeinstellungen</string>
     <string name="ringtone_volume">Klingeltonlautstärke</string>
+    <string name="volume_keep_desc">Klingeltonlautstärke halten: Wird sie am Telefon des Seniors leiser gestellt oder das Telefon auf lautlos oder Vibration gestellt, stellt der Launcher sie zurück. Der Regler oben bestimmt die Stufe. Der Lautlos-Modus unten funktioniert weiterhin.</string>
+    <string name="volume_keep_on">Halten</string>
+    <string name="volume_keep_off">Freigeben</string>
     <string name="media_volume">Medienlautstärke</string>
     <string name="brightness">Helligkeit</string>
     <string name="silent_mode">Lautlos-Modus</string>

@@ -78,6 +78,9 @@
     <string name="block">Block</string>
     <string name="device_settings">Device Settings</string>
     <string name="ringtone_volume">Ringtone volume</string>
+    <string name="volume_keep_desc">Keep the ring volume: if it is turned down on the senior\'s phone, or the phone is put on silent or vibrate, the launcher sets it back. The slider above sets the level kept. Silent mode below still works.</string>
+    <string name="volume_keep_on">Keep</string>
+    <string name="volume_keep_off">Allow changes</string>
     <string name="media_volume">Media volume</string>
     <string name="brightness">Brightness</string>
     <string name="silent_mode">Silent mode</string>

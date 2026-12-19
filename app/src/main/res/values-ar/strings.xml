@@ -78,6 +78,9 @@
     <string name="block">حظر</string>
     <string name="device_settings">إعدادات الجهاز</string>
     <string name="ringtone_volume">مستوى صوت الرنين</string>
+    <string name="volume_keep_desc">الحفاظ على صوت الرنين: إذا خُفض على هاتف المسنّ، أو وُضع الهاتف على الصامت أو الاهتزاز، يعيده المشغّل. يحدد شريط التمرير أعلاه المستوى المحفوظ. يبقى الوضع الصامت أدناه يعمل.</string>
+    <string name="volume_keep_on">حفظ</string>
+    <string name="volume_keep_off">إلغاء الحفظ</string>
     <string name="media_volume">مستوى صوت الوسائط</string>
     <string name="brightness">السطوع</string>
     <string name="silent_mode">الوضع الصامت</string>

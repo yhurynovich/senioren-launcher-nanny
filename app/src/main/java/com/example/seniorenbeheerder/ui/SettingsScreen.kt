@@ -78,6 +78,21 @@ fun SettingsContent(
                 steps = 9
             )
             Text("${localVolume.roundToInt()}/10", modifier = Modifier.align(Alignment.End))
+            Spacer(Modifier.height(8.dp))
+            // The launcher's #VOLUME_VAST: turning the ring volume down on the senior's phone is undone.
+            Text(stringResource(R.string.volume_keep_desc), style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(8.dp))
+            // Two buttons, not a switch: the Nanny doesn't know whether it is on right now.
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = { onSendCommand("#VOLUME_VAST ON") },
+                    modifier = Modifier.weight(1f)
+                ) { Text(stringResource(R.string.volume_keep_on)) }
+                OutlinedButton(
+                    onClick = { onSendCommand("#VOLUME_VAST OFF") },
+                    modifier = Modifier.weight(1f)
+                ) { Text(stringResource(R.string.volume_keep_off)) }
+            }
         }
 
         SettingsCard(title = stringResource(R.string.media_volume), icon = Icons.Default.MusicNote) {

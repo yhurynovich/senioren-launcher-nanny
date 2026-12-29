@@ -39,6 +39,8 @@
     <string name="senior_location">موقع كبير السن</string>
     <string name="request_location">طلب الموقع</string>
     <string name="request_location_desc">طلب موقع GPS الحالي</string>
+    <string name="location_sent">أُرسل الموقع: %1$s</string>
+    <string name="just_now">الآن</string>
     <string name="section_interaction">تفاعل مباشر</string>
     <string name="ring">رنين</string>
     <string name="call_me">اتصل بي</string>

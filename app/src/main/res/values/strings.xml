@@ -40,6 +40,8 @@
     <string name="senior_location">Locatie Senior</string>
     <string name="request_location">Locatie Opvragen</string>
     <string name="request_location_desc">Vraag de huidige GPS positie op</string>
+    <string name="location_sent">Locatie verzonden: %1$s</string>
+    <string name="just_now">zojuist</string>
     <string name="section_interaction">Directe Interactie</string>
     <string name="ring">Roepen</string>
     <string name="call_me">Bel mij</string>

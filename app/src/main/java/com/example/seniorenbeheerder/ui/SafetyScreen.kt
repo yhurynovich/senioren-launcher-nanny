@@ -51,11 +51,7 @@ fun SafetyContent(
 
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ToggleRow(
-                    label = stringResource(R.string.anti_scam),
-                    checked = state.antiScamEnabled,
-                    onCheckedChange = { onSendCommand("#VEILIG ${if (it) "ON" else "OFF"}") }
-                )
+                OnOffRow(stringResource(R.string.anti_scam)) { onSendCommand("#VEILIG ${if (it) "ON" else "OFF"}") }
                 Text(
                     stringResource(R.string.anti_scam_desc),
                     style = MaterialTheme.typography.bodySmall
@@ -74,11 +70,7 @@ fun SafetyContent(
 
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                ToggleRow(
-                    label = stringResource(R.string.lock_settings),
-                    checked = state.settingsLocked,
-                    onCheckedChange = { onSendCommand("#SLOT ${if (it) "ON" else "OFF"}") }
-                )
+                OnOffRow(stringResource(R.string.lock_settings)) { onSendCommand("#SLOT ${if (it) "ON" else "OFF"}") }
                 Text(
                     stringResource(R.string.lock_settings_desc),
                     style = MaterialTheme.typography.bodySmall
@@ -252,8 +244,6 @@ fun SafetyPreview() {
     SeniorenBeheerderTheme {
         SafetyContent(
             state = SeniorState(
-                antiScamEnabled = true,
-                settingsLocked = false,
                 privacyReport = "GPS: OK\nSMS: OK\nBEL: NEE"
             ),
             onSendCommand = {},

@@ -2,6 +2,7 @@ package com.example.seniorenbeheerder.ui
 
 import com.example.seniorenbeheerder.R
 import androidx.compose.ui.res.stringResource
+import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -25,8 +26,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.example.seniorenbeheerder.SeniorenViewModel
 import com.example.seniorenbeheerder.data.SeniorState
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
+import kotlinx.coroutines.delay
 
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
@@ -123,16 +124,20 @@ fun DashboardContent(
 
         // Stats Grid
         val statTitles = listOf(stringResource(R.string.battery), stringResource(R.string.network), stringResource(R.string.volume))
-        val statValues = listOf("${state.batteryLevel}%", stringResource(R.string.signal), "${state.volumeLevel}/10")
+        // A dash until the phone has reported it: 0% would look like an empty battery.
+        val battery = state.batteryLevel?.let { "$it%" } ?: "—"
+        val volume = state.volumeLevel?.let { "$it/10" } ?: "—"
+        val batteryLow = state.batteryLevel != null && state.batteryLevel <= 20
+        val statValues = listOf(battery, stringResource(R.string.signal), volume)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             StatusCard(
                 stringResource(R.string.battery),
-                "${state.batteryLevel}%",
-                if (state.batteryLevel > 20) Icons.Outlined.BatteryFull else Icons.Outlined.BatteryAlert,
-                if (state.batteryLevel > 20) MaterialTheme.colorScheme.primary else Color.Red,
+                battery,
+                if (batteryLow) Icons.Outlined.BatteryAlert else Icons.Outlined.BatteryFull,
+                if (batteryLow) Color.Red else MaterialTheme.colorScheme.primary,
                 statTitles, statValues, Modifier.weight(1f)
             )
             StatusCard(
@@ -145,8 +150,8 @@ fun DashboardContent(
             )
             StatusCard(
                 stringResource(R.string.volume),
-                "${state.volumeLevel}/10",
-                Icons.Outlined.VolumeUp,
+                volume,
+                if (state.isSilentMode) Icons.Outlined.VolumeOff else Icons.Outlined.VolumeUp,
                 MaterialTheme.colorScheme.tertiary,
                 statTitles, statValues, Modifier.weight(1f)
             )
@@ -169,7 +174,7 @@ fun DashboardContent(
                     AndroidView(
                         factory = { context ->
                             MapView(context).apply {
-                                setTileSource(TileSourceFactory.MAPNIK)
+                                setTileSource(OSM_TILES)
                                 setMultiTouchControls(true)
                                 controller.setZoom(16.0)
                                 controller.setCenter(geoPoint)
@@ -209,14 +214,14 @@ fun DashboardContent(
                     }
                 }
             }
-        } else {
-            OutlinedActionTile(
-                title = stringResource(R.string.request_location),
-                subtitle = stringResource(R.string.request_location_desc),
-                icon = Icons.Outlined.LocationOn,
-                onClick = { onSendCommand("#WAAR") }
-            )
+            state.locationSentAt?.let { LocationAge(it) }
         }
+        OutlinedActionTile(
+            title = stringResource(R.string.request_location),
+            subtitle = stringResource(R.string.request_location_desc),
+            icon = Icons.Outlined.LocationOn,
+            onClick = { onSendCommand("#WAAR") }
+        )
 
         // Quick Actions
         SectionHeader(stringResource(R.string.section_interaction))
@@ -315,6 +320,20 @@ fun DashboardContent(
             }
         )
     }
+}
+
+/** How long ago the position on the map was sent; the pin itself looks the same after a minute and after a day. */
+@Composable
+fun LocationAge(sentAt: Long) {
+    val now by produceState(System.currentTimeMillis(), sentAt) {
+        while (true) {
+            value = System.currentTimeMillis()
+            delay(20_000)
+        }
+    }
+    val age = if (now - sentAt < DateUtils.MINUTE_IN_MILLIS) stringResource(R.string.just_now)
+        else DateUtils.getRelativeTimeSpanString(sentAt, now, DateUtils.MINUTE_IN_MILLIS).toString()
+    Text(stringResource(R.string.location_sent, age), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth())
 }
 
 @Composable

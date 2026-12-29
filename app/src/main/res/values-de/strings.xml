@@ -39,6 +39,8 @@
     <string name="senior_location">Standort des Seniors</string>
     <string name="request_location">Standort abfragen</string>
     <string name="request_location_desc">Aktuelle GPS-Position abfragen</string>
+    <string name="location_sent">Standort gesendet: %1$s</string>
+    <string name="just_now">gerade eben</string>
     <string name="section_interaction">Direkte Interaktion</string>
     <string name="ring">Klingeln</string>
     <string name="call_me">Ruf mich an</string>

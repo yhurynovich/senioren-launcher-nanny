@@ -20,7 +20,7 @@ import com.example.seniorenbeheerder.update.UpdateStatus
 import kotlinx.coroutines.launch
 
 class SeniorenViewModel(context: Context) : ViewModel() {
-    private val prefs = context.getSharedPreferences("senioren_beheerder", Context.MODE_PRIVATE)
+    private val prefs = context.applicationContext.getSharedPreferences("senioren_beheerder", Context.MODE_PRIVATE)
 
     var state by mutableStateOf(SeniorState(
         phoneNumber = prefs.getString("phone_number", "") ?: "",
@@ -36,7 +36,8 @@ class SeniorenViewModel(context: Context) : ViewModel() {
 
     private val appContext = context.applicationContext
     private val smsSender = SmsSender(context)
-    private val res = context.resources
+    /** Asked anew each time: the language can change while this view model lives. */
+    private val res get() = appContext.resources
 
     /** Whether a newer Nanny is on GitHub (Settings shows it). */
     var updateStatus by mutableStateOf<UpdateStatus>(UpdateStatus.Idle)
@@ -44,7 +45,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
 
     init {
         // Launcher replies over Telegram are the same texts as by SMS.
-        NannyTelegram.onSeniorReply = { handleIncomingSms(it) }
+        NannyTelegram.onSeniorReply = ::handleIncomingSms
         if (NannyTelegram.isConfigured) {
             NannyTelegram.start(appContext)
             NannyTelegram.setSeniorPhone(appContext, state.phoneNumber)
@@ -165,8 +166,8 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         !sender.isNullOrBlank() && state.phoneNumber.isNotBlank() &&
             android.telephony.PhoneNumberUtils.compare(sender, state.phoneNumber)
 
-    /** A reply from the senior's launcher, by SMS or Telegram. */
-    fun handleIncomingSms(body: String) {
+    /** A reply from the senior's launcher, by SMS or Telegram, that was sent at [sentAt]: it can arrive much later. */
+    fun handleIncomingSms(body: String, sentAt: Long = System.currentTimeMillis()) {
         // Never the text or what is read from it in the log: it can hold the senior's location or calls.
         Log.d("SeniorenViewModel", "Handling a reply (${body.length} chars)")
         var newState = state.copy(isSyncing = false)
@@ -205,7 +206,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
 
         // Reset check
         if (cleanBody == "Locatie:") {
-            newState = newState.copy(latitude = null, longitude = null)
+            newState = newState.copy(latitude = null, longitude = null, locationSentAt = null)
         }
 
         // 1. Batterij, Volume en Stilte (kunnen in elk bericht zitten)
@@ -237,7 +238,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
                 val lat = match.groupValues[1].toDoubleOrNull()
                 val lon = match.groupValues[2].toDoubleOrNull()
                 if (lat != null && lon != null) {
-                    newState = newState.copy(latitude = lat, longitude = lon)
+                    newState = newState.copy(latitude = lat, longitude = lon, locationSentAt = sentAt.coerceAtMost(System.currentTimeMillis()))
                 }
             }
 

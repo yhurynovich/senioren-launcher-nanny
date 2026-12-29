@@ -44,7 +44,7 @@ fun SettingsContent(
     onCheckUpdate: () -> Unit = {}
 ) {
     var helperPin by remember(state.pin) { mutableStateOf(state.pin) }
-    var localVolume by remember(state.volumeLevel) { mutableStateOf(state.volumeLevel.toFloat()) }
+    var localVolume by remember(state.volumeLevel) { mutableStateOf(state.volumeLevel?.toFloat()) }
     var localMediaVolume by remember(state.mediaVolumeLevel) { mutableStateOf(state.mediaVolumeLevel.toFloat()) }
     var localBrightness by remember(state.brightnessLevel) { mutableStateOf(state.brightnessLevel.toFloat()) }
     var localTextSize by remember(state.brightnessLevel) { mutableStateOf(3f) } // Placeholder
@@ -70,14 +70,14 @@ fun SettingsContent(
         // Volume Sliders
         SettingsCard(title = stringResource(R.string.ringtone_volume), icon = Icons.Default.VolumeUp) {
             Slider(
-                value = localVolume,
+                value = localVolume ?: 0f,
                 onValueChange = { localVolume = it },
-                onValueChangeFinished = { onSendCommand("#VOLUME ${localVolume.roundToInt()}") },
+                onValueChangeFinished = { localVolume?.let { onSendCommand("#VOLUME ${it.roundToInt()}") } },
                 // The launcher's #VOLUME takes 0-10 (whatever scale the phone itself has)
                 valueRange = 0f..10f,
                 steps = 9
             )
-            Text("${localVolume.roundToInt()}/10", modifier = Modifier.align(Alignment.End))
+            Text(localVolume?.let { "${it.roundToInt()}/10" } ?: "—", modifier = Modifier.align(Alignment.End))
             Spacer(Modifier.height(8.dp))
             // The launcher's #VOLUME_VAST: turning the ring volume down on the senior's phone is undone.
             Text(stringResource(R.string.volume_keep_desc), style = MaterialTheme.typography.bodySmall)
@@ -118,23 +118,11 @@ fun SettingsContent(
         // Toggles
         Card {
             Column(modifier = Modifier.padding(16.dp)) {
-                ToggleRow(
-                    label = "Wi-Fi",
-                    checked = state.isWifiEnabled,
-                    onCheckedChange = { onSendCommand("#WIFI ${if (it) "ON" else "OFF"}") }
-                )
+                OnOffRow("Wi-Fi") { onSendCommand("#WIFI ${if (it) "ON" else "OFF"}") }
                 HorizontalDivider()
-                ToggleRow(
-                    label = "Bluetooth",
-                    checked = state.isBluetoothEnabled,
-                    onCheckedChange = { onSendCommand("#BT ${if (it) "ON" else "OFF"}") }
-                )
+                OnOffRow("Bluetooth") { onSendCommand("#BT ${if (it) "ON" else "OFF"}") }
                 HorizontalDivider()
-                ToggleRow(
-                    label = stringResource(R.string.silent_mode),
-                    checked = state.isSilentMode,
-                    onCheckedChange = { onSendCommand("#STIL ${if (it) "ON" else "OFF"}") }
-                )
+                OnOffRow(stringResource(R.string.silent_mode)) { onSendCommand("#STIL ${if (it) "ON" else "OFF"}") }
             }
         }
 
@@ -320,9 +308,7 @@ fun SettingsPreview() {
     SeniorenBeheerderTheme {
         SettingsContent(
             state = SeniorState(
-                volumeLevel = 10,
-                isWifiEnabled = true,
-                isSilentMode = false
+                volumeLevel = 10
             ),
             onSendCommand = {}
         )
@@ -345,17 +331,15 @@ fun SettingsCard(title: String, icon: androidx.compose.ui.graphics.vector.ImageV
     }
 }
 
+/** Two buttons, not a switch: the senior's phone doesn't report these settings, so a switch would always show "off". */
 @Composable
-fun ToggleRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FittedText(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+fun OnOffRow(label: String, onSet: (Boolean) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(label, style = MaterialTheme.typography.bodyLarge)
+        ButtonGrid {
+            OutlinedButton(onClick = { onSet(true) }) { Text(stringResource(R.string.on)) }
+            OutlinedButton(onClick = { onSet(false) }) { Text(stringResource(R.string.off)) }
+        }
     }
 }
 

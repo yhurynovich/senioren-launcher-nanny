@@ -39,13 +39,15 @@
     <string name="senior_location">Position du senior</string>
     <string name="request_location">Demander la position</string>
     <string name="request_location_desc">Demander la position GPS actuelle</string>
+    <string name="location_sent">Position envoyée : %1$s</string>
+    <string name="just_now">à l\'instant</string>
     <string name="section_interaction">Interaction directe</string>
     <string name="ring">Faire sonner</string>
     <string name="call_me">Rappelle-moi</string>
     <string name="tools">Outils</string>
     <string name="flashlight">Lampe torche</string>
-    <string name="on">Allumer</string>
-    <string name="off">Éteindre</string>
+    <string name="on">Activer</string>
+    <string name="off">Désactiver</string>
     <string name="screen_message">Message à l\'écran</string>
     <string name="screen_message_hint">Écrivez un message pour le senior…</string>
     <string name="send">Envoyer</string>

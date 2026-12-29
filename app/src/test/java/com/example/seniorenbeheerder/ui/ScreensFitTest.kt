@@ -53,6 +53,10 @@ abstract class ScreensFitTest(private val lang: String) {
     @Test fun care() = check("care") { ZorgAgendaContent(state = state, onSendCommand = {}, onHandleIncomingSms = {}) }
     @Test fun settings() = check("settings") { SettingsContent(state = state, onSendCommand = {}) }
     @Test fun safety() = check("safety") { SafetyContent(state = state, onSendCommand = {}, onHandleIncomingSms = {}) }
+    @Test fun locationAge() = check("location") {
+        Column { listOf(0L, 5L, 180L, 1500L).forEach { LocationAge(System.currentTimeMillis() - it * 60_000) } }
+    }
+    @Test fun nothingReportedYet() = check("new") { DashboardContent(SeniorState(phoneNumber = "+1 555-010-0199"), {}, {}, {}) }
     @Test fun tabs() = check("tabs") { TabBar(AppDestinations.DASHBOARD) {} }
 
     private fun check(name: String, content: @Composable () -> Unit) {

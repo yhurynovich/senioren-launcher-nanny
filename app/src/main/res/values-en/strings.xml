@@ -39,6 +39,8 @@
     <string name="senior_location">Senior\'s location</string>
     <string name="request_location">Request Location</string>
     <string name="request_location_desc">Request the current GPS position</string>
+    <string name="location_sent">Location sent: %1$s</string>
+    <string name="just_now">just now</string>
     <string name="section_interaction">Direct Interaction</string>
     <string name="ring">Ring</string>
     <string name="call_me">Call me</string>

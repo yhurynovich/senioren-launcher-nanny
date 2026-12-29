@@ -39,6 +39,8 @@
     <string name="senior_location">Местоположение подопечного</string>
     <string name="request_location">Запросить местоположение</string>
     <string name="request_location_desc">Запросить текущие GPS-координаты</string>
+    <string name="location_sent">Местоположение отправлено: %1$s</string>
+    <string name="just_now">только что</string>
     <string name="section_interaction">Быстрые действия</string>
     <string name="ring">Позвать</string>
     <string name="call_me">Позвони мне</string>

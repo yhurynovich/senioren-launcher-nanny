@@ -29,6 +29,7 @@ class SmsReceiver : BroadcastReceiver() {
             val updateIntent = Intent(ACTION_SMS_UPDATED).setPackage(context.packageName)
             updateIntent.putExtra("sender", sender)
             updateIntent.putExtra("body", body)
+            updateIntent.putExtra("sentAt", messages.first().timestampMillis)
             context.sendBroadcast(updateIntent)
         }
     }

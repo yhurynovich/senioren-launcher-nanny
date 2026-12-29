@@ -17,6 +17,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -57,29 +58,32 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import org.osmdroid.config.Configuration
 import com.example.seniorenbeheerder.ui.DashboardScreen
 import com.example.seniorenbeheerder.ui.FittedText
+import com.example.seniorenbeheerder.ui.MAP_USER_AGENT
 import com.example.seniorenbeheerder.ui.SafetyScreen
 import com.example.seniorenbeheerder.ui.SettingsScreen
 import com.example.seniorenbeheerder.ui.ZorgAgendaScreen
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
 
 class MainActivity : ComponentActivity() {
-    private lateinit var viewModel: SeniorenViewModel
+    // Kept by Android when the phone is rotated or the text size changes, so what the senior's phone reported stays.
+    private val viewModel: SeniorenViewModel by viewModels {
+        viewModelFactory { initializer { SeniorenViewModel(applicationContext) } }
+    }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        viewModel = SeniorenViewModel(this)
-        
+        // Before any map is drawn: load() puts back the package name as the app's name for the map server.
+        Configuration.getInstance().load(applicationContext, getSharedPreferences("osmdroid", Context.MODE_PRIVATE))
+        Configuration.getInstance().userAgentValue = MAP_USER_AGENT
+
         enableEdgeToEdge()
         setContent {
-            val context = LocalContext.current
-            LaunchedEffect(Unit) {
-                Configuration.getInstance().userAgentValue = "SeniorenLauncherNanny/1.0"
-                Configuration.getInstance().load(context, context.getSharedPreferences("osmdroid", Context.MODE_PRIVATE))
-            }
             SeniorenBeheerderTheme {
                 SetupHandler(viewModel)
                 SmsListener(viewModel)
@@ -231,7 +235,10 @@ fun SmsListener(viewModel: SeniorenViewModel) {
                 Log.d("MainActivity", "Received SMS_UPDATED broadcast")
                 val body = intent?.getStringExtra("body") ?: ""
                 // Only replies from the senior's phone update the dashboard.
-                if (viewModel.isFromSenior(intent?.getStringExtra("sender"))) viewModel.handleIncomingSms(body)
+                if (viewModel.isFromSenior(intent?.getStringExtra("sender"))) {
+                    val sentAt = intent?.getLongExtra("sentAt", 0L)?.takeIf { it > 0 } ?: System.currentTimeMillis()
+                    viewModel.handleIncomingSms(body, sentAt)
+                }
             }
         }
         val filter = IntentFilter(com.example.seniorenbeheerder.sms.SmsReceiver.ACTION_SMS_UPDATED)

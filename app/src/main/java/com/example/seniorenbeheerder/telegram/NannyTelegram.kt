@@ -81,8 +81,8 @@ object NannyTelegram {
     private val _senior = MutableStateFlow<TgSenior>(TgSenior.Unknown)
     val senior: StateFlow<TgSenior> = _senior.asStateFlow()
 
-    /** A launcher reply from the senior's Telegram account. Called on the main thread. */
-    @Volatile var onSeniorReply: ((String) -> Unit)? = null
+    /** A launcher reply from the senior's Telegram account and when it was sent (milliseconds). Called on the main thread. */
+    @Volatile var onSeniorReply: ((String, Long) -> Unit)? = null
 
     private val callbacks = ConcurrentHashMap<Long, (JSONObject) -> Unit>()
     /** Temporary message id -> callback with the final id (null: failed), for sends we wait on. */
@@ -332,7 +332,9 @@ object NannyTelegram {
         if (!text.trimStart().startsWith(REPLY_PREFIX)) return
         // Read, so the caregiver's Telegram app doesn't notify about every reply.
         send(obj("viewMessages").put("chat_id", chatId).put("message_ids", JSONArray().put(m.optLong("id"))).put("force_read", true))
-        main.post { onSeniorReply?.invoke(text) }
+        // Replies that came while the app was closed are delivered at the next start, with their own date.
+        val sentAt = m.optLong("date").takeIf { it > 0 }?.times(1000) ?: System.currentTimeMillis()
+        main.post { onSeniorReply?.invoke(text, sentAt) }
     }
 
     /** "0612345678" -> "31612345678" (country of the SIM, else of the phone's language); digits only. */

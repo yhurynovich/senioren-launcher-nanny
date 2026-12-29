@@ -39,6 +39,8 @@
     <string name="senior_location">Yakınınızın konumu</string>
     <string name="request_location">Konum İste</string>
     <string name="request_location_desc">Güncel GPS konumunu iste</string>
+    <string name="location_sent">Konum gönderildi: %1$s</string>
+    <string name="just_now">az önce</string>
     <string name="section_interaction">Hızlı Etkileşim</string>
     <string name="ring">Çaldır</string>
     <string name="call_me">Beni ara</string>

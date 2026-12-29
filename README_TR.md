@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · **Türkçe** · [العربية](README_AR.md) · [Русский](README_RU.md)
+**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · **Türkçe** · [العربية](README_AR.md) · [Русский](README_RU.md)
 
 Bakım verenlerin yaşlı bir yakınlarının güvenliğini ve telefon kullanımını uzaktan yönetmesi için tasarlanmış güçlü ve modern bir Android uygulaması; SMS veya Telegram üzerinden güvenilir bir komut sistemiyle çalışır.
 
@@ -103,13 +103,15 @@ Bu dosya olmadan uygulama normal şekilde derlenir ve yalnızca SMS ile çalış
 - [Nederlands](README_NL.md)
 - [Français](README_FR.md)
 - [Deutsch](README_DE.md)
+- [Italiano](README_IT.md)
+- [Español](README_ES.md)
 - [العربية](README_AR.md)
 - [Русский](README_RU.md)
 
 ---
 
 ## 🙏 Teşekkürler
-Senioren Launcher Nanny, **Amine ([cma58](https://github.com/cma58))** tarafından geliştirilen **Senioren Beheerder** uygulamasına dayanır: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Gösterge paneli, harita ve ilk uzaktan komutlar bu çalışmadan gelir. [Yury](https://github.com/yhurynovich) tarafından sürdürülen bu fork; Telegram kanalı, PIN desteği, güncelleme bildirimleri ve yedi dil ekler. Teşekkürler, Amine!
+Senioren Launcher Nanny, **Amine ([cma58](https://github.com/cma58))** tarafından geliştirilen **Senioren Beheerder** uygulamasına dayanır: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Gösterge paneli, harita ve ilk uzaktan komutlar bu çalışmadan gelir. [Yury](https://github.com/yhurynovich) tarafından sürdürülen bu fork; Telegram kanalı, PIN desteği, güncelleme bildirimleri ve dokuz dil ekler. Teşekkürler, Amine!
 
 ---
 

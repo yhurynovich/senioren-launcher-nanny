@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐** [English](README.md) · [Nederlands](README_NL.md) · **Français** · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
+**🌐** [English](README.md) · [Nederlands](README_NL.md) · **Français** · [Deutsch](README_DE.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
 
 Une application Android moderne et complète qui permet aux aidants de gérer à distance la sécurité et l'utilisation du téléphone d'une personne âgée, grâce à un système de commandes fiable par SMS ou par Telegram.
 
@@ -102,6 +102,8 @@ Sans ce fichier, l'application se compile normalement et fonctionne uniquement p
 - [English](README.md)
 - [Nederlands](README_NL.md)
 - [Deutsch](README_DE.md)
+- [Italiano](README_IT.md)
+- [Español](README_ES.md)
 - [Türkçe](README_TR.md)
 - [العربية](README_AR.md)
 - [Русский](README_RU.md)
@@ -109,7 +111,7 @@ Sans ce fichier, l'application se compile normalement et fonctionne uniquement p
 ---
 
 ## 🙏 Remerciements
-Senioren Launcher Nanny est basé sur **Senioren Beheerder**, créé par **Amine ([cma58](https://github.com/cma58))** : [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Le tableau de bord, la carte et les premières commandes à distance viennent de ce travail. Ce fork, maintenu par [Yury](https://github.com/yhurynovich), ajoute le canal Telegram, la prise en charge du NIP, les avis de mise à jour et sept langues. Merci, Amine !
+Senioren Launcher Nanny est basé sur **Senioren Beheerder**, créé par **Amine ([cma58](https://github.com/cma58))** : [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Le tableau de bord, la carte et les premières commandes à distance viennent de ce travail. Ce fork, maintenu par [Yury](https://github.com/yhurynovich), ajoute le canal Telegram, la prise en charge du NIP, les avis de mise à jour et neuf langues. Merci, Amine !
 
 ---
 

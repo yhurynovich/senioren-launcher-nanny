@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐** **English** · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
+**🌐** **English** · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
 
 A powerful, modern Android application designed for caregivers to remotely manage the safety and device usage of seniors through a robust command system over SMS or Telegram.
 
@@ -100,6 +100,8 @@ Without that file the app builds normally and works over SMS only. The build dow
 - [Nederlands](README_NL.md)
 - [Français](README_FR.md)
 - [Deutsch](README_DE.md)
+- [Italiano](README_IT.md)
+- [Español](README_ES.md)
 - [Türkçe](README_TR.md)
 - [العربية](README_AR.md)
 - [Русский](README_RU.md)
@@ -107,7 +109,7 @@ Without that file the app builds normally and works over SMS only. The build dow
 ---
 
 ## 🙏 Credits
-Senioren Launcher Nanny is based on **Senioren Beheerder** by **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). The dashboard, the map and the first remote commands come from that work. This fork, maintained by [Yury](https://github.com/yhurynovich), adds the Telegram channel, PIN support, update notifications and seven languages. Thank you, Amine!
+Senioren Launcher Nanny is based on **Senioren Beheerder** by **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). The dashboard, the map and the first remote commands come from that work. This fork, maintained by [Yury](https://github.com/yhurynovich), adds the Telegram channel, PIN support, update notifications and nine languages. Thank you, Amine!
 
 ---
 

@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐** [English](README.md) · **Nederlands** · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
+**🌐** [English](README.md) · **Nederlands** · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
 
 Een krachtige, moderne Android-applicatie ontworpen voor mantelzorgers om de veiligheid en het toestelgebruik van senioren op afstand te beheren via een robuust commandosysteem per SMS of Telegram.
 
@@ -100,6 +100,8 @@ Zonder dat bestand bouwt de app gewoon en werkt hij alleen per SMS. De build dow
 - [English](README.md)
 - [Français](README_FR.md)
 - [Deutsch](README_DE.md)
+- [Italiano](README_IT.md)
+- [Español](README_ES.md)
 - [Türkçe](README_TR.md)
 - [العربية](README_AR.md)
 - [Русский](README_RU.md)
@@ -107,7 +109,7 @@ Zonder dat bestand bouwt de app gewoon en werkt hij alleen per SMS. De build dow
 ---
 
 ## 🙏 Met dank aan
-Senioren Launcher Nanny is gebaseerd op **Senioren Beheerder** van **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Het dashboard, de kaart en de eerste commando's op afstand komen uit dat werk. Deze fork, onderhouden door [Yury](https://github.com/yhurynovich), voegt het Telegram-kanaal, PIN-ondersteuning, update-meldingen en zeven talen toe. Bedankt, Amine!
+Senioren Launcher Nanny is gebaseerd op **Senioren Beheerder** van **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Het dashboard, de kaart en de eerste commando's op afstand komen uit dat werk. Deze fork, onderhouden door [Yury](https://github.com/yhurynovich), voegt het Telegram-kanaal, PIN-ondersteuning, update-meldingen en negen talen toe. Bedankt, Amine!
 
 ---
 

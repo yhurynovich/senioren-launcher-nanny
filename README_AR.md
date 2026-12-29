@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · **العربية** · [Русский](README_RU.md)
+**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · **العربية** · [Русский](README_RU.md)
 
 <div dir="rtl">
 
@@ -109,13 +109,15 @@ apiHash=your_api_hash
 - [Nederlands](README_NL.md)
 - [Français](README_FR.md)
 - [Deutsch](README_DE.md)
+- [Italiano](README_IT.md)
+- [Español](README_ES.md)
 - [Türkçe](README_TR.md)
 - [Русский](README_RU.md)
 
 ---
 
 ## 🙏 شكر وتقدير
-يعتمد Senioren Launcher Nanny على تطبيق **Senioren Beheerder** الذي أنشأه **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). لوحة المعلومات والخريطة والأوامر عن بُعد الأولى مأخوذة من ذلك العمل. يضيف هذا الفرع، الذي يتولاه [Yury](https://github.com/yhurynovich)، قناة تيليغرام ودعم رمز PIN وإشعارات التحديث واللغات السبع. شكرًا يا Amine!
+يعتمد Senioren Launcher Nanny على تطبيق **Senioren Beheerder** الذي أنشأه **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). لوحة المعلومات والخريطة والأوامر عن بُعد الأولى مأخوذة من ذلك العمل. يضيف هذا الفرع، الذي يتولاه [Yury](https://github.com/yhurynovich)، قناة تيليغرام ودعم رمز PIN وإشعارات التحديث واللغات التسع. شكرًا يا Amine!
 
 ---
 

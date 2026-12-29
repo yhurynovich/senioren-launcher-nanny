@@ -106,6 +106,8 @@ private fun ComposeTestRule.brokenTexts(): List<String> =
 @Config(sdk = [34], qualifiers = "en-w360dp-h2600dp-xhdpi", application = Application::class) class EnglishFitTest : ScreensFitTest("en")
 @Config(sdk = [34], qualifiers = "fr-w360dp-h2600dp-xhdpi", application = Application::class) class FrenchFitTest : ScreensFitTest("fr")
 @Config(sdk = [34], qualifiers = "de-w360dp-h2600dp-xhdpi", application = Application::class) class GermanFitTest : ScreensFitTest("de")
+@Config(sdk = [34], qualifiers = "it-w360dp-h2600dp-xhdpi", application = Application::class) class ItalianFitTest : ScreensFitTest("it")
+@Config(sdk = [34], qualifiers = "es-w360dp-h2600dp-xhdpi", application = Application::class) class SpanishFitTest : ScreensFitTest("es")
 @Config(sdk = [34], qualifiers = "tr-w360dp-h2600dp-xhdpi", application = Application::class) class TurkishFitTest : ScreensFitTest("tr")
 @Config(sdk = [34], qualifiers = "ar-ldrtl-w360dp-h2600dp-xhdpi", application = Application::class) class ArabicFitTest : ScreensFitTest("ar")
 @Config(sdk = [34], qualifiers = "ru-w360dp-h2600dp-xhdpi", application = Application::class) class RussianFitTest : ScreensFitTest("ru")

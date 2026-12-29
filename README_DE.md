@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · **Deutsch** · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
+**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · **Deutsch** · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · [Русский](README_RU.md)
 
 Eine leistungsstarke, moderne Android-App, mit der pflegende Angehörige die Sicherheit und die Telefonnutzung älterer Menschen aus der Ferne verwalten können – über ein zuverlässiges Befehlssystem per SMS oder Telegram.
 
@@ -102,6 +102,8 @@ Ohne diese Datei lässt sich die App ganz normal bauen und funktioniert nur per 
 - [English](README.md)
 - [Nederlands](README_NL.md)
 - [Français](README_FR.md)
+- [Italiano](README_IT.md)
+- [Español](README_ES.md)
 - [Türkçe](README_TR.md)
 - [العربية](README_AR.md)
 - [Русский](README_RU.md)
@@ -109,7 +111,7 @@ Ohne diese Datei lässt sich die App ganz normal bauen und funktioniert nur per 
 ---
 
 ## 🙏 Danksagung
-Senioren Launcher Nanny basiert auf **Senioren Beheerder** von **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Das Dashboard, die Karte und die ersten Fernbefehle stammen aus dieser Arbeit. Dieser Fork, betreut von [Yury](https://github.com/yhurynovich), ergänzt den Telegram-Kanal, PIN-Unterstützung, Update-Hinweise und sieben Sprachen. Danke, Amine!
+Senioren Launcher Nanny basiert auf **Senioren Beheerder** von **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Das Dashboard, die Karte und die ersten Fernbefehle stammen aus dieser Arbeit. Dieser Fork, betreut von [Yury](https://github.com/yhurynovich), ergänzt den Telegram-Kanal, PIN-Unterstützung, Update-Hinweise und neun Sprachen. Danke, Amine!
 
 ---
 

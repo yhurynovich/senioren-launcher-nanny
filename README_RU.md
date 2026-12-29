@@ -4,7 +4,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
 [![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-green.svg)](https://developer.android.com)
 
-**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · **Русский**
+**🌐** [English](README.md) · [Nederlands](README_NL.md) · [Français](README_FR.md) · [Deutsch](README_DE.md) · [Italiano](README_IT.md) · [Español](README_ES.md) · [Türkçe](README_TR.md) · [العربية](README_AR.md) · **Русский**
 
 Мощное современное Android-приложение для тех, кто ухаживает за пожилыми людьми: оно позволяет удалённо следить за безопасностью пожилого человека и использованием его телефона с помощью надёжной системы команд по SMS или через Telegram.
 
@@ -101,13 +101,15 @@ apiHash=ваш_api_hash
 - [Nederlands](README_NL.md)
 - [Français](README_FR.md)
 - [Deutsch](README_DE.md)
+- [Italiano](README_IT.md)
+- [Español](README_ES.md)
 - [Türkçe](README_TR.md)
 - [العربية](README_AR.md)
 
 ---
 
 ## 🙏 Авторы
-Senioren Launcher Nanny основан на приложении **Senioren Beheerder**, которое создал **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Панель состояния, карта и первые удалённые команды взяты оттуда. Этот форк, который ведёт [Yury](https://github.com/yhurynovich), добавляет канал Telegram, поддержку PIN-кода, уведомления об обновлениях и семь языков. Спасибо, Amine!
+Senioren Launcher Nanny основан на приложении **Senioren Beheerder**, которое создал **Amine ([cma58](https://github.com/cma58))**: [cma58/SeniorenBeheerder](https://github.com/cma58/SeniorenBeheerder). Панель состояния, карта и первые удалённые команды взяты оттуда. Этот форк, который ведёт [Yury](https://github.com/yhurynovich), добавляет канал Telegram, поддержку PIN-кода, уведомления об обновлениях и девять языков. Спасибо, Amine!
 
 ---
 

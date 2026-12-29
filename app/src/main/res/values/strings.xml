@@ -98,7 +98,7 @@
     <string name="screen_timeout">Scherm Timeout</string>
     <string name="minutes_short">%1$sm</string>
     <string name="timeout_max">MAX</string>
-    <string name="app_management">App Management</string>
+    <string name="app_management">App-beheer</string>
     <string name="open_app">App Openen</string>
     <string name="app_list">App Lijst</string>
     <string name="clear_notifications">Notificaties opschonen</string>
@@ -112,7 +112,7 @@
     <string name="open_app_title">App openen op afstand</string>
     <string name="app_name_label">Naam van de app</string>
     <string name="app_name_hint">Bijv: Photos of Camera</string>
-    <string name="open">Open</string>
+    <string name="open">Openen</string>
     <string name="care_title">Zorg &amp; Agenda</string>
     <string name="today">Vandaag</string>
     <string name="alarms">Wekkers</string>
@@ -121,11 +121,11 @@
     <string name="add_medication">Medicatie Toevoegen</string>
     <string name="medication_name">Naam Medicijn</string>
     <string name="time_example">Tijd (bijv. 08:30)</string>
-    <string name="remind">Remind</string>
+    <string name="remind">Herinneren</string>
     <string name="update_stock">Voorraad Bijwerken</string>
     <string name="stock_item_name">Naam Pil/Item</string>
     <string name="stock_amount">Aantal over</string>
-    <string name="update">Update</string>
+    <string name="update">Bijwerken</string>
     <string name="new_appointment">Nieuwe Afspraak</string>
     <string name="appointment_what">Wat: (bijv. Tandarts)</string>
     <string name="appointment_when">Wanneer: (DD-MM)</string>

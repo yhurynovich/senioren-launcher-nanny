@@ -80,6 +80,16 @@ android {
         compose = true
         buildConfig = true
     }
+
+    // Screen tests (src/test/.../ui/ScreensFitTest.kt) run the real screens on the computer with Robolectric.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.maxHeapSize = "2g"
+            it.maxParallelForks = minOf(3, Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
+            it.systemProperty("uiShots", layout.buildDirectory.dir("ui-shots").get().asFile.path)
+        }
+    }
 }
 
 // Downloads the prebuilt TDLib (libtdjson.so) at a pinned version and verifies its SHA-256
@@ -122,6 +132,9 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation("org.osmdroid:osmdroid-android:6.1.18")
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import org.osmdroid.config.Configuration
 import com.example.seniorenbeheerder.ui.DashboardScreen
+import com.example.seniorenbeheerder.ui.FittedText
 import com.example.seniorenbeheerder.ui.SafetyScreen
 import com.example.seniorenbeheerder.ui.SettingsScreen
 import com.example.seniorenbeheerder.ui.ZorgAgendaScreen
@@ -247,18 +248,7 @@ fun SeniorenBeheerderApp(viewModel: SeniorenViewModel) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.DASHBOARD) }
 
     Scaffold(
-        bottomBar = {
-            NavigationBar {
-                AppDestinations.entries.forEach { destination ->
-                    NavigationBarItem(
-                        selected = currentDestination == destination,
-                        onClick = { currentDestination = destination },
-                        icon = { Icon(destination.icon, contentDescription = stringResource(destination.label)) },
-                        label = { Text(stringResource(destination.label)) }
-                    )
-                }
-            }
-        }
+        bottomBar = { TabBar(currentDestination) { currentDestination = it } }
     ) { innerPadding ->
         val modifier = Modifier.padding(innerPadding)
         when (currentDestination) {
@@ -266,6 +256,21 @@ fun SeniorenBeheerderApp(viewModel: SeniorenViewModel) {
             AppDestinations.ZORG -> ZorgAgendaScreen(viewModel, modifier)
             AppDestinations.INSTELLINGEN -> SettingsScreen(viewModel, modifier)
             AppDestinations.VEILIGHEID -> SafetyScreen(viewModel, modifier)
+        }
+    }
+}
+
+@Composable
+fun TabBar(current: AppDestinations, onSelect: (AppDestinations) -> Unit) {
+    val labels = AppDestinations.entries.map { stringResource(it.label) }
+    NavigationBar {
+        AppDestinations.entries.forEach { destination ->
+            NavigationBarItem(
+                selected = current == destination,
+                onClick = { onSelect(destination) },
+                icon = { Icon(destination.icon, contentDescription = stringResource(destination.label)) },
+                label = { FittedText(stringResource(destination.label), maxLines = 1, group = labels) }
+            )
         }
     }
 }

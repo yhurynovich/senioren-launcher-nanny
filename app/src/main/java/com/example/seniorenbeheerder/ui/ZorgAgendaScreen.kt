@@ -58,20 +58,18 @@ fun ZorgAgendaContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        Text(stringResource(R.string.care_title), style = MaterialTheme.typography.headlineMedium)
+        FittedText(stringResource(R.string.care_title), style = MaterialTheme.typography.headlineMedium)
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonGrid {
             Button(
-                onClick = { onSendCommand("#AGENDA_VANDAAG") },
-                modifier = Modifier.weight(1f)
+                onClick = { onSendCommand("#AGENDA_VANDAAG") }
             ) {
                 Icon(Icons.Default.DateRange, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
                 Text(stringResource(R.string.today))
             }
             Button(
-                onClick = { onSendCommand("#WEKKERS_LIJST") },
-                modifier = Modifier.weight(1f)
+                onClick = { onSendCommand("#WEKKERS_LIJST") }
             ) {
                 Icon(Icons.Default.Alarm, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
@@ -82,7 +80,7 @@ fun ZorgAgendaContent(
         if (state.agendaToday.isNotEmpty()) {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(R.string.overview), style = MaterialTheme.typography.titleMedium)
+                    FittedText(stringResource(R.string.overview), style = MaterialTheme.typography.titleMedium)
                     state.agendaToday.forEach { item ->
                         Text("• $item", style = MaterialTheme.typography.bodyMedium)
                     }
@@ -100,8 +98,8 @@ fun ZorgAgendaContent(
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.add_medication), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(value = medicijnNaam, onValueChange = { medicijnNaam = it }, label = { Text(stringResource(R.string.medication_name)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = medicijnTijd, onValueChange = { medicijnTijd = it }, label = { Text(stringResource(R.string.time_example)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = medicijnNaam, onValueChange = { medicijnNaam = it }, label = { FittedText(stringResource(R.string.medication_name), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = medicijnTijd, onValueChange = { medicijnTijd = it }, label = { FittedText(stringResource(R.string.time_example), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
                 Button(onClick = { onSendCommand("#MEDICIJN $medicijnTijd $medicijnNaam") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
                     Text(stringResource(R.string.remind))
                 }
@@ -112,8 +110,8 @@ fun ZorgAgendaContent(
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.update_stock), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(value = voorraadNaam, onValueChange = { voorraadNaam = it }, label = { Text(stringResource(R.string.stock_item_name)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = voorraadAantal, onValueChange = { voorraadAantal = it }, label = { Text(stringResource(R.string.stock_amount)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = voorraadNaam, onValueChange = { voorraadNaam = it }, label = { FittedText(stringResource(R.string.stock_item_name), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = voorraadAantal, onValueChange = { voorraadAantal = it }, label = { FittedText(stringResource(R.string.stock_amount), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
                 Button(onClick = { onSendCommand("#VOORRAAD $voorraadNaam $voorraadAantal") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
                     Text(stringResource(R.string.update))
                 }
@@ -124,10 +122,10 @@ fun ZorgAgendaContent(
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.new_appointment), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(value = agendaTekst, onValueChange = { agendaTekst = it }, label = { Text(stringResource(R.string.appointment_what)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = agendaTekst, onValueChange = { agendaTekst = it }, label = { FittedText(stringResource(R.string.appointment_what), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = agendaDatum, onValueChange = { agendaDatum = it }, label = { Text(stringResource(R.string.appointment_when)) }, modifier = Modifier.weight(1f))
-                    OutlinedTextField(value = agendaTijd, onValueChange = { agendaTijd = it }, label = { Text(stringResource(R.string.appointment_time)) }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = agendaDatum, onValueChange = { agendaDatum = it }, label = { FittedText(stringResource(R.string.appointment_when), maxLines = 1) }, modifier = Modifier.weight(1f))
+                    OutlinedTextField(value = agendaTijd, onValueChange = { agendaTijd = it }, label = { FittedText(stringResource(R.string.appointment_time), maxLines = 1) }, modifier = Modifier.weight(1f))
                 }
                 Button(onClick = { onSendCommand("#AGENDA $agendaDatum $agendaTijd $agendaTekst") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
                     Text(stringResource(R.string.schedule))
@@ -139,8 +137,8 @@ fun ZorgAgendaContent(
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.new_alarm), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(value = wekkerTijd, onValueChange = { wekkerTijd = it }, label = { Text(stringResource(R.string.alarm_time)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = wekkerLabel, onValueChange = { wekkerLabel = it }, label = { Text(stringResource(R.string.alarm_label)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = wekkerTijd, onValueChange = { wekkerTijd = it }, label = { FittedText(stringResource(R.string.alarm_time), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = wekkerLabel, onValueChange = { wekkerLabel = it }, label = { FittedText(stringResource(R.string.alarm_label), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
                 Button(onClick = { onSendCommand("#WEKKER $wekkerTijd $wekkerLabel") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
                     Text(stringResource(R.string.set_alarm))
                 }

@@ -47,7 +47,7 @@ fun SafetyContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        Text(stringResource(R.string.safety_title), style = MaterialTheme.typography.headlineMedium)
+        FittedText(stringResource(R.string.safety_title), style = MaterialTheme.typography.headlineMedium)
 
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -94,14 +94,12 @@ fun SafetyContent(
                     style = MaterialTheme.typography.bodySmall
                 )
                 // Two buttons, not a switch: the Nanny doesn't know whether the bar is shown right now.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ButtonGrid {
                     OutlinedButton(
-                        onClick = { onSendCommand("#SOS_BALK ON") },
-                        modifier = Modifier.weight(1f)
+                        onClick = { onSendCommand("#SOS_BALK ON") }
                     ) { Text(stringResource(R.string.sos_bar_show)) }
                     OutlinedButton(
-                        onClick = { onSendCommand("#SOS_BALK OFF") },
-                        modifier = Modifier.weight(1f)
+                        onClick = { onSendCommand("#SOS_BALK OFF") }
                     ) { Text(stringResource(R.string.sos_bar_hide)) }
                 }
             }
@@ -109,18 +107,16 @@ fun SafetyContent(
 
         Text(stringResource(R.string.remote_help), style = MaterialTheme.typography.titleMedium)
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonGrid {
             Button(
-                onClick = { onSendCommand("#PING") },
-                modifier = Modifier.weight(1f)
+                onClick = { onSendCommand("#PING") }
             ) {
                 Icon(Icons.Default.CheckCircle, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
                 Text(stringResource(R.string.ask_ok))
             }
             Button(
-                onClick = { onSendCommand("#SPEAKER") },
-                modifier = Modifier.weight(1f)
+                onClick = { onSendCommand("#SPEAKER") }
             ) {
                 Icon(Icons.Default.VolumeUp, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
@@ -130,18 +126,16 @@ fun SafetyContent(
 
         Text(stringResource(R.string.diagnostics), style = MaterialTheme.typography.titleMedium)
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonGrid {
             Button(
-                onClick = { onSendCommand("#PRIVACY") },
-                modifier = Modifier.weight(1f)
+                onClick = { onSendCommand("#PRIVACY") }
             ) {
                 Icon(Icons.Default.Shield, contentDescription = null)
                 Spacer(Modifier.width(4.dp))
-                Text(stringResource(R.string.privacy_status))
+                FittedText(stringResource(R.string.privacy_status))
             }
             Button(
-                onClick = { onSendCommand("#INFO_PLUS") },
-                modifier = Modifier.weight(1f)
+                onClick = { onSendCommand("#INFO_PLUS") }
             ) {
                 Icon(Icons.Default.Info, contentDescription = null)
                 Spacer(Modifier.width(4.dp))

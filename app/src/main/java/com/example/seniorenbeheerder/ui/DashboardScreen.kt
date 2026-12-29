@@ -64,50 +64,50 @@ fun DashboardContent(
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         // High-end Header
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
                 .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f))
-                .padding(20.dp)
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         stringResource(R.string.dashboard_managing),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    Text(
+                    FittedText(
                         text = if (state.phoneNumber.isBlank()) stringResource(R.string.not_set) else state.phoneNumber,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
+                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                        maxLines = 1
                     )
                 }
-                Row {
-                    FilledIconButton(
-                        onClick = { showPhoneDialog = true },
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            contentColor = MaterialTheme.colorScheme.primary
-                        )
-                    ) {
-                        Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit))
-                    }
-                    Spacer(Modifier.width(8.dp))
-                    Button(
-                        onClick = { onSendCommand("#STATUS") },
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.sync))
-                    }
+                FilledIconButton(
+                    onClick = { showPhoneDialog = true },
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.primary
+                    )
+                ) {
+                    Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.edit))
                 }
+            }
+            // Own row: next to the number there is no room for it with a large font
+            Button(
+                onClick = { onSendCommand("#STATUS") },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp)
+            ) {
+                Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.sync))
             }
         }
 
@@ -122,6 +122,8 @@ fun DashboardContent(
         }
 
         // Stats Grid
+        val statTitles = listOf(stringResource(R.string.battery), stringResource(R.string.network), stringResource(R.string.volume))
+        val statValues = listOf("${state.batteryLevel}%", stringResource(R.string.signal), "${state.volumeLevel}/10")
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -131,14 +133,14 @@ fun DashboardContent(
                 "${state.batteryLevel}%",
                 if (state.batteryLevel > 20) Icons.Outlined.BatteryFull else Icons.Outlined.BatteryAlert,
                 if (state.batteryLevel > 20) MaterialTheme.colorScheme.primary else Color.Red,
-                Modifier.weight(1f)
+                statTitles, statValues, Modifier.weight(1f)
             )
             StatusCard(
                 stringResource(R.string.network),
                 stringResource(R.string.signal),
                 Icons.Outlined.NetworkCheck,
                 MaterialTheme.colorScheme.secondary,
-                Modifier.weight(1f),
+                statTitles, statValues, Modifier.weight(1f),
                 onClick = { onSendCommand("#NETWERK") }
             )
             StatusCard(
@@ -146,7 +148,7 @@ fun DashboardContent(
                 "${state.volumeLevel}/10",
                 Icons.Outlined.VolumeUp,
                 MaterialTheme.colorScheme.tertiary,
-                Modifier.weight(1f)
+                statTitles, statValues, Modifier.weight(1f)
             )
         }
 
@@ -218,13 +220,12 @@ fun DashboardContent(
 
         // Quick Actions
         SectionHeader(stringResource(R.string.section_interaction))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        ButtonGrid(spacing = 12.dp) {
             ModernActionButton(
                 text = stringResource(R.string.ring),
                 icon = Icons.Outlined.NotificationsActive,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.weight(1f),
                 onClick = { onSendCommand("#ZOEK") }
             )
             ModernActionButton(
@@ -232,7 +233,6 @@ fun DashboardContent(
                 icon = Icons.Outlined.Call,
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.weight(1f),
                 onClick = { onSendCommand("#BEL_TERUG") }
             )
         }
@@ -248,7 +248,7 @@ fun DashboardContent(
                 
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(R.string.flashlight), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    FittedText(stringResource(R.string.flashlight), modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                     
                     Row {
                         FilledTonalIconButton(onClick = { onSendCommand("#LAMP ON") }) {
@@ -332,7 +332,7 @@ fun SectionHeader(title: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StatusCard(title: String, value: String, icon: ImageVector, iconColor: Color, modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
+fun StatusCard(title: String, value: String, icon: ImageVector, iconColor: Color, titles: List<String>, values: List<String>, modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
     Card(
         modifier = modifier,
         onClick = onClick,
@@ -348,8 +348,8 @@ fun StatusCard(title: String, value: String, icon: ImageVector, iconColor: Color
         ) {
             Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(24.dp))
             Spacer(Modifier.height(12.dp))
-            Text(title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            FittedText(title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, group = titles)
+            FittedText(value, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), maxLines = 1, group = values)
         }
     }
 }
@@ -358,7 +358,7 @@ fun StatusCard(title: String, value: String, icon: ImageVector, iconColor: Color
 fun ModernActionButton(text: String, icon: ImageVector, containerColor: Color, contentColor: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Button(
         onClick = onClick,
-        modifier = modifier.height(64.dp),
+        modifier = modifier.heightIn(min = 64.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
         contentPadding = PaddingValues(12.dp)
@@ -394,8 +394,8 @@ fun OutlinedActionTile(title: String, subtitle: String, icon: ImageVector, onCli
             }
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FittedText(title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                FittedText(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.outline)
         }

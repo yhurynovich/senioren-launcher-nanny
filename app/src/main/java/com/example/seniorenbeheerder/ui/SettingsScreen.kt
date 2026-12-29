@@ -62,7 +62,7 @@ fun SettingsContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
-        Text(stringResource(R.string.device_settings), style = MaterialTheme.typography.headlineMedium)
+        FittedText(stringResource(R.string.device_settings), style = MaterialTheme.typography.headlineMedium)
 
         // SMS or Telegram: how all commands on every screen reach the senior's phone.
         ChannelCard(channel = state.channel, onChannelChange = onChannelChange)
@@ -83,14 +83,12 @@ fun SettingsContent(
             Text(stringResource(R.string.volume_keep_desc), style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(8.dp))
             // Two buttons, not a switch: the Nanny doesn't know whether it is on right now.
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonGrid {
                 OutlinedButton(
-                    onClick = { onSendCommand("#VOLUME_VAST ON") },
-                    modifier = Modifier.weight(1f)
+                    onClick = { onSendCommand("#VOLUME_VAST ON") }
                 ) { Text(stringResource(R.string.volume_keep_on)) }
                 OutlinedButton(
-                    onClick = { onSendCommand("#VOLUME_VAST OFF") },
-                    modifier = Modifier.weight(1f)
+                    onClick = { onSendCommand("#VOLUME_VAST OFF") }
                 ) { Text(stringResource(R.string.volume_keep_off)) }
             }
         }
@@ -155,11 +153,10 @@ fun SettingsContent(
         }
 
         SettingsCard(title = stringResource(R.string.screen_timeout), icon = Icons.Default.Timer) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonGrid {
                 listOf("1", "2", "5", "MAX").forEach { min ->
                     OutlinedButton(
-                        onClick = { onSendCommand("#SCHERM_TIJD $min") },
-                        modifier = Modifier.weight(1f)
+                        onClick = { onSendCommand("#SCHERM_TIJD $min") }
                     ) {
                         Text(if (min == "MAX") stringResource(R.string.timeout_max) else stringResource(R.string.minutes_short, min))
                     }
@@ -170,13 +167,13 @@ fun SettingsContent(
         Text(stringResource(R.string.app_management), style = MaterialTheme.typography.titleMedium)
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { showOpenAppDialog = true }, modifier = Modifier.weight(1f)) {
+            ButtonGrid {
+                Button(onClick = { showOpenAppDialog = true }) {
                     Icon(Icons.Default.OpenInNew, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.open_app))
                 }
-                Button(onClick = { onSendCommand("#APP_LIJST") }, modifier = Modifier.weight(1f)) {
+                Button(onClick = { onSendCommand("#APP_LIJST") }) {
                     Icon(Icons.Default.List, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.app_list))
@@ -197,7 +194,7 @@ fun SettingsContent(
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // The PIN chosen on the senior's phone: sent in front of every command (changes need it).
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column {
                 OutlinedTextField(
                     value = helperPin,
                     onValueChange = { if (it.length <= 4 && it.all(Char::isDigit)) helperPin = it },
@@ -210,9 +207,9 @@ fun SettingsContent(
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword),
                     visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                     singleLine = true,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth()
                 )
-                Button(onClick = { onSavePin(helperPin) }, enabled = helperPin.length == 4 && helperPin != state.pin) {
+                Button(onClick = { onSavePin(helperPin) }, modifier = Modifier.align(Alignment.End), enabled = helperPin.length == 4 && helperPin != state.pin) {
                     Text(stringResource(R.string.save))
                 }
             }
@@ -223,10 +220,9 @@ fun SettingsContent(
                 Text(stringResource(R.string.change_pin))
             }
             
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ButtonGrid {
                 Button(
                     onClick = { onSendCommand("#UPGRADE") },
-                    modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
                 ) {
                     Icon(Icons.Default.SystemUpdate, contentDescription = null)
@@ -235,7 +231,6 @@ fun SettingsContent(
                 }
                 Button(
                     onClick = { onSendCommand("#RESTART") },
-                    modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
                 ) {
                     Icon(Icons.Default.RestartAlt, contentDescription = null)
@@ -356,10 +351,10 @@ fun ToggleRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Uni
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge)
+        FittedText(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Switch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- An orange heart sending signal arcs: caring for the senior from a distance.
+<!-- A phone with a heart on its screen: caring for the senior by phone.
      Kept inside the 66dp safe zone; the legacy mipmap PNGs are rendered from the same shapes. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -7,18 +7,15 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,25h20a7,7 0,0 1,7 7v44a7,7 0,0 1,-7 7h-20a7,7 0,0 1,-7 -7v-44a7,7 0,0 1,7 -7z" />
+    <path
+        android:fillColor="#1F3A5F"
+        android:pathData="M43.5,31h21a2.5,2.5 0,0 1,2.5 2.5v37a2.5,2.5 0,0 1,-2.5 2.5h-21a2.5,2.5 0,0 1,-2.5 -2.5v-37a2.5,2.5 0,0 1,2.5 -2.5z" />
+    <path
         android:fillColor="#F4892A"
-        android:pathData="M49,77.5C49,77.5 30.25,66.25 30.25,53.75C30.25,46.875 35.875,42.5 41.5,42.5C45.25,42.5 47.75,44.375 49,46.875C50.25,44.375 52.75,42.5 56.5,42.5C62.125,42.5 67.75,46.875 67.75,53.75C67.75,66.25 49,77.5 49,77.5Z" />
+        android:pathData="M54,61.833C54,61.833 44,55.833 44,49.167C44,45.5 47,43.167 50,43.167C52,43.167 53.333,44.167 54,45.5C54.667,44.167 56,43.167 58,43.167C61,43.167 64,45.5 64,49.167C64,55.833 54,61.833 54,61.833Z" />
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="5"
-        android:strokeLineCap="round"
-        android:pathData="M59.431,35.213A14,14 0,0 1,70.787 46.569" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="5"
-        android:strokeLineCap="round"
-        android:pathData="M60.647,28.319A21,21 0,0 1,77.681 45.353" />
+        android:fillColor="#1F3A5F"
+        android:pathData="M51.8,78a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0z" />
 </vector>

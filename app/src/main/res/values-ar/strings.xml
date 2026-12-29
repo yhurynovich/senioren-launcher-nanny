@@ -26,6 +26,7 @@
     <string name="call_details_header">تفاصيل المكالمة:</string>
     <string name="set_phone_first">اضبط رقم الهاتف أولًا</string>
     <string name="send_error">فشل الإرسال: %1$s</string>
+    <string name="sms_not_sent">لم تُرسل رسالة SMS. تحقق من شبكة الهاتف المحمول وبطاقة SIM والرصيد في هذا الهاتف.</string>
     <string name="dashboard_managing">إدارة كبير السن</string>
     <string name="not_set">غير محدد</string>
     <string name="edit">تعديل</string>

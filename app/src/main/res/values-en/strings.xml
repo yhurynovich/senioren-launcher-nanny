@@ -26,6 +26,7 @@
     <string name="call_details_header">Call details:</string>
     <string name="set_phone_first">Set a phone number first</string>
     <string name="send_error">Sending failed: %1$s</string>
+    <string name="sms_not_sent">SMS not sent. Check this phone\'s mobile network, SIM card and credit.</string>
     <string name="dashboard_managing">Managing senior</string>
     <string name="not_set">Not set</string>
     <string name="edit">Edit</string>

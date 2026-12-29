@@ -124,7 +124,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         Log.d("SeniorenViewModel", "Sending command: ${trimmed.substringBefore(' ')}")
         state = state.copy(isSyncing = true)
         if (state.channel != Channel.TELEGRAM || !NannyTelegram.isConfigured) {
-            smsSender.sendSms(state.phoneNumber, withPin)
+            smsSender.sendSms(state.phoneNumber, withPin) { sendFailed(trimmed) }
             return
         }
         val number = state.phoneNumber
@@ -135,10 +135,16 @@ class SeniorenViewModel(context: Context) : ViewModel() {
                 TgSend.PENDING -> toast(R.string.tg_pending)
                 TgSend.NOT_READY, TgSend.SENIOR_NOT_FOUND -> {
                     toast(R.string.tg_fallback_sms)
-                    smsSender.sendSms(number, withPin)
+                    smsSender.sendSms(number, withPin) { sendFailed(trimmed) }
                 }
             }
         }
+    }
+
+    /** The SMS with [command] was not sent: no reply will come, so stop waiting for one. */
+    private fun sendFailed(command: String) {
+        if (command.uppercase().startsWith("#PIN ")) pendingNewPin = null
+        state = state.copy(isSyncing = false)
     }
 
     /** Counts a command message in the last hour (kept across restarts); false when the launcher's limit is reached. */
@@ -161,7 +167,8 @@ class SeniorenViewModel(context: Context) : ViewModel() {
 
     /** A reply from the senior's launcher, by SMS or Telegram. */
     fun handleIncomingSms(body: String) {
-        Log.d("SeniorenViewModel", "Handling incoming SMS: $body")
+        // Never the text or what is read from it in the log: it can hold the senior's location or calls.
+        Log.d("SeniorenViewModel", "Handling a reply (${body.length} chars)")
         var newState = state.copy(isSyncing = false)
         
         // Verwijder de "Sionro Remote:" prefix als die er is
@@ -204,7 +211,6 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         // 1. Batterij, Volume en Stilte (kunnen in elk bericht zitten)
         if (cleanBody.contains("🔋")) {
             val battery = cleanBody.substringAfter("🔋").trim().substringBefore("%").trim().toIntOrNull()
-            Log.d("SeniorenViewModel", "Parsed battery: $battery")
             if (battery != null) newState = newState.copy(batteryLevel = battery)
         }
         // "🔊 Volume: 5/15" (🔕 when the ringer is silent), the word in any language. The phone reports its own
@@ -213,12 +219,10 @@ class SeniorenViewModel(context: Context) : ViewModel() {
             val level = m.groupValues[1].toIntOrNull() ?: return@let
             val max = m.groupValues[2].toIntOrNull()?.takeIf { it > 0 } ?: return@let
             val volume = Math.round(level * 10f / max).coerceIn(0, 10)
-            Log.d("SeniorenViewModel", "Parsed volume: $volume/10")
             newState = newState.copy(volumeLevel = volume, isSilentMode = cleanBody.contains("🔕"))
         }
         if (cleanBody.contains("🔕 Stil:")) {
             val silent = cleanBody.contains("🔕 Stil: JA")
-            Log.d("SeniorenViewModel", "Parsed silent: $silent")
             newState = newState.copy(isSilentMode = silent)
         }
 
@@ -232,7 +236,6 @@ class SeniorenViewModel(context: Context) : ViewModel() {
             if (match != null) {
                 val lat = match.groupValues[1].toDoubleOrNull()
                 val lon = match.groupValues[2].toDoubleOrNull()
-                Log.d("SeniorenViewModel", "Parsed coordinates: $lat, $lon")
                 if (lat != null && lon != null) {
                     newState = newState.copy(latitude = lat, longitude = lon)
                 }

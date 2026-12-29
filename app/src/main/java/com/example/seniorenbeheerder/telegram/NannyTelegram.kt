@@ -116,7 +116,8 @@ object NannyTelegram {
                             val raw = JsonClient.td_receive(30.0) ?: continue
                             handle(JSONObject(raw))
                         } catch (e: Exception) {
-                            Log.e(TAG, "receive failed", e)
+                            // Not the exception itself: a JSON error quotes the message it could not read.
+                            Log.e(TAG, "receive failed: ${e.javaClass.simpleName}")
                         }
                     }
                 }, "tdlib-receiver").apply { isDaemon = true; start() }

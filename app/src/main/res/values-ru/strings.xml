@@ -26,6 +26,7 @@
     <string name="call_details_header">Сведения о звонке:</string>
     <string name="set_phone_first">Сначала укажите номер телефона</string>
     <string name="send_error">Ошибка отправки: %1$s</string>
+    <string name="sms_not_sent">SMS не отправлено. Проверьте мобильную сеть, SIM-карту и баланс этого телефона.</string>
     <string name="dashboard_managing">Телефон подопечного</string>
     <string name="not_set">Не задан</string>
     <string name="edit">Изменить</string>

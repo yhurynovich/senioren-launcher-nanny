@@ -26,6 +26,7 @@
     <string name="call_details_header">Arama ayrıntıları:</string>
     <string name="set_phone_first">Önce bir telefon numarası ayarlayın</string>
     <string name="send_error">Gönderme hatası: %1$s</string>
+    <string name="sms_not_sent">SMS gönderilemedi. Bu telefonun mobil şebekesini, SIM kartını ve bakiyesini kontrol edin.</string>
     <string name="dashboard_managing">Yönetilen kişi</string>
     <string name="not_set">Ayarlanmadı</string>
     <string name="edit">Düzenle</string>

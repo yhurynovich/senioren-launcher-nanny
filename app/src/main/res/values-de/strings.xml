@@ -26,6 +26,7 @@
     <string name="call_details_header">Anrufdetails:</string>
     <string name="set_phone_first">Richten Sie zuerst eine Telefonnummer ein</string>
     <string name="send_error">Fehler beim Senden: %1$s</string>
+    <string name="sms_not_sent">SMS nicht gesendet. Prüfen Sie Mobilfunknetz, SIM-Karte und Guthaben dieses Telefons.</string>
     <string name="dashboard_managing">Verwalteter Senior</string>
     <string name="not_set">Nicht eingerichtet</string>
     <string name="edit">Bearbeiten</string>

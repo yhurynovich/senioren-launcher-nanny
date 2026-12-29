@@ -27,6 +27,7 @@
     <string name="call_details_header">Oproep Details:</string>
     <string name="set_phone_first">Stel eerst een telefoonnummer in</string>
     <string name="send_error">Fout bij verzenden: %1$s</string>
+    <string name="sms_not_sent">SMS niet verstuurd. Controleer het mobiele netwerk, de simkaart en het beltegoed van deze telefoon.</string>
     <string name="dashboard_managing">Beheer van Senior</string>
     <string name="not_set">Niet ingesteld</string>
     <string name="edit">Bewerken</string>

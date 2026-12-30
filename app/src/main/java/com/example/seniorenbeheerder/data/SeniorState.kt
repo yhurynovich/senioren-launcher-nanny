@@ -13,6 +13,8 @@ data class SeniorState(
     val longitude: Double? = null,
     /** When the senior's phone sent this position (milliseconds). */
     val locationSentAt: Long? = null,
+    /** False: it came as an unencrypted SMS, whose sender can be faked. */
+    val locationConfirmed: Boolean = true,
     val isSyncing: Boolean = false,
     val privacyReport: String? = null,
     val systemInfo: String? = null,
@@ -25,7 +27,8 @@ data class SeniorState(
     /** Last reply about PIN, upgrade or a refused command ("🔒 …", "⬆️ …", "✅ Bijgewerkt …"). */
     val remoteStatus: String? = null,
     /** How commands are sent to the senior's phone. Replies are accepted on both channels. */
-    val channel: Channel = Channel.SMS
+    val channel: Channel = Channel.SMS,
+    val link: com.example.seniorenbeheerder.secure.Link = com.example.seniorenbeheerder.secure.Link()
 )
 
 /** The way commands reach the senior's phone. */

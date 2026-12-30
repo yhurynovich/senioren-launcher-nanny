@@ -20,8 +20,8 @@ android {
         applicationId = "com.example.seniorenbeheerder"
         minSdk = 23
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -56,11 +56,13 @@ android {
     }
 
     buildTypes {
+        // What users get is always this one, never `debug`: a debug build lets a connected computer read the helper
+        // PIN and the Telegram session. Without keystore/release.keystore it is signed with this computer's debug
+        // key, as versions 1.0-1.2 were: only a build with the same key installs over them. Keep a copy of that key.
         release {
             isMinifyEnabled = false
-            if (file("../keystore/release.keystore").exists()) {
-                signingConfig = signingConfigs.getByName("release")
-            }
+            isDebuggable = false
+            signingConfig = signingConfigs.getByName(if (file("../keystore/release.keystore").exists()) "release" else "debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

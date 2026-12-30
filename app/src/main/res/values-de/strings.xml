@@ -182,4 +182,17 @@
     <string name="pin_changed_title">PIN am Telefon der Seniorin/des Seniors geändert</string>
     <string name="pin_changed_text">Geben Sie die neue PIN unter Einstellungen → Helfer-PIN ein. Bis dahin werden Befehle, die etwas ändern, abgelehnt.</string>
     <string name="pin_outdated">Die PIN wurde am Telefon der Seniorin/des Seniors geändert: Geben Sie hier die neue ein.</string>
+    <string name="encrypt_title">Befehle verschlüsseln</string>
+    <string name="encrypt_off">Befehle und Antworten sind dann nur auf diesem Telefon und dem des Seniors lesbar, auch per SMS, und niemand kann eine Antwort fälschen. Dafür werden zwei Nachrichten gesendet. Auf dem Telefon des Seniors muss der neueste Senioren Launcher sein.</string>
+    <string name="encrypt_connect">Verschlüsseln</string>
+    <string name="encrypt_needs_pin">Geben Sie zuerst die Nummer des Seniors und die Helfer-PIN ein (Einstellungen).</string>
+    <string name="encrypt_connecting">Verbinden… Lassen Sie diese App offen, bis das Telefon des Seniors geantwortet hat.</string>
+    <string name="encrypt_on">Befehle sind verschlüsselt</string>
+    <string name="encrypt_code">Code: %1$s</string>
+    <string name="encrypt_code_hint">Zur Sicherheit: In den Einstellungen auf dem Telefon des Seniors steht derselbe Code. Wenn nicht, liest jemand mit: Verschlüsselung beenden und die PIN ändern.</string>
+    <string name="encrypt_lost">Das Telefon des Seniors kennt diese Verbindung nicht mehr. Verbinden Sie sich neu.</string>
+    <string name="encrypt_failed">Keine Verbindung. Ist der neueste Senioren Launcher auf dem Telefon des Seniors und stimmt die PIN? Dann versuchen Sie es noch einmal.</string>
+    <string name="encrypt_again">Neu verbinden</string>
+    <string name="encrypt_stop">Nicht mehr verschlüsseln</string>
+    <string name="location_unconfirmed">Nicht bestätigt: Der Absender einer SMS kann gefälscht sein. Verschlüsseln Sie die Befehle, um sicher zu sein.</string>
 </resources>

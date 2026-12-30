@@ -38,7 +38,8 @@ fun DashboardScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier)
         state = viewModel.state,
         onUpdatePhoneNumber = viewModel::updatePhoneNumber,
         onSendCommand = viewModel::sendCommand,
-        onHandleIncomingSms = viewModel::handleIncomingSms,
+        onHandleIncomingSms = { viewModel.handleIncomingSms(it) },
+        onEncrypt = viewModel::connect,
         modifier = modifier
     )
 }
@@ -49,7 +50,8 @@ fun DashboardContent(
     onUpdatePhoneNumber: (String) -> Unit,
     onSendCommand: (String) -> Unit,
     onHandleIncomingSms: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onEncrypt: () -> Unit = {}
 ) {
     var showPhoneDialog by remember { mutableStateOf(false) }
     var phoneNumberInput by remember { mutableStateOf(state.phoneNumber) }
@@ -121,6 +123,10 @@ fun DashboardContent(
                 trackColor = MaterialTheme.colorScheme.primaryContainer
             )
         }
+
+        // Offered until it is on: the PIN and the answers are readable in every SMS without it.
+        if (state.link.status != com.example.seniorenbeheerder.secure.Link.Status.ON && state.phoneNumber.isNotBlank() && state.pin.length == 4)
+            EncryptionCard(state, onConnect = onEncrypt, onStop = null)
 
         // Stats Grid
         val statTitles = listOf(stringResource(R.string.battery), stringResource(R.string.network), stringResource(R.string.volume))
@@ -215,6 +221,10 @@ fun DashboardContent(
                 }
             }
             state.locationSentAt?.let { LocationAge(it) }
+            if (!state.locationConfirmed) Text(
+                stringResource(R.string.location_unconfirmed),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.fillMaxWidth()
+            )
         }
         OutlinedActionTile(
             title = stringResource(R.string.request_location),

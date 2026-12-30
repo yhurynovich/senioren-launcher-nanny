@@ -21,7 +21,7 @@ class SmsReceiver : BroadcastReceiver() {
 
             // "PIN changed on the senior's phone": handled here too, so the helper hears it with the app closed.
             val senior = context.getSharedPreferences(PinChangedNotice.PREFS, Context.MODE_PRIVATE).getString("phone_number", "") ?: ""
-            if (senior.isNotBlank() && android.telephony.PhoneNumberUtils.compare(sender, senior) && PinChangedNotice.isNotice(body)) {
+            if (com.example.seniorenbeheerder.data.PhoneMatch.same(context, sender, senior) && PinChangedNotice.isNotice(body)) {
                 PinChangedNotice.handle(context)
             }
 

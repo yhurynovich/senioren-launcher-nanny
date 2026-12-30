@@ -4,8 +4,10 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="senioren_beheerder.xml" />
+        <exclude domain="sharedpref" path="secure_link.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="senioren_beheerder.xml" />
+        <exclude domain="sharedpref" path="secure_link.xml" />
     </device-transfer>
 </data-extraction-rules>

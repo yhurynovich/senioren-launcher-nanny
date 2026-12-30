@@ -49,6 +49,12 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
 
 **Command rules (same as the launcher):** every command starts with `#`; a `#` typed inside a message or app name is sent as `＃` so it can't start another command; the launcher handles at most 20 command messages an hour and blocks PIN commands for an hour after 3 wrong PINs, so the app stops at 20 and says so. The ringtone volume is set on a 0–10 scale, like the launcher's `#VOLUME`.
 
+## 🔒 Encrypted commands
+
+An SMS can be read on its way, and its sender can be faked. Under *Settings → Encrypt commands* the app connects with the launcher on the senior's phone (it needs the senior's number and the helper PIN); from then on commands and answers are encrypted, by SMS and Telegram, and unencrypted SMS that claim to come from the senior's phone are ignored. Compare the code shown in both apps to be sure nobody is in between. Without it, a location by SMS is only shown shortly after you asked for it, marked as not confirmed.
+
+It uses P-256 ECDH, HKDF-SHA256 and AES-256-GCM from Android itself (`secure/PairCrypto.kt`, the same file as in the launcher). The senior's phone needs a Senioren Launcher that supports it; commands typed by hand keep working there.
+
 ## 📨 SMS or Telegram
 
 Commands can go to the senior's phone **by SMS or over Telegram**; choose under *Settings → Command channel*. Replies come back on the same channel and update the dashboard the same way.

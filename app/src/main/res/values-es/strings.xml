@@ -182,4 +182,17 @@
     <string name="pin_changed_title">PIN cambiado en el teléfono de la persona mayor</string>
     <string name="pin_changed_text">Escribe el nuevo PIN en Ajustes → PIN del ayudante. Hasta entonces se rechazan los comandos que cambian algo.</string>
     <string name="pin_outdated">El PIN se cambió en el teléfono de la persona mayor: escribe aquí el nuevo.</string>
+    <string name="encrypt_title">Cifrar las órdenes</string>
+    <string name="encrypt_off">Así las órdenes y las respuestas solo se pueden leer en este teléfono y en el de la persona mayor, también por SMS, y nadie puede falsificar una respuesta. Para ello se envían dos mensajes. El teléfono de la persona mayor necesita la última versión de Senioren Launcher.</string>
+    <string name="encrypt_connect">Cifrar</string>
+    <string name="encrypt_needs_pin">Introduzca primero el número de la persona mayor y el PIN del ayudante (Ajustes).</string>
+    <string name="encrypt_connecting">Conectando… Mantenga abierta esta app hasta que responda el teléfono de la persona mayor.</string>
+    <string name="encrypt_on">Las órdenes están cifradas</string>
+    <string name="encrypt_code">Código: %1$s</string>
+    <string name="encrypt_code_hint">Para estar seguro: los Ajustes del teléfono de la persona mayor muestran el mismo código. Si no es así, alguien lee los mensajes: deje de cifrar y cambie el PIN.</string>
+    <string name="encrypt_lost">El teléfono de la persona mayor ya no reconoce esta conexión. Conéctese de nuevo.</string>
+    <string name="encrypt_failed">Sin conexión. ¿Tiene el teléfono de la persona mayor la última versión de Senioren Launcher y es correcto el PIN? Entonces inténtelo de nuevo.</string>
+    <string name="encrypt_again">Conectar de nuevo</string>
+    <string name="encrypt_stop">Dejar de cifrar</string>
+    <string name="location_unconfirmed">Sin confirmar: el remitente de un SMS se puede falsificar. Cifre las órdenes para estar seguro.</string>
 </resources>

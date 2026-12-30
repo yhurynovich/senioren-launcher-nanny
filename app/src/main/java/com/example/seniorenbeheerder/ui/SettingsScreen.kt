@@ -29,6 +29,8 @@ fun SettingsScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier) 
         onChannelChange = viewModel::updateChannel,
         update = viewModel.updateStatus,
         onCheckUpdate = viewModel::checkForUpdate,
+        onConnect = viewModel::connect,
+        onStopEncrypting = viewModel::stopEncrypting,
         modifier = modifier
     )
 }
@@ -41,7 +43,9 @@ fun SettingsContent(
     onSavePin: (String) -> Unit = {},
     onChannelChange: (com.example.seniorenbeheerder.data.Channel) -> Unit = {},
     update: UpdateStatus = UpdateStatus.Idle,
-    onCheckUpdate: () -> Unit = {}
+    onCheckUpdate: () -> Unit = {},
+    onConnect: () -> Unit = {},
+    onStopEncrypting: () -> Unit = {}
 ) {
     var helperPin by remember(state.pin) { mutableStateOf(state.pin) }
     var localVolume by remember(state.volumeLevel) { mutableStateOf(state.volumeLevel?.toFloat()) }
@@ -66,6 +70,8 @@ fun SettingsContent(
 
         // SMS or Telegram: how all commands on every screen reach the senior's phone.
         ChannelCard(channel = state.channel, onChannelChange = onChannelChange)
+
+        EncryptionCard(state, onConnect = onConnect, onStop = onStopEncrypting)
 
         // Volume Sliders
         SettingsCard(title = stringResource(R.string.ringtone_volume), icon = Icons.Default.VolumeUp) {

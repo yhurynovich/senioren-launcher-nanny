@@ -18,6 +18,8 @@ object CommandFormat {
 
     /** Rule of the launcher: at most this many command messages an hour; more are ignored without a reply. */
     const val MAX_PER_HOUR = 20
+    /** The same for encrypted messages. */
+    const val MAX_ENCRYPTED_PER_HOUR = 60
 
     /** #LAMP_AUTO starts with #LAMP but keeps the light on for minutes: it needs the PIN. */
     fun needsPin(command: String): Boolean {

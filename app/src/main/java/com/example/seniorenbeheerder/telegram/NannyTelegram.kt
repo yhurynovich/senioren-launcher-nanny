@@ -4,10 +4,9 @@ import android.content.Context
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.telephony.PhoneNumberUtils
-import android.telephony.TelephonyManager
 import android.util.Log
 import com.example.seniorenbeheerder.BuildConfig
+import com.example.seniorenbeheerder.secure.PairCrypto
 import io.github.up9cloud.td.JsonClient
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -162,7 +161,7 @@ object NannyTelegram {
 
     /** The senior's phone number as the caregiver typed it (local or international). Looked up on Telegram. */
     fun setSeniorPhone(ctx: Context, number: String) {
-        val digits = toInternationalDigits(ctx, number)
+        val digits = com.example.seniorenbeheerder.data.PhoneMatch.internationalDigits(ctx, number)
         if (digits == seniorDigits && _senior.value !is TgSenior.Unknown) return
         seniorDigits = digits
         _senior.value = TgSenior.Unknown
@@ -213,7 +212,8 @@ object NannyTelegram {
         } as? TgSenior.Found ?: return TgSend.SENIOR_NOT_FOUND
 
         val chatId = senior.userId
-        val carriesPin = PIN_TOKEN.containsMatchIn(text)
+        // Encrypted ones go too: nobody can read them.
+        val carriesPin = PIN_TOKEN.containsMatchIn(text) || PairCrypto.isMine(text)
         val result = CompletableDeferred<Boolean>()
         // Runs when Telegram has the message, also if that is after we stopped waiting.
         val onSent: (Long?) -> Unit = { id ->
@@ -335,17 +335,7 @@ object NannyTelegram {
         // Replies that came while the app was closed are delivered at the next start, with their own date.
         val sentAt = m.optLong("date").takeIf { it > 0 }?.times(1000) ?: System.currentTimeMillis()
         main.post { onSeniorReply?.invoke(text, sentAt) }
-    }
-
-    /** "0612345678" -> "31612345678" (country of the SIM, else of the phone's language); digits only. */
-    private fun toInternationalDigits(ctx: Context, number: String): String {
-        val trimmed = number.trim()
-        if (trimmed.startsWith("+")) return trimmed.filter { it.isDigit() }
-        if (trimmed.startsWith("00")) return trimmed.filter { it.isDigit() }.drop(2)
-        val tm = ctx.getSystemService(TelephonyManager::class.java)
-        val iso = listOf(tm?.simCountryIso, tm?.networkCountryIso, Locale.getDefault().country)
-            .firstOrNull { !it.isNullOrBlank() }?.uppercase(Locale.ROOT) ?: return trimmed.filter { it.isDigit() }
-        val e164 = PhoneNumberUtils.formatNumberToE164(trimmed, iso)
-        return (e164 ?: trimmed).filter { it.isDigit() }
+        if (PairCrypto.isMine(text.trimStart().removePrefix(REPLY_PREFIX)))
+            send(obj("deleteMessages").put("chat_id", chatId).put("message_ids", JSONArray().put(m.optLong("id"))).put("revoke", false))
     }
 }

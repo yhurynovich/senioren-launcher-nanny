@@ -185,4 +185,17 @@
     <string name="pin_changed_title">PIN op de telefoon van de senior gewijzigd</string>
     <string name="pin_changed_text">Vul de nieuwe PIN in bij Instellingen → Beheerders-PIN. Tot dan worden opdrachten die iets wijzigen geweigerd.</string>
     <string name="pin_outdated">De PIN is op de telefoon van de senior gewijzigd: vul hier de nieuwe in.</string>
+    <string name="encrypt_title">Opdrachten versleutelen</string>
+    <string name="encrypt_off">Opdrachten en antwoorden zijn dan alleen te lezen op deze telefoon en die van de senior, ook per sms, en niemand kan een antwoord vervalsen. Hiervoor worden twee berichten verstuurd. Op de telefoon van de senior moet de nieuwste Senioren Launcher staan.</string>
+    <string name="encrypt_connect">Versleutelen</string>
+    <string name="encrypt_needs_pin">Vul eerst het nummer van de senior en de Beheerders-PIN in (Instellingen).</string>
+    <string name="encrypt_connecting">Verbinden… Houd deze app open tot de telefoon van de senior heeft geantwoord.</string>
+    <string name="encrypt_on">Opdrachten zijn versleuteld</string>
+    <string name="encrypt_code">Code: %1$s</string>
+    <string name="encrypt_code_hint">Voor de zekerheid: bij Instellingen op de telefoon van de senior staat dezelfde code. Zo niet, dan leest er iemand mee: stop dan met versleutelen en verander de pincode.</string>
+    <string name="encrypt_lost">De telefoon van de senior kent deze verbinding niet meer. Maak opnieuw verbinding.</string>
+    <string name="encrypt_failed">Geen verbinding. Staat de nieuwste Senioren Launcher op de telefoon van de senior en klopt de pincode? Probeer het dan opnieuw.</string>
+    <string name="encrypt_again">Opnieuw verbinden</string>
+    <string name="encrypt_stop">Stoppen met versleutelen</string>
+    <string name="location_unconfirmed">Niet bevestigd: de afzender van een sms kan vervalst zijn. Versleutel de opdrachten om zeker te zijn.</string>
 </resources>

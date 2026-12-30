@@ -182,4 +182,17 @@
     <string name="pin_changed_title">PIN changed on the senior\'s phone</string>
     <string name="pin_changed_text">Enter the new PIN under Settings → Helper PIN. Until then, commands that change something are refused.</string>
     <string name="pin_outdated">The PIN was changed on the senior\'s phone: enter the new one here.</string>
+    <string name="encrypt_title">Encrypt commands</string>
+    <string name="encrypt_off">Commands and answers can then only be read on this phone and the senior\'s phone, by SMS too, and nobody can fake an answer. This sends two messages. The senior\'s phone needs the newest Senioren Launcher.</string>
+    <string name="encrypt_connect">Encrypt</string>
+    <string name="encrypt_needs_pin">First enter the senior\'s number and the helper PIN (Settings).</string>
+    <string name="encrypt_connecting">Connecting… Keep this app open until the senior\'s phone has answered.</string>
+    <string name="encrypt_on">Commands are encrypted</string>
+    <string name="encrypt_code">Code: %1$s</string>
+    <string name="encrypt_code_hint">To be sure: Settings on the senior\'s phone shows the same code. If it doesn\'t, someone is listening in: stop encrypting and change the PIN.</string>
+    <string name="encrypt_lost">The senior\'s phone no longer knows this connection. Connect again.</string>
+    <string name="encrypt_failed">No connection. Is the newest Senioren Launcher on the senior\'s phone, and is the PIN right? Then try again.</string>
+    <string name="encrypt_again">Connect again</string>
+    <string name="encrypt_stop">Stop encrypting</string>
+    <string name="location_unconfirmed">Not confirmed: the sender of an SMS can be faked. Encrypt the commands to be sure.</string>
 </resources>

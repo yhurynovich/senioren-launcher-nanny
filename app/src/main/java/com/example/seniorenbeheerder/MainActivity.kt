@@ -237,7 +237,7 @@ fun SmsListener(viewModel: SeniorenViewModel) {
                 // Only replies from the senior's phone update the dashboard.
                 if (viewModel.isFromSenior(intent?.getStringExtra("sender"))) {
                     val sentAt = intent?.getLongExtra("sentAt", 0L)?.takeIf { it > 0 } ?: System.currentTimeMillis()
-                    viewModel.handleIncomingSms(body, sentAt)
+                    viewModel.onReply(body, sentAt, overTelegram = false)
                 }
             }
         }

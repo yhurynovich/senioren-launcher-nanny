@@ -182,4 +182,17 @@
     <string name="pin_changed_title">PIN modifié sur le téléphone de la personne âgée</string>
     <string name="pin_changed_text">Saisissez le nouveau PIN dans Paramètres → PIN de l\'aidant. D\'ici là, les commandes qui modifient quelque chose sont refusées.</string>
     <string name="pin_outdated">Le PIN a été modifié sur le téléphone de la personne âgée : saisissez ici le nouveau.</string>
+    <string name="encrypt_title">Chiffrer les commandes</string>
+    <string name="encrypt_off">Les commandes et les réponses ne sont alors lisibles que sur ce téléphone et celui du senior, même par SMS, et personne ne peut falsifier une réponse. Deux messages sont envoyés pour cela. Le téléphone du senior doit avoir la dernière version de Senioren Launcher.</string>
+    <string name="encrypt_connect">Chiffrer</string>
+    <string name="encrypt_needs_pin">Saisissez d\'abord le numéro du senior et le PIN de l\'aidant (Paramètres).</string>
+    <string name="encrypt_connecting">Connexion… Gardez cette application ouverte jusqu\'à la réponse du téléphone du senior.</string>
+    <string name="encrypt_on">Les commandes sont chiffrées</string>
+    <string name="encrypt_code">Code : %1$s</string>
+    <string name="encrypt_code_hint">Pour être sûr : les Paramètres du téléphone du senior affichent le même code. Sinon, quelqu\'un lit les messages : arrêtez le chiffrement et changez le PIN.</string>
+    <string name="encrypt_lost">Le téléphone du senior ne connaît plus cette connexion. Connectez-vous de nouveau.</string>
+    <string name="encrypt_failed">Pas de connexion. Le téléphone du senior a-t-il la dernière version de Senioren Launcher, et le PIN est-il correct ? Réessayez alors.</string>
+    <string name="encrypt_again">Se reconnecter</string>
+    <string name="encrypt_stop">Arrêter le chiffrement</string>
+    <string name="location_unconfirmed">Non confirmé : l\'expéditeur d\'un SMS peut être falsifié. Chiffrez les commandes pour être sûr.</string>
 </resources>

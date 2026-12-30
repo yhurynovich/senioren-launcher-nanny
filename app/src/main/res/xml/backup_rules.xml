@@ -2,4 +2,5 @@
 <!-- Android 11 and older. The settings hold the helper PIN and the senior's number. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="senioren_beheerder.xml" />
+    <exclude domain="sharedpref" path="secure_link.xml" />
 </full-backup-content>

@@ -10,13 +10,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.seniorenbeheerder.data.Channel
 import com.example.seniorenbeheerder.data.CommandFormat
+import com.example.seniorenbeheerder.data.PhoneMatch
 import com.example.seniorenbeheerder.data.SeniorState
+import com.example.seniorenbeheerder.secure.Link
+import com.example.seniorenbeheerder.secure.SecureLink
+import com.example.seniorenbeheerder.sms.PinChangedNotice
 import com.example.seniorenbeheerder.sms.SmsSender
 import com.example.seniorenbeheerder.telegram.NannyTelegram
 import com.example.seniorenbeheerder.telegram.TgSend
 import com.example.seniorenbeheerder.update.UpdateCheckWorker
 import com.example.seniorenbeheerder.update.UpdateChecker
 import com.example.seniorenbeheerder.update.UpdateStatus
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class SeniorenViewModel(context: Context) : ViewModel() {
@@ -27,7 +33,8 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         isPrivacyAccepted = prefs.getBoolean("privacy_accepted", false),
         pin = prefs.getString("pin", "") ?: "",
         pinOutdated = prefs.getBoolean(com.example.seniorenbeheerder.sms.PinChangedNotice.KEY_OUTDATED, false),
-        channel = if (prefs.getString("channel", null) == Channel.TELEGRAM.name && NannyTelegram.isConfigured) Channel.TELEGRAM else Channel.SMS
+        channel = if (prefs.getString("channel", null) == Channel.TELEGRAM.name && NannyTelegram.isConfigured) Channel.TELEGRAM else Channel.SMS,
+        link = SecureLink.load(context)
     ))
 
     /** New PIN sent with #PIN, saved once the phone confirms it. */
@@ -45,7 +52,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
 
     init {
         // Launcher replies over Telegram are the same texts as by SMS.
-        NannyTelegram.onSeniorReply = ::handleIncomingSms
+        NannyTelegram.onSeniorReply = { body, sentAt -> onReply(body, sentAt, overTelegram = true) }
         if (NannyTelegram.isConfigured) {
             NannyTelegram.start(appContext)
             NannyTelegram.setSeniorPhone(appContext, state.phoneNumber)
@@ -87,6 +94,8 @@ class SeniorenViewModel(context: Context) : ViewModel() {
     }
 
     fun updatePhoneNumber(number: String) {
+        // Another phone: it can't read what is encrypted for this one.
+        if (state.phoneNumber.isNotBlank() && !PhoneMatch.same(appContext, number, state.phoneNumber)) stopEncrypting()
         state = state.copy(phoneNumber = number)
         prefs.edit().putString("phone_number", number).apply()
         if (NannyTelegram.isConfigured) NannyTelegram.setSeniorPhone(appContext, number)
@@ -116,30 +125,115 @@ class SeniorenViewModel(context: Context) : ViewModel() {
             return
         }
         // The launcher ignores, without replying, more than MAX_PER_HOUR command messages an hour.
-        if (!countCommand()) {
-            Toast.makeText(appContext, appContext.getString(R.string.rate_limited, CommandFormat.MAX_PER_HOUR), Toast.LENGTH_LONG).show()
+        val limit = if (encrypted) CommandFormat.MAX_ENCRYPTED_PER_HOUR else CommandFormat.MAX_PER_HOUR
+        if (!countCommand(limit)) {
+            Toast.makeText(appContext, appContext.getString(R.string.rate_limited, limit), Toast.LENGTH_LONG).show()
             return
         }
         val trimmed = command.trim()
         if (trimmed.uppercase().startsWith("#PIN ")) pendingNewPin = trimmed.substringAfter(" ").trim()
         Log.d("SeniorenViewModel", "Sending command: ${trimmed.substringBefore(' ')}")
+        if (trimmed.uppercase().startsWith("#WAAR")) prefs.edit().putLong(LOCATION_ASKED, System.currentTimeMillis()).apply()
         state = state.copy(isSyncing = true)
+        transmit(SecureLink.seal(appContext, withPin) ?: withPin) { sendFailed(trimmed) }
+    }
+
+    /** Sends [text] on the chosen channel; [onFailed] when it surely didn't go. */
+    private fun transmit(text: String, onFailed: () -> Unit) {
         if (state.channel != Channel.TELEGRAM || !NannyTelegram.isConfigured) {
-            smsSender.sendSms(state.phoneNumber, withPin) { sendFailed(trimmed) }
+            smsSender.sendSms(state.phoneNumber, text, onFailed)
             return
         }
         val number = state.phoneNumber
         viewModelScope.launch {
-            when (NannyTelegram.sendToSenior(withPin)) {
+            when (NannyTelegram.sendToSenior(text)) {
                 TgSend.SENT -> Unit
                 // Handed to Telegram, which keeps trying: sending it by SMS too could run it twice.
                 TgSend.PENDING -> toast(R.string.tg_pending)
                 TgSend.NOT_READY, TgSend.SENIOR_NOT_FOUND -> {
                     toast(R.string.tg_fallback_sms)
-                    smsSender.sendSms(number, withPin) { sendFailed(trimmed) }
+                    smsSender.sendSms(number, text, onFailed)
                 }
             }
         }
+    }
+
+    // ---- encrypted commands
+
+    private var connecting: Job? = null
+
+    /** From what is stored, not from what the screen shows: while connecting anew the old connection stays in use, never readable commands. */
+    private val encrypted get() = SecureLink.load(appContext).isEncrypted
+
+    /** Asks the launcher to connect; it needs the helper PIN. The rest happens when its answers come in ([onReply]). */
+    fun connect() {
+        if (state.phoneNumber.isBlank() || state.pin.length != 4) return
+        countCommand(Int.MAX_VALUE)
+        state = state.copy(link = Link(Link.Status.CONNECTING))
+        transmit(SecureLink.begin(appContext, state.pin)) { connectingFailed() }
+        connecting?.cancel()
+        connecting = viewModelScope.launch {
+            delay(CONNECT_TIMEOUT_MS)
+            // The keys are kept: an SMS that comes even later still completes it.
+            if (state.link.status == Link.Status.CONNECTING) showFailed()
+        }
+    }
+
+    private fun connectingFailed() {
+        connecting?.cancel()
+        SecureLink.cancel(appContext)
+        showFailed()
+    }
+
+    private fun showFailed() {
+        state = state.copy(link = SecureLink.load(appContext).takeIf { it.isEncrypted } ?: Link(Link.Status.FAILED))
+    }
+
+    /** Commands are readable again; the launcher takes both. */
+    fun stopEncrypting() {
+        connecting?.cancel()
+        SecureLink.forget(appContext)
+        state = state.copy(link = Link())
+    }
+
+    /**
+     * A message from the senior's phone. The sender of an SMS can be faked, so once commands are encrypted only
+     * encrypted answers count (and Telegram's, which vouches for the sender). Before that, a position by SMS is
+     * believed only shortly after it was asked for, and is shown as not confirmed.
+     */
+    fun onReply(body: String, sentAt: Long, overTelegram: Boolean) {
+        val text = body.trim().removePrefix(NannyTelegram.REPLY_PREFIX).trim()
+        when (val message = SecureLink.receive(appContext, text)) {
+            is SecureLink.Incoming.Send -> { countCommand(Int.MAX_VALUE); transmit(message.text) { connectingFailed() }; return }
+            is SecureLink.Incoming.Reply -> { linked(); handleIncomingSms(message.text, sentAt); return }
+            SecureLink.Incoming.Connected -> { linked(); toast(R.string.encrypt_on); return }
+            SecureLink.Incoming.Lost -> {
+                if (state.link.status == Link.Status.CONNECTING) connectingFailed() else state = state.copy(isSyncing = false, link = SecureLink.load(appContext))
+                return
+            }
+            SecureLink.Incoming.Refused -> return
+            null -> Unit
+        }
+        if (state.link.status == Link.Status.CONNECTING && text.startsWith("🔒")) connectingFailed() // the reason is shown as the last reply
+        if (overTelegram) { handleIncomingSms(body, sentAt); return }
+        if (encrypted) {
+            // The launcher tells every SOS contact in readable text that the PIN was changed. Only that is taken from it, not the text.
+            if (PinChangedNotice.isNotice(text)) { PinChangedNotice.handle(appContext); state = state.copy(pinOutdated = true) }
+            return
+        }
+        val asked = System.currentTimeMillis() - prefs.getLong(LOCATION_ASKED, 0L) in 0..LOCATION_ANSWER_MS
+        handleIncomingSms(body, sentAt, confirmed = false, withLocation = asked)
+    }
+
+    private fun linked() {
+        connecting?.cancel()
+        state = state.copy(link = SecureLink.load(appContext))
+    }
+
+    private companion object {
+        const val LOCATION_ASKED = "location_asked"
+        const val LOCATION_ANSWER_MS = 60 * 60 * 1000L
+        const val CONNECT_TIMEOUT_MS = 3 * 60 * 1000L
     }
 
     /** The SMS with [command] was not sent: no reply will come, so stop waiting for one. */
@@ -148,13 +242,13 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         state = state.copy(isSyncing = false)
     }
 
-    /** Counts a command message in the last hour (kept across restarts); false when the launcher's limit is reached. */
-    private fun countCommand(): Boolean {
+    /** Counts a command message in the last hour (kept across restarts); false when the launcher's [limit] is reached. */
+    private fun countCommand(limit: Int): Boolean {
         val now = System.currentTimeMillis()
         val hour = 60 * 60 * 1000L
         val recent = (prefs.getString("command_times", "") ?: "").split(',')
             .mapNotNull { it.toLongOrNull() }.filter { now - it in 0 until hour }
-        if (recent.size >= CommandFormat.MAX_PER_HOUR) return false
+        if (recent.size >= limit) return false
         prefs.edit().putString("command_times", (recent + now).joinToString(",")).apply()
         return true
     }
@@ -163,11 +257,10 @@ class SeniorenViewModel(context: Context) : ViewModel() {
 
     /** True when an SMS comes from the senior's phone (other senders must not change what the app shows). */
     fun isFromSenior(sender: String?): Boolean =
-        !sender.isNullOrBlank() && state.phoneNumber.isNotBlank() &&
-            android.telephony.PhoneNumberUtils.compare(sender, state.phoneNumber)
+        PhoneMatch.same(appContext, sender, state.phoneNumber)
 
     /** A reply from the senior's launcher, by SMS or Telegram, that was sent at [sentAt]: it can arrive much later. */
-    fun handleIncomingSms(body: String, sentAt: Long = System.currentTimeMillis()) {
+    fun handleIncomingSms(body: String, sentAt: Long = System.currentTimeMillis(), confirmed: Boolean = true, withLocation: Boolean = true) {
         // Never the text or what is read from it in the log: it can hold the senior's location or calls.
         Log.d("SeniorenViewModel", "Handling a reply (${body.length} chars)")
         var newState = state.copy(isSyncing = false)
@@ -228,7 +321,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         }
 
         // 2. Locatie en Coördinaten
-        if (cleanBody.contains("maps.google.com") || cleanBody.contains("google.com/maps") || cleanBody.contains("query=") || cleanBody.contains("📍 Locatie:")) {
+        if (withLocation) if (cleanBody.contains("maps.google.com") || cleanBody.contains("google.com/maps") || cleanBody.contains("query=") || cleanBody.contains("📍 Locatie:")) {
             Log.d("SeniorenViewModel", "Processing Location SMS")
             
             // Probeer coördinaten te extraheren (bijv. 51.0441737,3.7436598 of query=51.044,3.743)
@@ -238,7 +331,7 @@ class SeniorenViewModel(context: Context) : ViewModel() {
                 val lat = match.groupValues[1].toDoubleOrNull()
                 val lon = match.groupValues[2].toDoubleOrNull()
                 if (lat != null && lon != null) {
-                    newState = newState.copy(latitude = lat, longitude = lon, locationSentAt = sentAt.coerceAtMost(System.currentTimeMillis()))
+                    newState = newState.copy(latitude = lat, longitude = lon, locationSentAt = sentAt.coerceAtMost(System.currentTimeMillis()), locationConfirmed = confirmed)
                 }
             }
 

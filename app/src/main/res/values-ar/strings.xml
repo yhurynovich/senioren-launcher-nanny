@@ -182,4 +182,17 @@
     <string name="pin_changed_title">تم تغيير PIN على هاتف المسن</string>
     <string name="pin_changed_text">أدخل رمز PIN الجديد في الإعدادات ← رمز PIN للمساعد. حتى ذلك الحين تُرفض الأوامر التي تغيّر شيئًا.</string>
     <string name="pin_outdated">تم تغيير PIN على هاتف المسن: أدخل الرمز الجديد هنا.</string>
+    <string name="encrypt_title">تشفير الأوامر</string>
+    <string name="encrypt_off">عندها لا يمكن قراءة الأوامر والردود إلا على هذا الهاتف وهاتف المسن، حتى عبر الرسائل القصيرة، ولا يستطيع أحد تزوير رد. تُرسل رسالتان لهذا الغرض. يجب أن يكون أحدث إصدار من Senioren Launcher على هاتف المسن.</string>
+    <string name="encrypt_connect">تشفير</string>
+    <string name="encrypt_needs_pin">أدخل أولًا رقم المسن ورمز PIN للمساعد (الإعدادات).</string>
+    <string name="encrypt_connecting">جارٍ الاتصال… اترك هذا التطبيق مفتوحًا حتى يرد هاتف المسن.</string>
+    <string name="encrypt_on">الأوامر مشفّرة</string>
+    <string name="encrypt_code">الرمز: %1$s</string>
+    <string name="encrypt_code_hint">للتأكد: تعرض الإعدادات على هاتف المسن الرمز نفسه. إن لم يكن كذلك فهناك من يقرأ الرسائل: أوقف التشفير وغيّر رمز PIN.</string>
+    <string name="encrypt_lost">لم يعد هاتف المسن يعرف هذا الاتصال. اتصل من جديد.</string>
+    <string name="encrypt_failed">لا يوجد اتصال. هل أحدث إصدار من Senioren Launcher على هاتف المسن، وهل رمز PIN صحيح؟ إذن حاول مرة أخرى.</string>
+    <string name="encrypt_again">الاتصال من جديد</string>
+    <string name="encrypt_stop">إيقاف التشفير</string>
+    <string name="location_unconfirmed">غير مؤكد: يمكن تزوير مرسل الرسالة القصيرة. شفّر الأوامر للتأكد.</string>
 </resources>

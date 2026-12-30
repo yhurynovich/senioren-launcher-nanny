@@ -57,6 +57,9 @@ abstract class ScreensFitTest(private val lang: String) {
         Column { listOf(0L, 5L, 180L, 1500L).forEach { LocationAge(System.currentTimeMillis() - it * 60_000) } }
     }
     @Test fun nothingReportedYet() = check("new") { DashboardContent(SeniorState(phoneNumber = "+1 555-010-0199"), {}, {}, {}) }
+    @Test fun encryption() = check("encryption") {
+        Column { com.example.seniorenbeheerder.secure.Link.Status.entries.forEach { EncryptionCard(state.copy(link = com.example.seniorenbeheerder.secure.Link(it, "0867 5679 9058 3886 7098")), {}, {}) } }
+    }
     @Test fun tabs() = check("tabs") { TabBar(AppDestinations.DASHBOARD) {} }
 
     private fun check(name: String, content: @Composable () -> Unit) {

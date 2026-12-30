@@ -182,4 +182,17 @@
     <string name="pin_changed_title">PIN изменён на телефоне пожилого человека</string>
     <string name="pin_changed_text">Введите новый PIN в «Настройки» → «PIN помощника». До этого команды, которые что-то меняют, будут отклоняться.</string>
     <string name="pin_outdated">PIN изменили на телефоне пожилого человека: введите здесь новый.</string>
+    <string name="encrypt_title">Шифровать команды</string>
+    <string name="encrypt_off">Тогда команды и ответы можно прочитать только на этом телефоне и на телефоне пожилого человека, даже в SMS, и никто не сможет подделать ответ. Для этого отправляются два сообщения. На телефоне пожилого человека нужна последняя версия Senioren Launcher.</string>
+    <string name="encrypt_connect">Шифровать</string>
+    <string name="encrypt_needs_pin">Сначала введите номер пожилого человека и PIN помощника (Настройки).</string>
+    <string name="encrypt_connecting">Подключение… Не закрывайте приложение, пока телефон пожилого человека не ответит.</string>
+    <string name="encrypt_on">Команды зашифрованы</string>
+    <string name="encrypt_code">Код: %1$s</string>
+    <string name="encrypt_code_hint">Для уверенности: в настройках на телефоне пожилого человека показан такой же код. Если нет, кто-то читает сообщения: отключите шифрование и смените PIN.</string>
+    <string name="encrypt_lost">Телефон пожилого человека больше не знает это подключение. Подключитесь заново.</string>
+    <string name="encrypt_failed">Нет подключения. На телефоне пожилого человека последняя версия Senioren Launcher и PIN верный? Тогда попробуйте ещё раз.</string>
+    <string name="encrypt_again">Подключиться заново</string>
+    <string name="encrypt_stop">Не шифровать</string>
+    <string name="location_unconfirmed">Не подтверждено: отправителя SMS можно подделать. Чтобы быть уверенными, шифруйте команды.</string>
 </resources>

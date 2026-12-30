@@ -16,7 +16,9 @@ import androidx.compose.ui.unit.dp
 import com.example.seniorenbeheerder.SeniorenViewModel
 
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.seniorenbeheerder.data.FallDetection
 import com.example.seniorenbeheerder.data.SeniorState
+import kotlin.math.roundToInt
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
 
 @Composable
@@ -96,6 +98,12 @@ fun SafetyContent(
                 }
             }
         }
+
+        FallDetectionCard(state, onSendCommand)
+
+        SettingCard(R.string.battery_sms, R.string.battery_sms_desc, state.batterySms) { onSendCommand("#ACCU ${if (it) "ON" else "OFF"}") }
+
+        SettingCard(R.string.home_lock, R.string.home_lock_desc, state.homeLocked) { onSendCommand("#HOME_SLOT ${if (it) "ON" else "OFF"}") }
 
         Text(stringResource(R.string.remote_help), style = MaterialTheme.typography.titleMedium)
 
@@ -235,6 +243,43 @@ fun SafetyContent(
                 }
             }
         )
+    }
+}
+
+/** A setting that the senior's phone reports, with On and Off. */
+@Composable
+private fun SettingCard(title: Int, description: Int, on: Boolean?, onSet: (Boolean) -> Unit) {
+    Card {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            OnOffRow(stringResource(title), onOffText(on), onSet)
+            Text(stringResource(description), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun FallDetectionCard(state: SeniorState, onSendCommand: (String) -> Unit) {
+    var seconds by remember(state.fallSeconds) { mutableStateOf(state.fallSeconds?.toFloat()) }
+    Card {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            OnOffRow(stringResource(R.string.fall_detection), onOffText(state.fallDetection?.let { it != FallDetection.OFF })) {
+                onSendCommand("#VAL ${if (it) "ON" else "OFF"}")
+            }
+            if (state.fallDetection == FallDetection.NOT_WORKING) {
+                Text(stringResource(R.string.fall_not_working), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            }
+            Text(stringResource(R.string.fall_detection_desc), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.fall_seconds), style = MaterialTheme.typography.bodyLarge)
+            Slider(
+                value = seconds ?: 10f,
+                onValueChange = { seconds = it },
+                onValueChangeFinished = { seconds?.let { onSendCommand("#VAL ${it.roundToInt()}") } },
+                // What the launcher takes, in steps of 5
+                valueRange = 10f..120f,
+                steps = 21
+            )
+            Text(seconds?.let { stringResource(R.string.seconds_short, it.roundToInt()) } ?: "—", modifier = Modifier.align(Alignment.End))
+        }
     }
 }
 

@@ -2,11 +2,22 @@ package com.example.seniorenbeheerder.data
 
 data class SeniorState(
     val phoneNumber: String = "",
-    /** null until the senior's phone has reported it (also [volumeLevel]). */
+    /** null until the senior's phone has reported it, as all levels and settings below. */
     val batteryLevel: Int? = null,
     val volumeLevel: Int? = null,
-    val mediaVolumeLevel: Int = 0,
-    val brightnessLevel: Int = 5,
+    val mediaVolumeLevel: Int? = null,
+    val brightnessLevel: Int? = null,
+    /** Goes up with every brightness that is reported: also the same one, after a change that was refused. */
+    val brightnessReports: Int = 0,
+    /** False: the senior's phone doesn't let the launcher change the brightness and the screen timeout. */
+    val displayAllowed: Boolean? = null,
+    /** 1 (small) to 5 (huge). */
+    val textSizeLevel: Int? = null,
+    val fallDetection: FallDetection? = null,
+    /** How long the senior has to answer after a fall. */
+    val fallSeconds: Int? = null,
+    val batterySms: Boolean? = null,
+    val homeLocked: Boolean? = null,
     val isSilentMode: Boolean = false,
     val lastLocationUrl: String? = null,
     val latitude: Double? = null,
@@ -30,6 +41,9 @@ data class SeniorState(
     val channel: Channel = Channel.SMS,
     val link: com.example.seniorenbeheerder.secure.Link = com.example.seniorenbeheerder.secure.Link()
 )
+
+/** [NOT_WORKING]: switched on, but the senior's phone doesn't allow it or it isn't running. */
+enum class FallDetection { ON, OFF, NOT_WORKING }
 
 /** The way commands reach the senior's phone. */
 enum class Channel { SMS, TELEGRAM }

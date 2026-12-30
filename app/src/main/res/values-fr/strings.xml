@@ -119,7 +119,6 @@
     <string name="clear">Effacer</string>
     <string name="add_medication">Ajouter un médicament</string>
     <string name="medication_name">Nom du médicament</string>
-    <string name="time_example">Heure (ex. 08:30)</string>
     <string name="remind">Rappeler</string>
     <string name="update_stock">Mettre à jour le stock</string>
     <string name="stock_item_name">Nom du médicament/article</string>
@@ -127,11 +126,8 @@
     <string name="update">Mettre à jour</string>
     <string name="new_appointment">Nouveau rendez-vous</string>
     <string name="appointment_what">Quoi : (ex. Dentiste)</string>
-    <string name="appointment_when">Quand : (JJ-MM)</string>
-    <string name="appointment_time">Heure : (HH:MM)</string>
     <string name="schedule">Planifier</string>
     <string name="new_alarm">Nouvelle alarme</string>
-    <string name="alarm_time">Heure (HH:MM)</string>
     <string name="alarm_label">Libellé (ex. Lever)</string>
     <string name="alarm_default_label">Lever</string>
     <string name="set_alarm">Régler l\'alarme</string>
@@ -195,4 +191,17 @@
     <string name="encrypt_again">Se reconnecter</string>
     <string name="encrypt_stop">Arrêter le chiffrement</string>
     <string name="location_unconfirmed">Non confirmé : l\'expéditeur d\'un SMS peut être falsifié. Chiffrez les commandes pour être sûr.</string>
+    <string name="time">Heure</string>
+    <string name="date">Date</string>
+    <string name="state_now">Maintenant : %1$s</string>
+    <string name="fall_detection">Détection de chute</string>
+    <string name="fall_detection_desc">Après une chute violente, le téléphone demande si tout va bien. Sans réponse, il déclenche l’alarme SOS.</string>
+    <string name="fall_not_working">Activée, mais elle ne fonctionne pas. Dans les réglages, sur le téléphone du senior, désactivez puis réactivez la détection de chute et accordez l’autorisation.</string>
+    <string name="fall_seconds">Temps pour répondre</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="battery_sms">SMS si la batterie est faible</string>
+    <string name="battery_sms_desc">Le téléphone du senior envoie un SMS aux contacts SOS quand sa batterie est presque vide.</string>
+    <string name="home_lock">Verrouiller l’écran d’accueil</string>
+    <string name="home_lock_desc">Les tuiles ne peuvent pas être déplacées, supprimées ou ajoutées par accident. On peut toujours les organiser depuis les réglages du téléphone.</string>
+    <string name="display_not_allowed">Pas encore autorisé sur le téléphone du senior. Activez-y « Luminosité et mise en veille de l’écran » : Paramètres du lanceur → Paramètres avancés.</string>
 </resources>

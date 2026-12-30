@@ -49,9 +49,9 @@ fun SettingsContent(
 ) {
     var helperPin by remember(state.pin) { mutableStateOf(state.pin) }
     var localVolume by remember(state.volumeLevel) { mutableStateOf(state.volumeLevel?.toFloat()) }
-    var localMediaVolume by remember(state.mediaVolumeLevel) { mutableStateOf(state.mediaVolumeLevel.toFloat()) }
-    var localBrightness by remember(state.brightnessLevel) { mutableStateOf(state.brightnessLevel.toFloat()) }
-    var localTextSize by remember(state.brightnessLevel) { mutableStateOf(3f) } // Placeholder
+    var localMediaVolume by remember(state.mediaVolumeLevel) { mutableStateOf(state.mediaVolumeLevel?.toFloat()) }
+    var localBrightness by remember(state.brightnessLevel, state.brightnessReports) { mutableStateOf(state.brightnessLevel?.toFloat()) }
+    var localTextSize by remember(state.textSizeLevel) { mutableStateOf(state.textSizeLevel?.toFloat()) }
 
     var showPinDialog by remember { mutableStateOf(false) }
     var pinInput by remember { mutableStateOf("") }
@@ -101,24 +101,25 @@ fun SettingsContent(
 
         SettingsCard(title = stringResource(R.string.media_volume), icon = Icons.Default.MusicNote) {
             Slider(
-                value = localMediaVolume,
+                value = localMediaVolume ?: 0f,
                 onValueChange = { localMediaVolume = it },
-                onValueChangeFinished = { onSendCommand("#VOLUME_MEDIA ${localMediaVolume.roundToInt()}") },
+                onValueChangeFinished = { localMediaVolume?.let { onSendCommand("#VOLUME_MEDIA ${it.roundToInt()}") } },
                 valueRange = 0f..10f,
                 steps = 9
             )
-            Text("${localMediaVolume.roundToInt()}/10", modifier = Modifier.align(Alignment.End))
+            Text(localMediaVolume?.let { "${it.roundToInt()}/10" } ?: "—", modifier = Modifier.align(Alignment.End))
         }
 
         SettingsCard(title = stringResource(R.string.brightness), icon = Icons.Default.BrightnessMedium) {
             Slider(
-                value = localBrightness,
+                value = localBrightness ?: 1f,
                 onValueChange = { localBrightness = it },
-                onValueChangeFinished = { onSendCommand("#HELDER ${localBrightness.roundToInt()}") },
+                onValueChangeFinished = { localBrightness?.let { onSendCommand("#HELDER ${it.roundToInt()}") } },
                 valueRange = 1f..10f,
                 steps = 8
             )
-            Text("${localBrightness.roundToInt()}/10", modifier = Modifier.align(Alignment.End))
+            Text(localBrightness?.let { "${it.roundToInt()}/10" } ?: "—", modifier = Modifier.align(Alignment.End))
+            DisplayNotAllowed(state)
         }
 
         // Toggles
@@ -136,17 +137,18 @@ fun SettingsContent(
         
         SettingsCard(title = stringResource(R.string.text_size), icon = Icons.Default.TextFormat) {
             Slider(
-                value = localTextSize,
+                value = localTextSize ?: 1f,
                 onValueChange = { localTextSize = it },
-                onValueChangeFinished = { onSendCommand("#LETTER ${localTextSize.roundToInt()}") },
+                onValueChangeFinished = { localTextSize?.let { onSendCommand("#LETTER ${it.roundToInt()}") } },
                 valueRange = 1f..5f,
                 steps = 3
             )
             val labels = listOf(stringResource(R.string.text_size_small), stringResource(R.string.text_size_normal), stringResource(R.string.text_size_large), stringResource(R.string.text_size_extra_large), stringResource(R.string.text_size_huge))
-            Text(labels[localTextSize.roundToInt() - 1], modifier = Modifier.align(Alignment.End))
+            Text(localTextSize?.let { labels[it.roundToInt() - 1] } ?: "—", modifier = Modifier.align(Alignment.End))
         }
 
         SettingsCard(title = stringResource(R.string.screen_timeout), icon = Icons.Default.Timer) {
+            DisplayNotAllowed(state)
             ButtonGrid {
                 listOf("1", "2", "5", "MAX").forEach { min ->
                     OutlinedButton(
@@ -337,11 +339,15 @@ fun SettingsCard(title: String, icon: androidx.compose.ui.graphics.vector.ImageV
     }
 }
 
-/** Two buttons, not a switch: the senior's phone doesn't report these settings, so a switch would always show "off". */
+/**
+ * Two buttons, not a switch: the senior's phone doesn't report every setting, so a switch would show "off" without
+ * knowing it. [now] is what it last reported ("—" if nothing), for a setting that it does report.
+ */
 @Composable
-fun OnOffRow(label: String, onSet: (Boolean) -> Unit) {
+fun OnOffRow(label: String, now: String? = null, onSet: (Boolean) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(label, style = MaterialTheme.typography.bodyLarge)
+        if (now != null) Text(stringResource(R.string.state_now, now), style = MaterialTheme.typography.titleSmall)
         ButtonGrid {
             OutlinedButton(onClick = { onSet(true) }) { Text(stringResource(R.string.on)) }
             OutlinedButton(onClick = { onSet(false) }) { Text(stringResource(R.string.off)) }
@@ -380,5 +386,20 @@ fun AppUpdateCard(update: UpdateStatus, onCheck: () -> Unit) {
                 Text(stringResource(R.string.update_check))
             }
         }
+    }
+}
+
+@Composable
+fun onOffText(on: Boolean?): String = when (on) {
+    true -> stringResource(R.string.on)
+    false -> stringResource(R.string.off)
+    null -> "—"
+}
+
+/** Why the brightness and the screen timeout don't change, and what to do about it. */
+@Composable
+private fun DisplayNotAllowed(state: SeniorState) {
+    if (state.displayAllowed == false) {
+        Text(stringResource(R.string.display_not_allowed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
     }
 }

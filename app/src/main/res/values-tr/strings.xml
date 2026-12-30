@@ -119,7 +119,6 @@
     <string name="clear">Temizle</string>
     <string name="add_medication">İlaç Ekle</string>
     <string name="medication_name">İlaç adı</string>
-    <string name="time_example">Saat (örn. 08:30)</string>
     <string name="remind">Hatırlat</string>
     <string name="update_stock">Stoku Güncelle</string>
     <string name="stock_item_name">İlaç/ürün adı</string>
@@ -127,11 +126,8 @@
     <string name="update">Güncelle</string>
     <string name="new_appointment">Yeni Randevu</string>
     <string name="appointment_what">Ne: (örn. Diş hekimi)</string>
-    <string name="appointment_when">Ne zaman: (GG-AA)</string>
-    <string name="appointment_time">Saat: (SS:DD)</string>
     <string name="schedule">Planla</string>
     <string name="new_alarm">Yeni Alarm</string>
-    <string name="alarm_time">Saat (SS:DD)</string>
     <string name="alarm_label">Etiket (örn. Uyan)</string>
     <string name="alarm_default_label">Uyan</string>
     <string name="set_alarm">Alarmı Kur</string>
@@ -195,4 +191,17 @@
     <string name="encrypt_again">Yeniden bağlan</string>
     <string name="encrypt_stop">Şifrelemeyi durdur</string>
     <string name="location_unconfirmed">Doğrulanmadı: bir SMS\'in göndereni sahte olabilir. Emin olmak için komutları şifreleyin.</string>
+    <string name="time">Saat</string>
+    <string name="date">Tarih</string>
+    <string name="state_now">Şu an: %1$s</string>
+    <string name="fall_detection">Düşme algılama</string>
+    <string name="fall_detection_desc">Sert bir düşüşten sonra telefon her şeyin yolunda olup olmadığını sorar. Yanıt gelmezse SOS alarmını başlatır.</string>
+    <string name="fall_not_working">Açık ama çalışmıyor. Yaşlının telefonundaki ayarlarda düşme algılamayı kapatıp yeniden açın ve istenen izni verin.</string>
+    <string name="fall_seconds">Yanıt süresi</string>
+    <string name="seconds_short">%1$d sn</string>
+    <string name="battery_sms">Pil azalınca SMS</string>
+    <string name="battery_sms_desc">Yaşlının telefonu, pili bitmek üzereyken SOS kişilerine SMS gönderir.</string>
+    <string name="home_lock">Ana ekranı kilitle</string>
+    <string name="home_lock_desc">Kutucuklar yanlışlıkla taşınamaz, silinemez veya eklenemez. Telefonun kendi ayarlarından yine düzenlenebilir.</string>
+    <string name="display_not_allowed">Yaşlının telefonunda henüz izin verilmedi. Orada “Parlaklık ve ekran süresi” seçeneğini açın: başlatıcının Ayarlar → Gelişmiş ayarlar bölümü.</string>
 </resources>

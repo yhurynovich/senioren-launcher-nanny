@@ -44,7 +44,7 @@ fun ZorgAgendaContent(
     var voorraadAantal by remember { mutableStateOf("") }
 
     var agendaTekst by remember { mutableStateOf("") }
-    var agendaDatum by remember { mutableStateOf("24-12") }
+    var agendaDatum by remember { mutableStateOf(Times.tomorrow()) }
     var agendaTijd by remember { mutableStateOf("10:00") }
 
     var wekkerTijd by remember { mutableStateOf("07:30") }
@@ -82,7 +82,7 @@ fun ZorgAgendaContent(
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     FittedText(stringResource(R.string.overview), style = MaterialTheme.typography.titleMedium)
                     state.agendaToday.forEach { item ->
-                        Text("• $item", style = MaterialTheme.typography.bodyMedium)
+                        Text("• ${shownTime(item)}", style = MaterialTheme.typography.bodyMedium)
                     }
                     TextButton(
                         onClick = { onHandleIncomingSms("Agenda: ") },
@@ -99,7 +99,7 @@ fun ZorgAgendaContent(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.add_medication), style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(value = medicijnNaam, onValueChange = { medicijnNaam = it }, label = { FittedText(stringResource(R.string.medication_name), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(value = medicijnTijd, onValueChange = { medicijnTijd = it }, label = { FittedText(stringResource(R.string.time_example), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
+                TimeField(stringResource(R.string.time), medicijnTijd, Modifier.fillMaxWidth()) { medicijnTijd = it }
                 Button(onClick = { onSendCommand("#MEDICIJN $medicijnTijd $medicijnNaam") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
                     Text(stringResource(R.string.remind))
                 }
@@ -123,11 +123,9 @@ fun ZorgAgendaContent(
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.new_appointment), style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(value = agendaTekst, onValueChange = { agendaTekst = it }, label = { FittedText(stringResource(R.string.appointment_what), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = agendaDatum, onValueChange = { agendaDatum = it }, label = { FittedText(stringResource(R.string.appointment_when), maxLines = 1) }, modifier = Modifier.weight(1f))
-                    OutlinedTextField(value = agendaTijd, onValueChange = { agendaTijd = it }, label = { FittedText(stringResource(R.string.appointment_time), maxLines = 1) }, modifier = Modifier.weight(1f))
-                }
-                Button(onClick = { onSendCommand("#AGENDA $agendaDatum $agendaTijd $agendaTekst") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
+                DateField(stringResource(R.string.date), agendaDatum, Modifier.fillMaxWidth()) { agendaDatum = it }
+                TimeField(stringResource(R.string.time), agendaTijd, Modifier.fillMaxWidth()) { agendaTijd = it }
+                Button(onClick = { onSendCommand("#AGENDA ${Times.dateForCommand(agendaDatum)} $agendaTijd $agendaTekst") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
                     Text(stringResource(R.string.schedule))
                 }
             }
@@ -137,7 +135,7 @@ fun ZorgAgendaContent(
         Card {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.new_alarm), style = MaterialTheme.typography.titleMedium)
-                OutlinedTextField(value = wekkerTijd, onValueChange = { wekkerTijd = it }, label = { FittedText(stringResource(R.string.alarm_time), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
+                TimeField(stringResource(R.string.time), wekkerTijd, Modifier.fillMaxWidth()) { wekkerTijd = it }
                 OutlinedTextField(value = wekkerLabel, onValueChange = { wekkerLabel = it }, label = { FittedText(stringResource(R.string.alarm_label), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
                 Button(onClick = { onSendCommand("#WEKKER $wekkerTijd $wekkerLabel") }, modifier = Modifier.align(androidx.compose.ui.Alignment.End)) {
                     Text(stringResource(R.string.set_alarm))

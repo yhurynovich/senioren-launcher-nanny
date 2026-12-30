@@ -119,7 +119,6 @@
     <string name="clear">Borrar</string>
     <string name="add_medication">Añadir medicamento</string>
     <string name="medication_name">Nombre del medicamento</string>
-    <string name="time_example">Hora (p. ej. 08:30)</string>
     <string name="remind">Recordar</string>
     <string name="update_stock">Actualizar existencias</string>
     <string name="stock_item_name">Nombre del medicamento</string>
@@ -127,11 +126,8 @@
     <string name="update">Actualizar</string>
     <string name="new_appointment">Nueva cita</string>
     <string name="appointment_what">Qué: (p. ej. dentista)</string>
-    <string name="appointment_when">Fecha: (DD-MM)</string>
-    <string name="appointment_time">Hora: (HH:MM)</string>
     <string name="schedule">Añadir</string>
     <string name="new_alarm">Nueva alarma</string>
-    <string name="alarm_time">Hora (HH:MM)</string>
     <string name="alarm_label">Nombre (p. ej. Despertar)</string>
     <string name="alarm_default_label">Despertar</string>
     <string name="set_alarm">Poner alarma</string>
@@ -195,4 +191,17 @@
     <string name="encrypt_again">Conectar de nuevo</string>
     <string name="encrypt_stop">Dejar de cifrar</string>
     <string name="location_unconfirmed">Sin confirmar: el remitente de un SMS se puede falsificar. Cifre las órdenes para estar seguro.</string>
+    <string name="time">Hora</string>
+    <string name="date">Fecha</string>
+    <string name="state_now">Ahora: %1$s</string>
+    <string name="fall_detection">Detección de caídas</string>
+    <string name="fall_detection_desc">Tras una caída fuerte, el teléfono pregunta si todo va bien. Si no hay respuesta, activa la alarma SOS.</string>
+    <string name="fall_not_working">Activada, pero no funciona. En los ajustes del propio teléfono de la persona mayor, desactiva y vuelve a activar la detección de caídas y concede el permiso.</string>
+    <string name="fall_seconds">Tiempo para responder</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="battery_sms">SMS si la batería está baja</string>
+    <string name="battery_sms_desc">El teléfono de la persona mayor envía un SMS a los contactos SOS cuando la batería está casi agotada.</string>
+    <string name="home_lock">Bloquear la pantalla de inicio</string>
+    <string name="home_lock_desc">Los iconos no se pueden mover, quitar ni añadir por accidente. Se pueden ordenar desde los ajustes del propio teléfono.</string>
+    <string name="display_not_allowed">Aún no está permitido en el teléfono de la persona mayor. Activa allí «Brillo y tiempo de pantalla»: Ajustes del launcher → Ajustes avanzados.</string>
 </resources>

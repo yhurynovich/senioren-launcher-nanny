@@ -119,7 +119,6 @@
     <string name="clear">Clear</string>
     <string name="add_medication">Add Medication</string>
     <string name="medication_name">Medication name</string>
-    <string name="time_example">Time (e.g. 08:30)</string>
     <string name="remind">Remind</string>
     <string name="update_stock">Update Stock</string>
     <string name="stock_item_name">Pill/item name</string>
@@ -127,11 +126,8 @@
     <string name="update">Update</string>
     <string name="new_appointment">New Appointment</string>
     <string name="appointment_what">What: (e.g. Dentist)</string>
-    <string name="appointment_when">When: (DD-MM)</string>
-    <string name="appointment_time">Time: (HH:MM)</string>
     <string name="schedule">Schedule</string>
     <string name="new_alarm">New Alarm</string>
-    <string name="alarm_time">Time (HH:MM)</string>
     <string name="alarm_label">Label (e.g. Wake up)</string>
     <string name="alarm_default_label">Wake up</string>
     <string name="set_alarm">Set Alarm</string>
@@ -195,4 +191,17 @@
     <string name="encrypt_again">Connect again</string>
     <string name="encrypt_stop">Stop encrypting</string>
     <string name="location_unconfirmed">Not confirmed: the sender of an SMS can be faked. Encrypt the commands to be sure.</string>
+    <string name="time">Time</string>
+    <string name="date">Date</string>
+    <string name="state_now">Now: %1$s</string>
+    <string name="fall_detection">Fall detection</string>
+    <string name="fall_detection_desc">After a hard fall the phone asks if everything is all right. Without an answer it starts the SOS alarm.</string>
+    <string name="fall_not_working">On, but it isn’t working. In the settings on the senior’s phone itself, switch fall detection off and on again and allow what it asks for.</string>
+    <string name="fall_seconds">Time to answer</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="battery_sms">SMS when the battery is low</string>
+    <string name="battery_sms_desc">The senior’s phone texts the SOS contacts when its battery is nearly empty.</string>
+    <string name="home_lock">Lock the home screen</string>
+    <string name="home_lock_desc">Tiles can’t be moved, removed or added by accident. They can still be arranged from the settings on the phone itself.</string>
+    <string name="display_not_allowed">Not allowed on the senior’s phone yet. Switch on “Brightness and screen timeout” there: launcher Settings → Advanced Settings.</string>
 </resources>

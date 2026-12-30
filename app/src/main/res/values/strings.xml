@@ -120,7 +120,6 @@
     <string name="clear">Wissen</string>
     <string name="add_medication">Medicatie Toevoegen</string>
     <string name="medication_name">Naam Medicijn</string>
-    <string name="time_example">Tijd (bijv. 08:30)</string>
     <string name="remind">Herinneren</string>
     <string name="update_stock">Voorraad Bijwerken</string>
     <string name="stock_item_name">Naam Pil/Item</string>
@@ -128,11 +127,8 @@
     <string name="update">Bijwerken</string>
     <string name="new_appointment">Nieuwe Afspraak</string>
     <string name="appointment_what">Wat: (bijv. Tandarts)</string>
-    <string name="appointment_when">Wanneer: (DD-MM)</string>
-    <string name="appointment_time">Tijd: (HH:MM)</string>
     <string name="schedule">Inplannen</string>
     <string name="new_alarm">Nieuwe Wekker</string>
-    <string name="alarm_time">Tijd (HH:MM)</string>
     <string name="alarm_label">Label (bijv. Opstaan)</string>
     <string name="alarm_default_label">Opstaan</string>
     <string name="set_alarm">Zet Wekker</string>
@@ -198,4 +194,17 @@
     <string name="encrypt_again">Opnieuw verbinden</string>
     <string name="encrypt_stop">Stoppen met versleutelen</string>
     <string name="location_unconfirmed">Niet bevestigd: de afzender van een sms kan vervalst zijn. Versleutel de opdrachten om zeker te zijn.</string>
+    <string name="time">Tijd</string>
+    <string name="date">Datum</string>
+    <string name="state_now">Nu: %1$s</string>
+    <string name="fall_detection">Valdetectie</string>
+    <string name="fall_detection_desc">Na een harde val vraagt de telefoon of alles goed is. Komt er geen antwoord, dan gaat het SOS-alarm af.</string>
+    <string name="fall_not_working">Aan, maar het werkt niet. Zet valdetectie in de instellingen op de telefoon van de senior zelf uit en weer aan, en geef toestemming.</string>
+    <string name="fall_seconds">Tijd om te antwoorden</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="battery_sms">Sms bij bijna lege batterij</string>
+    <string name="battery_sms_desc">De telefoon van de senior stuurt de SOS-contacten een sms als de batterij bijna leeg is.</string>
+    <string name="home_lock">Startscherm vergrendelen</string>
+    <string name="home_lock_desc">De tegels kunnen niet per ongeluk worden verplaatst, verwijderd of toegevoegd. Indelen kan nog in de instellingen op de telefoon zelf.</string>
+    <string name="display_not_allowed">Nog niet toegestaan op de telefoon van de senior. Zet daar ‘Helderheid en schermtijd’ aan: Instellingen van de launcher → Geavanceerde Instellingen.</string>
 </resources>

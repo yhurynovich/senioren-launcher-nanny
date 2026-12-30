@@ -1,5 +1,6 @@
 package com.example.seniorenbeheerder
 
+import com.example.seniorenbeheerder.data.FallDetection
 import android.app.Application
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -33,6 +34,46 @@ class SeniorenViewModelTest {
         model.handleIncomingSms("Sionro Remote: 📊 Status:\n🔋 0%\n🔊 Volume: 0/15")
         assertEquals(0, model.state.batteryLevel)
         assertEquals(0, model.state.volumeLevel)
+    }
+
+    @Test fun settingsAreUnknownUntilThePhoneReportsThem() {
+        with(model.state) { assertTrue(listOf(mediaVolumeLevel, brightnessLevel, textSizeLevel, fallDetection, fallSeconds, batterySms, homeLocked).all { it == null }) }
+        model.handleIncomingSms("Sionro Remote:\n📊 Статус:\n🔋 50%\n🔊 Громкость: 5/15\n🎵 Мультимедиа: 6/15\n🔆 Яркость: 4/10\n🔠 Размер текста: 2/5\n" +
+            "🩹 Определение падения: ✅ вкл, 45 s\n📨 СМС о батарее: 🚫 выкл\n🏠 Главный экран закреплён: ✅ вкл")
+        with(model.state) {
+            assertEquals(listOf(4, 4, 2), listOf(mediaVolumeLevel, brightnessLevel, textSizeLevel))
+            assertEquals(FallDetection.ON to 45, fallDetection to fallSeconds)
+            assertEquals(false to true, batterySms to homeLocked)
+            assertEquals("the ring volume is another line", 3, volumeLevel)
+        }
+    }
+
+    @Test fun aReplyToACommandUpdatesOnlyThatSetting() {
+        model.handleIncomingSms("Sionro Remote: ✅ 🔆 Brightness: 7/10")
+        model.handleIncomingSms("Sionro Remote:\n🩹 Fall detection: ⚠️ on, 30 s, but it isn't working")
+        model.handleIncomingSms("Sionro Remote:\n🔆 Brightness: unknown")
+        with(model.state) {
+            assertEquals(7, brightnessLevel)
+            assertEquals(FallDetection.NOT_WORKING to 30, fallDetection to fallSeconds)
+            assertNull(mediaVolumeLevel)
+            assertNull(homeLocked)
+        }
+        model.handleIncomingSms("Sionro Remote:\n🩹 Fall detection: 🚫 off, 60 s")
+        assertEquals(FallDetection.OFF to 60, model.state.fallDetection to model.state.fallSeconds)
+    }
+
+    @Test fun aRefusedBrightnessGoesBackToTheRealOne() {
+        val status = "Sionro Remote:\n📊 Status:\n🔆 Brightness: 2/10\n⚙️ Brightness and screen timeout: "
+        model.handleIncomingSms(status + "✅")
+        assertEquals(true, model.state.displayAllowed)
+        val before = model.state.brightnessReports
+        model.handleIncomingSms("Sionro Remote:\n❌ Not allowed: switch it on\n⚙️ Brightness and screen timeout: 🚫 not allowed\n🔆 Brightness: 2/10")
+        with(model.state) {
+            assertEquals(false to 2, displayAllowed to brightnessLevel)
+            assertTrue("the slider has to move back, though the level is the same", brightnessReports > before)
+        }
+        model.handleIncomingSms("Sionro Remote: ✅ 🔆 Brightness: 9/10")
+        assertEquals("it worked, so it is allowed", true to 9, model.state.displayAllowed to model.state.brightnessLevel)
     }
 
     @Test fun positionKeepsTheTimeItWasSent() {
@@ -85,7 +126,8 @@ class OnOffButtonsTest {
 
     @Test fun safety() {
         rule.setContent { SeniorenBeheerderTheme { SafetyContent(SeniorState(), { sent += it }, {}) } }
-        tapAll("Off", 2); tapAll("On", 2)
-        assertEquals(listOf("#VEILIG OFF", "#SLOT OFF", "#VEILIG ON", "#SLOT ON"), sent)
+        tapAll("Off", 5); tapAll("On", 5)
+        val commands = listOf("#VEILIG", "#SLOT", "#VAL", "#ACCU", "#HOME_SLOT")
+        assertEquals(commands.map { "$it OFF" } + commands.map { "$it ON" }, sent)
     }
 }

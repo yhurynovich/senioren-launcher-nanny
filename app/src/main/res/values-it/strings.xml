@@ -119,7 +119,6 @@
     <string name="clear">Cancella</string>
     <string name="add_medication">Aggiungi farmaco</string>
     <string name="medication_name">Nome del farmaco</string>
-    <string name="time_example">Ora (ad es. 08:30)</string>
     <string name="remind">Ricorda</string>
     <string name="update_stock">Aggiorna la scorta</string>
     <string name="stock_item_name">Nome del farmaco</string>
@@ -127,11 +126,8 @@
     <string name="update">Aggiorna</string>
     <string name="new_appointment">Nuovo appuntamento</string>
     <string name="appointment_what">Cosa: (ad es. dentista)</string>
-    <string name="appointment_when">Quando: (GG-MM)</string>
-    <string name="appointment_time">Ora: (HH:MM)</string>
     <string name="schedule">Aggiungi</string>
     <string name="new_alarm">Nuova sveglia</string>
-    <string name="alarm_time">Ora (HH:MM)</string>
     <string name="alarm_label">Nome (ad es. Alzarsi)</string>
     <string name="alarm_default_label">Alzarsi</string>
     <string name="set_alarm">Imposta la sveglia</string>
@@ -195,4 +191,17 @@
     <string name="encrypt_again">Collega di nuovo</string>
     <string name="encrypt_stop">Smetti di cifrare</string>
     <string name="location_unconfirmed">Non confermata: il mittente di un SMS può essere falsificato. Cifra i comandi per essere sicuro.</string>
+    <string name="time">Ora</string>
+    <string name="date">Data</string>
+    <string name="state_now">Adesso: %1$s</string>
+    <string name="fall_detection">Rilevamento cadute</string>
+    <string name="fall_detection_desc">Dopo una caduta violenta il telefono chiede se va tutto bene. Senza risposta fa partire l’allarme SOS.</string>
+    <string name="fall_not_working">Attivo, ma non funziona. Nelle impostazioni sul telefono dell’anziano, disattiva e riattiva il rilevamento cadute e concedi l’autorizzazione.</string>
+    <string name="fall_seconds">Tempo per rispondere</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="battery_sms">SMS se la batteria è scarica</string>
+    <string name="battery_sms_desc">Il telefono dell’anziano manda un SMS ai contatti SOS quando la batteria è quasi scarica.</string>
+    <string name="home_lock">Blocca la schermata iniziale</string>
+    <string name="home_lock_desc">I riquadri non possono essere spostati, tolti o aggiunti per sbaglio. Si possono ancora ordinare dalle impostazioni del telefono.</string>
+    <string name="display_not_allowed">Non ancora consentito sul telefono dell’anziano. Attiva lì “Luminosità e durata dello schermo”: Impostazioni del launcher → Impostazioni avanzate.</string>
 </resources>

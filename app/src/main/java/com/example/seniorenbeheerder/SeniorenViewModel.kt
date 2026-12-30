@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.seniorenbeheerder.data.Channel
 import com.example.seniorenbeheerder.data.CommandFormat
 import com.example.seniorenbeheerder.data.PhoneMatch
+import com.example.seniorenbeheerder.data.FallDetection
 import com.example.seniorenbeheerder.data.SeniorState
 import com.example.seniorenbeheerder.secure.Link
 import com.example.seniorenbeheerder.secure.SecureLink
@@ -260,6 +261,34 @@ class SeniorenViewModel(context: Context) : ViewModel() {
         PhoneMatch.same(appContext, sender, state.phoneNumber)
 
     /** A reply from the senior's launcher, by SMS or Telegram, that was sent at [sentAt]: it can arrive much later. */
+    /**
+     * The settings in #STATUS and in the reply to the command that changes one, a line each: "🎵 Media: 5/15",
+     * "🔆 Brightness: 4/10", "⚙️ Brightness and screen timeout: ✅" (🚫: not allowed on that phone), "🔠 Text size: 3/5", "🩹 Fall detection: ✅ on, 30 s" (⚠️: on but not working),
+     * "📨 Battery SMS: ✅ on", "🏠 Home locked: 🚫 off". The words are in the senior's language.
+     */
+    private fun withReportedSettings(state: SeniorState, lines: List<String>): SeniorState {
+        var s = state
+        for (line in lines.map { it.removePrefix("✅").trim() }) {
+            val level = Regex(":\\s*(\\d+)/(\\d+)$").find(line)?.destructured?.let { (value, max) -> value.toInt() to max.toInt() }?.takeIf { it.second > 0 }
+            val on = when { ": ✅" in line -> true; ": 🚫" in line -> false; else -> null }
+            when {
+                line.startsWith("🎵") -> level?.let { (value, max) -> s = s.copy(mediaVolumeLevel = Math.round(value * 10f / max).coerceIn(0, 10)) }
+                line.startsWith("🔆") -> level?.let { s = s.copy(brightnessLevel = it.first.coerceIn(1, 10), brightnessReports = s.brightnessReports + 1) }
+                line.startsWith("⚙") -> on?.let { s = s.copy(displayAllowed = it) }
+                line.startsWith("🔠") -> level?.let { s = s.copy(textSizeLevel = it.first.coerceIn(1, 5)) }
+                line.startsWith("🩹") -> {
+                    val fall = if (": ⚠" in line) FallDetection.NOT_WORKING else on?.let { if (it) FallDetection.ON else FallDetection.OFF }
+                    if (fall != null) s = s.copy(fallDetection = fall, fallSeconds = Regex(", (\\d+) s").find(line)?.groupValues?.get(1)?.toInt() ?: s.fallSeconds)
+                }
+                line.startsWith("📨") -> on?.let { s = s.copy(batterySms = it) }
+                line.startsWith("🏠") -> on?.let { s = s.copy(homeLocked = it) }
+            }
+        }
+        // It worked, so it is allowed now
+        if (lines.any { it.startsWith("✅") && "🔆" in it }) s = s.copy(displayAllowed = true)
+        return s
+    }
+
     fun handleIncomingSms(body: String, sentAt: Long = System.currentTimeMillis(), confirmed: Boolean = true, withLocation: Boolean = true) {
         // Never the text or what is read from it in the log: it can hold the senior's location or calls.
         Log.d("SeniorenViewModel", "Handling a reply (${body.length} chars)")
@@ -319,6 +348,8 @@ class SeniorenViewModel(context: Context) : ViewModel() {
             val silent = cleanBody.contains("🔕 Stil: JA")
             newState = newState.copy(isSilentMode = silent)
         }
+
+        newState = withReportedSettings(newState, lines)
 
         // 2. Locatie en Coördinaten
         if (withLocation) if (cleanBody.contains("maps.google.com") || cleanBody.contains("google.com/maps") || cleanBody.contains("query=") || cleanBody.contains("📍 Locatie:")) {

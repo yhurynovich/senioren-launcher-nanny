@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.example.seniorenbeheerder.AppDestinations
 import com.example.seniorenbeheerder.TabBar
+import com.example.seniorenbeheerder.data.FallDetection
 import com.example.seniorenbeheerder.data.SeniorState
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
 import org.junit.Assert.assertEquals
@@ -46,13 +47,16 @@ abstract class ScreensFitTest(private val lang: String) {
 
     private val state = SeniorState(
         phoneNumber = "+1 555-010-0199", batteryLevel = 100, volumeLevel = 10, pin = "1234", pinOutdated = true,
-        privacyReport = "📍 OK", systemInfo = "🔋 100%", agendaToday = listOf("09:00: OK"), remoteStatus = "✅ OK"
+        privacyReport = "📍 OK", systemInfo = "🔋 100%", agendaToday = listOf("09:00: OK"), remoteStatus = "✅ OK",
+        mediaVolumeLevel = 10, brightnessLevel = 10, textSizeLevel = 4, fallDetection = FallDetection.NOT_WORKING, fallSeconds = 120, batterySms = true, homeLocked = false, displayAllowed = false
     )
 
     @Test fun dashboard() = check("dashboard") { DashboardContent(state, {}, {}, {}) }
     @Test fun care() = check("care") { ZorgAgendaContent(state = state, onSendCommand = {}, onHandleIncomingSms = {}) }
     @Test fun settings() = check("settings") { SettingsContent(state = state, onSendCommand = {}) }
     @Test fun safety() = check("safety") { SafetyContent(state = state, onSendCommand = {}, onHandleIncomingSms = {}) }
+    @Test fun settingsNotReportedYet() = check("settings_new") { SettingsContent(state = SeniorState(), onSendCommand = {}) }
+    @Test fun safetyNotReportedYet() = check("safety_new") { SafetyContent(state = SeniorState(), onSendCommand = {}, onHandleIncomingSms = {}) }
     @Test fun locationAge() = check("location") {
         Column { listOf(0L, 5L, 180L, 1500L).forEach { LocationAge(System.currentTimeMillis() - it * 60_000) } }
     }

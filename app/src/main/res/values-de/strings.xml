@@ -119,7 +119,6 @@
     <string name="clear">Löschen</string>
     <string name="add_medication">Medikament hinzufügen</string>
     <string name="medication_name">Name des Medikaments</string>
-    <string name="time_example">Uhrzeit (z. B. 08:30)</string>
     <string name="remind">Erinnern</string>
     <string name="update_stock">Vorrat aktualisieren</string>
     <string name="stock_item_name">Name der Tablette/des Artikels</string>
@@ -127,11 +126,8 @@
     <string name="update">Aktualisieren</string>
     <string name="new_appointment">Neuer Termin</string>
     <string name="appointment_what">Was: (z. B. Zahnarzt)</string>
-    <string name="appointment_when">Wann: (TT-MM)</string>
-    <string name="appointment_time">Uhrzeit: (HH:MM)</string>
     <string name="schedule">Eintragen</string>
     <string name="new_alarm">Neuer Wecker</string>
-    <string name="alarm_time">Uhrzeit (HH:MM)</string>
     <string name="alarm_label">Bezeichnung (z. B. Aufstehen)</string>
     <string name="alarm_default_label">Aufstehen</string>
     <string name="set_alarm">Wecker stellen</string>
@@ -195,4 +191,17 @@
     <string name="encrypt_again">Neu verbinden</string>
     <string name="encrypt_stop">Nicht mehr verschlüsseln</string>
     <string name="location_unconfirmed">Nicht bestätigt: Der Absender einer SMS kann gefälscht sein. Verschlüsseln Sie die Befehle, um sicher zu sein.</string>
+    <string name="time">Uhrzeit</string>
+    <string name="date">Datum</string>
+    <string name="state_now">Jetzt: %1$s</string>
+    <string name="fall_detection">Sturzerkennung</string>
+    <string name="fall_detection_desc">Nach einem harten Sturz fragt das Telefon, ob alles in Ordnung ist. Ohne Antwort löst es den SOS-Alarm aus.</string>
+    <string name="fall_not_working">An, aber es funktioniert nicht. Schalten Sie die Sturzerkennung in den Einstellungen auf dem Telefon des Seniors aus und wieder ein und erlauben Sie die Berechtigung.</string>
+    <string name="fall_seconds">Zeit zum Antworten</string>
+    <string name="seconds_short">%1$d s</string>
+    <string name="battery_sms">SMS bei schwachem Akku</string>
+    <string name="battery_sms_desc">Das Telefon des Seniors schickt den SOS-Kontakten eine SMS, wenn der Akku fast leer ist.</string>
+    <string name="home_lock">Startbildschirm sperren</string>
+    <string name="home_lock_desc">Kacheln können nicht versehentlich verschoben, entfernt oder hinzugefügt werden. Anordnen geht weiterhin über die Einstellungen am Telefon selbst.</string>
+    <string name="display_not_allowed">Auf dem Telefon des Seniors noch nicht erlaubt. Schalten Sie dort „Helligkeit und Bildschirm-Zeit“ ein: Einstellungen des Launchers → Erweiterte Einstellungen.</string>
 </resources>

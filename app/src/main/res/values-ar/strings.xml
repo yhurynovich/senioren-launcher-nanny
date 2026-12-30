@@ -119,7 +119,6 @@
     <string name="clear">مسح</string>
     <string name="add_medication">إضافة دواء</string>
     <string name="medication_name">اسم الدواء</string>
-    <string name="time_example">الوقت (مثال: 08:30)</string>
     <string name="remind">تذكير</string>
     <string name="update_stock">تحديث المخزون</string>
     <string name="stock_item_name">اسم الحبة/العنصر</string>
@@ -127,11 +126,8 @@
     <string name="update">تحديث</string>
     <string name="new_appointment">موعد جديد</string>
     <string name="appointment_what">ماذا: (مثال: طبيب الأسنان)</string>
-    <string name="appointment_when">متى: (DD-MM)</string>
-    <string name="appointment_time">الوقت: (HH:MM)</string>
     <string name="schedule">جدولة</string>
     <string name="new_alarm">منبّه جديد</string>
-    <string name="alarm_time">الوقت (HH:MM)</string>
     <string name="alarm_label">التسمية (مثال: الاستيقاظ)</string>
     <string name="alarm_default_label">الاستيقاظ</string>
     <string name="set_alarm">ضبط المنبّه</string>
@@ -195,4 +191,17 @@
     <string name="encrypt_again">الاتصال من جديد</string>
     <string name="encrypt_stop">إيقاف التشفير</string>
     <string name="location_unconfirmed">غير مؤكد: يمكن تزوير مرسل الرسالة القصيرة. شفّر الأوامر للتأكد.</string>
+    <string name="time">الوقت</string>
+    <string name="date">التاريخ</string>
+    <string name="state_now">الآن: %1$s</string>
+    <string name="fall_detection">كشف السقوط</string>
+    <string name="fall_detection_desc">بعد سقوط قوي يسأل الهاتف إن كان كل شيء بخير. وإذا لم يتلقَّ ردًا يبدأ إنذار SOS.</string>
+    <string name="fall_not_working">مفعّل لكنه لا يعمل. في الإعدادات على هاتف كبير السن نفسه، أوقف كشف السقوط ثم شغّله من جديد وامنح الإذن المطلوب.</string>
+    <string name="fall_seconds">مهلة الرد</string>
+    <string name="seconds_short">%1$d ث</string>
+    <string name="battery_sms">رسالة SMS عند انخفاض البطارية</string>
+    <string name="battery_sms_desc">يرسل هاتف كبير السن رسالة SMS إلى جهات اتصال SOS عندما تكاد البطارية تنفد.</string>
+    <string name="home_lock">قفل الشاشة الرئيسية</string>
+    <string name="home_lock_desc">لا يمكن نقل المربعات أو إزالتها أو إضافتها عن طريق الخطأ. ويمكن ترتيبها من الإعدادات على الهاتف نفسه.</string>
+    <string name="display_not_allowed">غير مسموح بعد على هاتف كبير السن. شغّل هناك «السطوع ومدة تشغيل الشاشة»: إعدادات المشغّل ← إعدادات متقدمة.</string>
 </resources>

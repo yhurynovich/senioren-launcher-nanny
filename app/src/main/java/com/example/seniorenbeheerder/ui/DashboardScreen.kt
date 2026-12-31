@@ -2,7 +2,6 @@ package com.example.seniorenbeheerder.ui
 
 import com.example.seniorenbeheerder.R
 import androidx.compose.ui.res.stringResource
-import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -26,17 +25,16 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.example.seniorenbeheerder.SeniorenViewModel
 import com.example.seniorenbeheerder.data.SeniorState
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
-import kotlinx.coroutines.delay
 
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
 
 @Composable
-fun DashboardScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier) {
+fun DashboardScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier, onEdit: () -> Unit = {}) {
     DashboardContent(
         state = viewModel.state,
-        onUpdatePhoneNumber = viewModel::updatePhoneNumber,
+        onEdit = onEdit,
         onSendCommand = viewModel::sendCommand,
         onHandleIncomingSms = { viewModel.handleIncomingSms(it) },
         onEncrypt = viewModel::connect,
@@ -47,14 +45,12 @@ fun DashboardScreen(viewModel: SeniorenViewModel, modifier: Modifier = Modifier)
 @Composable
 fun DashboardContent(
     state: SeniorState,
-    onUpdatePhoneNumber: (String) -> Unit,
+    onEdit: () -> Unit,
     onSendCommand: (String) -> Unit,
     onHandleIncomingSms: (String) -> Unit,
     modifier: Modifier = Modifier,
     onEncrypt: () -> Unit = {}
 ) {
-    var showPhoneDialog by remember { mutableStateOf(false) }
-    var phoneNumberInput by remember { mutableStateOf(state.phoneNumber) }
     var popupMessage by remember { mutableStateOf("") }
 
     Column(
@@ -93,7 +89,7 @@ fun DashboardContent(
                     )
                 }
                 FilledIconButton(
-                    onClick = { showPhoneDialog = true },
+                    onClick = onEdit,
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = MaterialTheme.colorScheme.surface,
                         contentColor = MaterialTheme.colorScheme.primary
@@ -112,6 +108,7 @@ fun DashboardContent(
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.sync))
             }
+            state.lastReplyAt?.let { Text(stringResource(R.string.last_answer, ago(it)), style = MaterialTheme.typography.bodyMedium) }
         }
 
         if (state.isSyncing) {
@@ -301,49 +298,12 @@ fun DashboardContent(
 
         Spacer(Modifier.height(20.dp))
     }
-
-    // Dialogs (unchanged logic, updated visuals)
-    if (showPhoneDialog) {
-        AlertDialog(
-            onDismissRequest = { showPhoneDialog = false },
-            title = { Text(stringResource(R.string.phone_dialog_title)) },
-            text = {
-                OutlinedTextField(
-                    value = phoneNumberInput,
-                    onValueChange = { phoneNumberInput = it },
-                    label = { Text(stringResource(R.string.senior_phone_number)) },
-                    shape = RoundedCornerShape(12.dp)
-                )
-            },
-            confirmButton = {
-                Button(onClick = {
-                    onUpdatePhoneNumber(phoneNumberInput)
-                    showPhoneDialog = false
-                }) {
-                    Text(stringResource(R.string.save))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showPhoneDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
-            }
-        )
-    }
 }
 
 /** How long ago the position on the map was sent; the pin itself looks the same after a minute and after a day. */
 @Composable
 fun LocationAge(sentAt: Long) {
-    val now by produceState(System.currentTimeMillis(), sentAt) {
-        while (true) {
-            value = System.currentTimeMillis()
-            delay(20_000)
-        }
-    }
-    val age = if (now - sentAt < DateUtils.MINUTE_IN_MILLIS) stringResource(R.string.just_now)
-        else DateUtils.getRelativeTimeSpanString(sentAt, now, DateUtils.MINUTE_IN_MILLIS).toString()
-    Text(stringResource(R.string.location_sent, age), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth())
+    Text(stringResource(R.string.location_sent, ago(sentAt)), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth())
 }
 
 @Composable
@@ -441,7 +401,7 @@ fun DashboardPreview() {
                 batteryLevel = 85,
                 volumeLevel = 10
             ),
-            onUpdatePhoneNumber = {},
+            onEdit = {},
             onSendCommand = {},
             onHandleIncomingSms = {}
         )

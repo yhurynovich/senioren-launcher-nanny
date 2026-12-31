@@ -24,6 +24,11 @@ import androidx.compose.ui.unit.dp
 import com.example.seniorenbeheerder.AppDestinations
 import com.example.seniorenbeheerder.TabBar
 import com.example.seniorenbeheerder.data.FallDetection
+import com.example.seniorenbeheerder.data.Pages
+import com.example.seniorenbeheerder.data.Senior
+import com.example.seniorenbeheerder.data.SeniorAlarm
+import com.example.seniorenbeheerder.data.SeniorContact
+import com.example.seniorenbeheerder.data.SeniorLists
 import com.example.seniorenbeheerder.data.SeniorState
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
 import org.junit.Assert.assertEquals
@@ -64,6 +69,18 @@ abstract class ScreensFitTest(private val lang: String) {
     @Test fun encryption() = check("encryption") {
         Column { com.example.seniorenbeheerder.secure.Link.Status.entries.forEach { EncryptionCard(state.copy(link = com.example.seniorenbeheerder.secure.Link(it, "0867 5679 9058 3886 7098")), {}, {}) } }
     }
+    private val seniors = listOf(
+        Senior(0, "Екатерина Александровна", "+1 555-010-0199", battery = 100, lastReplyAt = System.currentTimeMillis() - 7_500_000, pinOutdated = true),
+        Senior(1, "", "+31612345678"), Senior(2, "Papa", "+31612345679", battery = 9, lastReplyAt = System.currentTimeMillis())
+    )
+    private val person = SeniorContact(12, "Екатерина Воскресенская", "+31612345678", sos = true, hasPhoto = true)
+    @Test fun seniors() = check("seniors") { Column { ShownSenior(seniors[0], 3) {}; SeniorList(seniors, 0, onShow = {}, onEdit = {}, onAdd = {}, onAskAll = {}) } }
+    @Test fun lists() = check("lists") {
+        ListsContent(state.copy(problem = "❌ OK", isSyncing = false, lists = SeniorLists(
+            Pages(2, 14, mapOf(1 to listOf(person, SeniorContact(3, "Papa", "0612345678")))), listOf(SeniorAlarm(7, "08:30", "Medikamente")), Pages(1, 1, mapOf(1 to listOf("+31612345678"))))), {})
+    }
+    @Test fun listsNotAskedYet() = check("lists_new") { ListsContent(SeniorState(phoneNumber = "+1 555-010-0199"), {}) }
+    @Test fun contact() = check("contact") { ContactActions(person, 1, 12, hasPin = true, safeWay = false, onTelegram = false, {}, {}, {}, {}) }
     @Test fun tabs() = check("tabs") { TabBar(AppDestinations.DASHBOARD) {} }
 
     private fun check(name: String, content: @Composable () -> Unit) {

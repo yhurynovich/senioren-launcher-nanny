@@ -69,7 +69,7 @@ fun SettingsContent(
         FittedText(stringResource(R.string.device_settings), style = MaterialTheme.typography.headlineMedium)
 
         // SMS or Telegram: how all commands on every screen reach the senior's phone.
-        ChannelCard(channel = state.channel, onChannelChange = onChannelChange)
+        ChannelCard(channel = state.channel, onChannelChange = onChannelChange, number = state.phoneNumber)
 
         EncryptionCard(state, onConnect = onConnect, onStop = onStopEncrypting)
 

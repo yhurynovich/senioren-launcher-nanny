@@ -11,10 +11,8 @@
     <string name="permissions_title">Permissions Required</string>
     <string name="permissions_text">To work properly, this app needs access to SMS (read/send) and notifications. This is required to manage the senior\'s phone remotely.</string>
     <string name="permissions_grant">Grant Permissions</string>
-    <string name="phone_setup_title">Set Up Phone Number</string>
     <string name="phone_setup_text">Enter the phone number of the senior you want to manage.</string>
     <string name="phone_number">Phone number</string>
-    <string name="invalid_number">Please enter a valid number</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="close">Close</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">On-screen message</string>
     <string name="screen_message_hint">Type a message for the senior…</string>
     <string name="send">Send</string>
-    <string name="phone_dialog_title">Set phone number</string>
-    <string name="senior_phone_number">Senior\'s phone number</string>
     <string name="safety_title">Safety &amp; Security</string>
     <string name="anti_scam">Anti-scam mode</string>
     <string name="anti_scam_desc">Automatically blocks calls from unknown numbers that are not in the contact list.</string>

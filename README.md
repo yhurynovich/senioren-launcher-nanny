@@ -25,6 +25,8 @@ This app is the **Senioren Launcher Nanny app** (for the caregiver) and is part 
 ## 🌟 Working Features (100%)
 
 - **Dashboard**: Real-time status overview of the senior's phone.
+- **Several seniors**: one app for more phones, each with their own name, photo, PIN, encryption and channel. The bar at the top shows whose phone you are commanding; the list shows everyone's battery and last answer.
+- **Contacts tab**: see and change the contacts, alarms and blocked numbers on the senior's phone, choose who gets the SOS, and send a contact's photo (photos only over Telegram). Who gets the SOS can only be changed encrypted or over Telegram. Needs a launcher newer than 1.7.0.
 - **Setup Wizard**: Quick configuration of permissions and phone number.
 - **Location Request**: Instant display of the GPS position on the map (`#WAAR`).
 - **Quick Interaction**: Direct buttons for "Call me back" and "Find device (Ring)".

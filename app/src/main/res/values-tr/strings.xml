@@ -11,10 +11,8 @@
     <string name="permissions_title">İzinler Gerekli</string>
     <string name="permissions_text">Bu uygulamanın düzgün çalışması için SMS (okuma/gönderme) ve bildirimlere erişim gerekir. Bu, yaşlı yakınınızın telefonunu uzaktan yönetmek için gereklidir.</string>
     <string name="permissions_grant">İzin Ver</string>
-    <string name="phone_setup_title">Telefon Numarasını Ayarla</string>
     <string name="phone_setup_text">Yönetmek istediğiniz yaşlı yakınınızın telefon numarasını girin.</string>
     <string name="phone_number">Telefon numarası</string>
-    <string name="invalid_number">Lütfen geçerli bir numara girin</string>
     <string name="save">Kaydet</string>
     <string name="cancel">İptal</string>
     <string name="close">Kapat</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">Ekran mesajı</string>
     <string name="screen_message_hint">Yakınınız için bir mesaj yazın…</string>
     <string name="send">Gönder</string>
-    <string name="phone_dialog_title">Telefon numarasını ayarla</string>
-    <string name="senior_phone_number">Yakınınızın telefon numarası</string>
     <string name="safety_title">Güvenlik ve Koruma</string>
     <string name="anti_scam">Dolandırıcılık koruması</string>
     <string name="anti_scam_desc">Kişi listesinde olmayan bilinmeyen numaralardan gelen aramaları otomatik olarak engeller.</string>

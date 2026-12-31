@@ -25,6 +25,8 @@ Esta es la app **Senioren Launcher Nanny** (para quien cuida). Funciona **solo**
 ## 🌟 Funciones disponibles (100 %)
 
 - **Pantalla principal**: el estado del teléfono de la persona mayor de un vistazo.
+- **Varias personas mayores**: una sola app para varios teléfonos, cada uno con su nombre, foto, PIN, cifrado y canal. La barra de arriba muestra qué teléfono está controlando; la lista muestra la batería y la última respuesta de cada uno.
+- **Pestaña Contactos**: vea y cambie los contactos, alarmas y números bloqueados del teléfono de la persona mayor, elija quién recibe el SOS y envíe la foto de un contacto (fotos solo por Telegram). Quién recibe el SOS solo se puede cambiar con mensajes cifrados o por Telegram. Necesita un launcher posterior a la versión 1.7.0.
 - **Asistente de configuración**: permisos y número de teléfono en pocos pasos.
 - **Ubicación**: muestra al momento la posición GPS en el mapa (`#WAAR`).
 - **Contacto rápido**: botones directos «Llámame» y «Hacer sonar» para encontrar el teléfono.

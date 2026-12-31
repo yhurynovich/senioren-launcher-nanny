@@ -12,10 +12,8 @@
     <string name="permissions_title">Machtigingen Nodig</string>
     <string name="permissions_text">Voor een goede werking heeft deze app toegang nodig tot SMS (lezen/verzenden) en meldingen. Dit is nodig om de senior op afstand te beheren.</string>
     <string name="permissions_grant">Machtigingen Geven</string>
-    <string name="phone_setup_title">Telefoonnummer Instellen</string>
     <string name="phone_setup_text">Voer het telefoonnummer in van de senior die u wilt beheren.</string>
     <string name="phone_number">Telefoonnummer</string>
-    <string name="invalid_number">Voer een geldig nummer in</string>
     <string name="save">Opslaan</string>
     <string name="cancel">Annuleren</string>
     <string name="close">Sluiten</string>
@@ -52,8 +50,6 @@
     <string name="screen_message">Bericht op scherm</string>
     <string name="screen_message_hint">Typ een bericht voor de senior…</string>
     <string name="send">Verstuur</string>
-    <string name="phone_dialog_title">Instellen telefoonnummer</string>
-    <string name="senior_phone_number">Telefoonnummer Senior</string>
     <string name="safety_title">Veiligheid &amp; Beveiliging</string>
     <string name="anti_scam">Anti-Scam Modus</string>
     <string name="anti_scam_desc">Blokkeert automatisch oproepen van onbekende nummers die niet in de contactenlijst staan.</string>

@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -42,9 +43,11 @@ import com.example.seniorenbeheerder.telegram.TgSenior
 
 /** Choice between SMS and Telegram for commands, with the caregiver's Telegram sign-in. */
 @Composable
-fun ChannelCard(channel: Channel, onChannelChange: (Channel) -> Unit) {
+fun ChannelCard(channel: Channel, onChannelChange: (Channel) -> Unit, number: String = "") {
+    val context = LocalContext.current
     val auth by NannyTelegram.auth.collectAsState()
-    val senior by NannyTelegram.senior.collectAsState()
+    val seniors by NannyTelegram.seniors.collectAsState()
+    val senior = seniors[remember(number) { NannyTelegram.digitsOf(context, number) }] ?: TgSenior.NotFound
     var showSignIn by remember { mutableStateOf(false) }
 
     SettingsCard(title = stringResource(R.string.channel_title), icon = Icons.Default.Forum) {
@@ -84,7 +87,7 @@ fun ChannelCard(channel: Channel, onChannelChange: (Channel) -> Unit) {
                         )
                         TgSenior.NotFound -> {
                             Text(stringResource(R.string.tg_senior_not_found), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                            TextButton(onClick = { NannyTelegram.refreshSenior() }) { Text(stringResource(R.string.tg_search_again)) }
+                            TextButton(onClick = { NannyTelegram.refreshSenior(context, number) }) { Text(stringResource(R.string.tg_search_again)) }
                         }
                     }
                     TextButton(onClick = { NannyTelegram.logout() }) { Text(stringResource(R.string.tg_sign_out)) }

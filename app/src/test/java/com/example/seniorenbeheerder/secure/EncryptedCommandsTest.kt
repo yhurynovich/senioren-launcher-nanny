@@ -6,6 +6,7 @@ import android.telephony.SmsManager
 import com.example.seniorenbeheerder.SeniorenViewModel
 import com.example.seniorenbeheerder.secure.Link.Status
 import com.example.seniorenbeheerder.sms.DividingSmsManager
+import com.example.seniorenbeheerder.telegram.NannyTelegram
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -43,7 +44,9 @@ class EncryptedCommandsTest {
         ShadowLooper.idleMainLooper()
         return sms.lastSentTextMessageParams?.text ?: sms.lastSentMultipartTextMessageParams?.parts?.joinToString("")
     }
-    private fun receive(text: String, telegram: Boolean = false) = model.onReply("Sionro Remote:\n$text", System.currentTimeMillis(), telegram)
+    private fun receive(text: String, telegram: Boolean = false) = "Sionro Remote:\n$text".let {
+        if (telegram) NannyTelegram.onSeniorReply!!(NannyTelegram.digitsOf(app, senior), it, System.currentTimeMillis()) else model.onSms(senior, it, System.currentTimeMillis())
+    }
 
     /** The launcher's side. */
     private inner class Launcher(val pin: String = "4826") {
@@ -78,7 +81,7 @@ class EncryptedCommandsTest {
     @Test fun onlyTheLauncherIsBelieved() {
         val launcher = Launcher().connect()
         sentBy { model.sendCommand("#WAAR") }
-        model.onReply(elsewhere, System.currentTimeMillis(), overTelegram = false)
+        model.onSms(senior, elsewhere, System.currentTimeMillis())
         assertNull("a faked SMS", model.state.latitude)
         val stranger = PairCrypto.seal(ByteArray(32), launcher.keys.id, 9, elsewhere)
         receive(PairCrypto.sealedMessage(stranger))
@@ -96,10 +99,10 @@ class EncryptedCommandsTest {
     }
 
     @Test fun withoutEncryptionALocationMustBeAskedFor() {
-        model.onReply(elsewhere, System.currentTimeMillis(), overTelegram = false)
+        model.onSms(senior, elsewhere, System.currentTimeMillis())
         assertNull(model.state.latitude)
         sentBy { model.sendCommand("#WAAR") }
-        model.onReply(elsewhere, System.currentTimeMillis(), overTelegram = false)
+        model.onSms(senior, elsewhere, System.currentTimeMillis())
         assertEquals(1.5, model.state.latitude!!, 0.0)
         assertFalse("and is marked", model.state.locationConfirmed)
         receive("🔋 50%")
@@ -165,7 +168,11 @@ class EncryptedCommandsTest {
     }
 
     @Test fun theWholeNumberCounts() {
-        assertTrue(model.isFromSenior("+31612345678")); assertTrue(model.isFromSenior("0031612345678"))
-        for (other in listOf("+32612345678", "12345678", "+491612345678", "Bank", "", null)) assertFalse("$other", model.isFromSenior(other))
+        for ((sender, battery) in listOf("+31612345678" to 51, "0031612345678" to 52)) {
+            model.onSms(sender, "Sionro Remote:\n🔋 $battery%", 1)
+            assertEquals(battery, model.state.batteryLevel)
+        }
+        for (other in listOf("+32612345678", "12345678", "+491612345678", "Bank", "", null)) model.onSms(other, "Sionro Remote:\n🔋 1%", 1)
+        assertEquals(52, model.state.batteryLevel)
     }
 }

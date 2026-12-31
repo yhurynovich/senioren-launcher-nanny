@@ -11,10 +11,8 @@
     <string name="permissions_title">Autorisations requises</string>
     <string name="permissions_text">Pour fonctionner correctement, cette application a besoin d\'accéder aux SMS (lecture/envoi) et aux notifications. C\'est nécessaire pour gérer le téléphone de la personne âgée à distance.</string>
     <string name="permissions_grant">Accorder les autorisations</string>
-    <string name="phone_setup_title">Configurer le numéro</string>
     <string name="phone_setup_text">Saisissez le numéro de téléphone de la personne âgée que vous souhaitez gérer.</string>
     <string name="phone_number">Numéro de téléphone</string>
-    <string name="invalid_number">Veuillez saisir un numéro valide</string>
     <string name="save">Enregistrer</string>
     <string name="cancel">Annuler</string>
     <string name="close">Fermer</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">Message à l\'écran</string>
     <string name="screen_message_hint">Écrivez un message pour le senior…</string>
     <string name="send">Envoyer</string>
-    <string name="phone_dialog_title">Définir le numéro</string>
-    <string name="senior_phone_number">Numéro du senior</string>
     <string name="safety_title">Sûreté &amp; sécurité</string>
     <string name="anti_scam">Mode anti-arnaque</string>
     <string name="anti_scam_desc">Bloque automatiquement les appels des numéros inconnus absents de la liste de contacts.</string>

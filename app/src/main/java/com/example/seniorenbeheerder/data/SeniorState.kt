@@ -1,6 +1,9 @@
 package com.example.seniorenbeheerder.data
 
 data class SeniorState(
+    val name: String = "",
+    /** A file of this app. */
+    val photo: String? = null,
     val phoneNumber: String = "",
     /** null until the senior's phone has reported it, as all levels and settings below. */
     val batteryLevel: Int? = null,
@@ -30,7 +33,11 @@ data class SeniorState(
     val privacyReport: String? = null,
     val systemInfo: String? = null,
     val agendaToday: List<String> = emptyList(),
-    val isPrivacyAccepted: Boolean = false,
+    val lists: SeniorLists = SeniorLists(),
+    /** When the senior's phone last answered (milliseconds). */
+    val lastReplyAt: Long? = null,
+    /** The last command was refused ("❌ …", "🔒 …"). */
+    val problem: String? = null,
     /** The helper PIN set on the senior's phone; put in front of every # command (the launcher requires it for changes). */
     val pin: String = "",
     /** The launcher said the PIN was changed on the senior's phone ("🔐 …"): [pin] is out of date until the helper enters the new one. */

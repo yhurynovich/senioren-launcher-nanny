@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.example.seniorenbeheerder.BuildConfig
+import com.example.seniorenbeheerder.data.PhoneMatch
 import com.example.seniorenbeheerder.secure.PairCrypto
 import io.github.up9cloud.td.JsonClient
 import kotlinx.coroutines.CompletableDeferred
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.json.JSONObject
@@ -77,11 +79,14 @@ object NannyTelegram {
     private val _lastError = MutableStateFlow<String?>(null)
     val lastError: StateFlow<String?> = _lastError.asStateFlow()
 
-    private val _senior = MutableStateFlow<TgSenior>(TgSenior.Unknown)
-    val senior: StateFlow<TgSenior> = _senior.asStateFlow()
+    /** Every senior this phone looks after, by their number in international digits ("31612345678"). */
+    private val _seniors = MutableStateFlow<Map<String, TgSenior>>(emptyMap())
+    val seniors: StateFlow<Map<String, TgSenior>> = _seniors.asStateFlow()
 
-    /** A launcher reply from the senior's Telegram account and when it was sent (milliseconds). Called on the main thread. */
-    @Volatile var onSeniorReply: ((String, Long) -> Unit)? = null
+    /** The digits of the number it came from, a launcher reply, and when it was sent (milliseconds). Called on the main thread. */
+    @Volatile var onSeniorReply: ((String, String, Long) -> Unit)? = null
+    /** Launcher replies that came before Telegram told whose they are: right after the start. */
+    private val early = java.util.Collections.synchronizedList(mutableListOf<JSONObject>())
 
     private val callbacks = ConcurrentHashMap<Long, (JSONObject) -> Unit>()
     /** Temporary message id -> callback with the final id (null: failed), for sends we wait on. */
@@ -93,8 +98,6 @@ object NannyTelegram {
     @Volatile private var started = false
     @Volatile private var receiver: Thread? = null
     @Volatile private var appContext: Context? = null
-    /** The senior's number, international digits only ("31612345678"). */
-    @Volatile private var seniorDigits = ""
 
     private fun dbDir(ctx: Context) = File(ctx.noBackupFilesDir, "tdlib")
 
@@ -159,37 +162,42 @@ object NannyTelegram {
 
     // ---- the senior ----------------------------------------------------------------------
 
-    /** The senior's phone number as the caregiver typed it (local or international). Looked up on Telegram. */
-    fun setSeniorPhone(ctx: Context, number: String) {
-        val digits = com.example.seniorenbeheerder.data.PhoneMatch.internationalDigits(ctx, number)
-        if (digits == seniorDigits && _senior.value !is TgSenior.Unknown) return
-        seniorDigits = digits
-        _senior.value = TgSenior.Unknown
-        if (_auth.value is TgAuth.Ready) resolveSenior()
+    fun digitsOf(ctx: Context, number: String) = PhoneMatch.internationalDigits(ctx, number)
+
+    /** The seniors' phone numbers as the caregiver typed them (local or international). New ones are looked up on Telegram. */
+    fun setSeniorPhones(ctx: Context, numbers: List<String>) {
+        val digits = numbers.map { digitsOf(ctx, it) }.filter { it.isNotEmpty() }
+        _seniors.update { old -> digits.associateWith { old[it] ?: TgSenior.Unknown } }
+        if (_auth.value is TgAuth.Ready) resolveUnknown()
     }
 
-    /** Looks the senior up again (e.g. after they joined Telegram). */
-    fun refreshSenior() {
-        if (_auth.value is TgAuth.Ready) resolveSenior()
+    /** Looks a senior up again (e.g. after they joined Telegram). */
+    fun refreshSenior(ctx: Context, number: String) {
+        if (_auth.value is TgAuth.Ready) resolveSenior(digitsOf(ctx, number))
     }
 
-    private fun resolveSenior(done: ((TgSenior) -> Unit)? = null) {
-        val digits = seniorDigits
-        if (digits.length < 6) { _senior.value = TgSenior.NotFound; done?.invoke(TgSenior.NotFound); return }
-        _senior.value = TgSenior.Searching
+    private fun resolveUnknown() = _seniors.value.filterValues { it is TgSenior.Unknown }.keys.forEach { resolveSenior(it) }
+
+    /** Not for somebody who was taken off the list meanwhile. */
+    private fun setSenior(digits: String, senior: TgSenior) = _seniors.update { if (digits in it) it + (digits to senior) else it }
+
+    private fun resolveSenior(digits: String, done: ((TgSenior) -> Unit)? = null) {
+        if (digits.length < 6) { setSenior(digits, TgSenior.NotFound); done?.invoke(TgSenior.NotFound); return }
+        setSenior(digits, TgSenior.Searching)
         send(obj("searchUserByPhoneNumber").put("phone_number", digits).put("only_local", false)) { u ->
-            if (digits != seniorDigits) return@send // the number changed meanwhile
             if (u.optString("@type") != "user") {
                 Log.i(TAG, "senior not found on Telegram: ${u.optString("message")}")
-                _senior.value = TgSenior.NotFound
+                setSenior(digits, TgSenior.NotFound)
                 done?.invoke(TgSenior.NotFound)
                 return@send
             }
             val found = TgSenior.Found(u.getLong("id"), nameOf(u))
             // The private chat must exist before we can send to it (its id is the user id).
             send(obj("createPrivateChat").put("user_id", found.userId).put("force", false)) {
-                _senior.value = found
+                setSenior(digits, found)
                 done?.invoke(found)
+                val waiting = synchronized(early) { early.filter { it.optLong("chat_id") == found.userId }.also { early.removeAll(it) } }
+                waiting.forEach { onNewMessage(it) }
             }
         }
     }
@@ -197,17 +205,25 @@ object NannyTelegram {
     // ---- sending -------------------------------------------------------------------------
 
     /**
-     * Sends [text] to the senior's Telegram account and waits until Telegram has it. A command carrying the
+     * Sends [text] to the Telegram account of the senior with this [number] and waits until Telegram has it. A command carrying the
      * PIN is then deleted from the caregiver's side of the chat (the launcher deletes it on the senior's side),
      * so the PIN does not stay in the caregiver's Telegram history.
      */
-    suspend fun sendToSenior(text: String, timeoutMs: Long = 20_000): TgSend {
+    suspend fun sendToSenior(ctx: Context, number: String, text: String, timeoutMs: Long = 20_000): TgSend =
+        send(digitsOf(ctx, number), text, obj("inputMessageText").put("text", obj("formattedText").put("text", text)), timeoutMs)
+
+    /** The same with a picture; [text] is the command written under it. */
+    suspend fun sendPhotoToSenior(ctx: Context, number: String, path: String, width: Int, height: Int, text: String): TgSend =
+        send(digitsOf(ctx, number), text, obj("inputMessagePhoto").put("photo", obj("inputFileLocal").put("path", path))
+            .put("width", width).put("height", height).put("caption", obj("formattedText").put("text", text)), 60_000)
+
+    private suspend fun send(digits: String, text: String, content: JSONObject, timeoutMs: Long): TgSend {
         // Just after the app starts TDLib is still connecting: give it a moment before falling back to SMS.
         if (_auth.value is TgAuth.Loading) withTimeoutOrNull(10_000) { auth.first { it !is TgAuth.Loading } }
         if (_auth.value !is TgAuth.Ready) return TgSend.NOT_READY
-        val senior = (_senior.value as? TgSenior.Found) ?: run {
+        val senior = (_seniors.value[digits] as? TgSenior.Found) ?: run {
             val r = CompletableDeferred<TgSenior>()
-            resolveSenior { r.complete(it) }
+            resolveSenior(digits) { r.complete(it) }
             withTimeoutOrNull(10_000) { r.await() }
         } as? TgSenior.Found ?: return TgSend.SENIOR_NOT_FOUND
 
@@ -222,9 +238,7 @@ object NannyTelegram {
             }
             result.complete(id != null)
         }
-        send(obj("sendMessage").put("chat_id", chatId).put(
-            "input_message_content", obj("inputMessageText").put("text", obj("formattedText").put("text", text))
-        )) { r ->
+        send(obj("sendMessage").put("chat_id", chatId).put("input_message_content", content)) { r ->
             if (r.optString("@type") != "message") {
                 Log.w(TAG, "send failed: ${r.optString("message")}")
                 onSent(null); return@send
@@ -306,12 +320,13 @@ object NannyTelegram {
             "authorizationStateReady" -> {
                 _lastError.value = null
                 _auth.value = TgAuth.Ready
-                resolveSenior()
+                resolveUnknown()
             }
             "authorizationStateClosed" -> {
                 // Signed out: this client is gone. Start a fresh one so the caregiver can sign in again.
                 started = false
-                _senior.value = TgSenior.Unknown
+                _seniors.update { all -> all.mapValues { TgSenior.Unknown } }
+                early.clear()
                 appContext?.let { main.post { start(it) } }
             }
         }
@@ -320,21 +335,25 @@ object NannyTelegram {
     /** A launcher reply in the senior's private chat: handed to [onSeniorReply] and marked as read. */
     private fun onNewMessage(m: JSONObject) {
         if (m.optBoolean("is_outgoing")) return
-        val senior = _senior.value as? TgSenior.Found ?: return
+        // A private chat has the number of the user.
         val chatId = m.optLong("chat_id")
-        if (chatId != senior.userId) return
         val sender = m.optJSONObject("sender_id")
-        if (sender?.optString("@type") != "messageSenderUser" || sender.optLong("user_id") != senior.userId) return
+        if (sender?.optString("@type") != "messageSenderUser" || sender.optLong("user_id") != chatId) return
         val content = m.optJSONObject("content") ?: return
         if (content.optString("@type") != "messageText") return
         val text = content.optJSONObject("text")?.optString("text").orEmpty()
         // Only the launcher's replies; ordinary messages from the senior are left for the Telegram app.
         if (!text.trimStart().startsWith(REPLY_PREFIX)) return
+        val digits = _seniors.value.entries.firstOrNull { (it.value as? TgSenior.Found)?.userId == chatId }?.key
+        if (digits == null) {
+            if (_seniors.value.values.any { it is TgSenior.Unknown || it is TgSenior.Searching } && early.size < 100) early.add(m)
+            return
+        }
         // Read, so the caregiver's Telegram app doesn't notify about every reply.
         send(obj("viewMessages").put("chat_id", chatId).put("message_ids", JSONArray().put(m.optLong("id"))).put("force_read", true))
         // Replies that came while the app was closed are delivered at the next start, with their own date.
         val sentAt = m.optLong("date").takeIf { it > 0 }?.times(1000) ?: System.currentTimeMillis()
-        main.post { onSeniorReply?.invoke(text, sentAt) }
+        main.post { onSeniorReply?.invoke(digits, text, sentAt) }
         if (PairCrypto.isMine(text.trimStart().removePrefix(REPLY_PREFIX)))
             send(obj("deleteMessages").put("chat_id", chatId).put("message_ids", JSONArray().put(m.optLong("id"))).put("revoke", false))
     }

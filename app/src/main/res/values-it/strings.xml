@@ -11,10 +11,8 @@
     <string name="permissions_title">Autorizzazioni necessarie</string>
     <string name="permissions_text">Per funzionare bene, questa app ha bisogno di accedere agli SMS (lettura/invio) e alle notifiche. Serve per gestire a distanza il telefono dell\'anziano.</string>
     <string name="permissions_grant">Concedi le autorizzazioni</string>
-    <string name="phone_setup_title">Imposta il numero di telefono</string>
     <string name="phone_setup_text">Inserisci il numero di telefono dell\'anziano che vuoi assistere.</string>
     <string name="phone_number">Numero di telefono</string>
-    <string name="invalid_number">Inserisci un numero valido</string>
     <string name="save">Salva</string>
     <string name="cancel">Annulla</string>
     <string name="close">Chiudi</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">Messaggio sullo schermo</string>
     <string name="screen_message_hint">Scrivi un messaggio per l\'anziano…</string>
     <string name="send">Invia</string>
-    <string name="phone_dialog_title">Imposta il numero di telefono</string>
-    <string name="senior_phone_number">Numero di telefono dell\'anziano</string>
     <string name="safety_title">Sicurezza e protezione</string>
     <string name="anti_scam">Modalità anti-truffa</string>
     <string name="anti_scam_desc">Blocca automaticamente le chiamate da numeri sconosciuti che non sono nell\'elenco dei contatti.</string>

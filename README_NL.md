@@ -25,6 +25,8 @@ Deze app is de **Senioren Launcher Nanny-app** (voor de mantelzorger) en maakt d
 ## 🌟 Werkende Functionaliteiten (100%)
 
 - **Dashboard**: Real-time statusoverzicht van het toestel van de senior.
+- **Meerdere senioren**: één app voor meer telefoons, elk met een eigen naam, foto, PIN, versleuteling en kanaal. De balk bovenaan toont wiens telefoon u bedient; de lijst toont van iedereen de batterij en het laatste antwoord.
+- **Tabblad Contacten**: bekijk en wijzig de contacten, wekkers en geblokkeerde nummers op de telefoon van de senior, kies wie de SOS krijgt en stuur een foto van een contact (foto's alleen via Telegram). Wie de SOS krijgt, is alleen versleuteld of via Telegram te wijzigen. Vraagt een launcher nieuwer dan 1.7.0.
 - **Setup-Wizard**: Snelle configuratie van machtigingen en telefoonnummer.
 - **Locatie Opvragen**: Directe weergave van de GPS-positie op de kaart (`#WAAR`).
 - **Snelle Interactie**: Directe knoppen voor "Bel mij terug" en "Zoek toestel (Roepen)".

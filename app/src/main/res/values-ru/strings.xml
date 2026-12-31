@@ -11,10 +11,8 @@
     <string name="permissions_title">Требуются разрешения</string>
     <string name="permissions_text">Для корректной работы приложению нужен доступ к SMS (чтение/отправка) и уведомлениям. Это необходимо для удалённого управления телефоном пожилого человека.</string>
     <string name="permissions_grant">Предоставить разрешения</string>
-    <string name="phone_setup_title">Настройка номера телефона</string>
     <string name="phone_setup_text">Введите номер телефона пожилого человека, за которым вы ухаживаете.</string>
     <string name="phone_number">Номер телефона</string>
-    <string name="invalid_number">Введите корректный номер</string>
     <string name="save">Сохранить</string>
     <string name="cancel">Отмена</string>
     <string name="close">Закрыть</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">Сообщение на экран</string>
     <string name="screen_message_hint">Напишите сообщение подопечному…</string>
     <string name="send">Отправить</string>
-    <string name="phone_dialog_title">Номер телефона</string>
-    <string name="senior_phone_number">Номер телефона подопечного</string>
     <string name="safety_title">Безопасность и защита</string>
     <string name="anti_scam">Защита от мошенников</string>
     <string name="anti_scam_desc">Автоматически блокирует звонки с неизвестных номеров, которых нет в списке контактов.</string>

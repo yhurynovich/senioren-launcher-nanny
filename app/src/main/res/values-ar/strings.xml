@@ -11,10 +11,8 @@
     <string name="permissions_title">الأذونات مطلوبة</string>
     <string name="permissions_text">لكي يعمل التطبيق بشكل صحيح، يحتاج إلى الوصول إلى الرسائل القصيرة (قراءة/إرسال) والإشعارات. هذا ضروري لإدارة هاتف كبير السن عن بُعد.</string>
     <string name="permissions_grant">منح الأذونات</string>
-    <string name="phone_setup_title">إعداد رقم الهاتف</string>
     <string name="phone_setup_text">أدخل رقم هاتف كبير السن الذي تريد إدارته.</string>
     <string name="phone_number">رقم الهاتف</string>
-    <string name="invalid_number">الرجاء إدخال رقم صالح</string>
     <string name="save">حفظ</string>
     <string name="cancel">إلغاء</string>
     <string name="close">إغلاق</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">رسالة على الشاشة</string>
     <string name="screen_message_hint">اكتب رسالة لكبير السن…</string>
     <string name="send">إرسال</string>
-    <string name="phone_dialog_title">تعيين رقم الهاتف</string>
-    <string name="senior_phone_number">رقم هاتف كبير السن</string>
     <string name="safety_title">السلامة والحماية</string>
     <string name="anti_scam">وضع مكافحة الاحتيال</string>
     <string name="anti_scam_desc">يحظر تلقائيًا المكالمات من الأرقام غير المعروفة غير الموجودة في قائمة جهات الاتصال.</string>

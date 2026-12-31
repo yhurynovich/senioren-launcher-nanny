@@ -11,10 +11,8 @@
     <string name="permissions_title">Berechtigungen erforderlich</string>
     <string name="permissions_text">Damit die App richtig funktioniert, benötigt sie Zugriff auf SMS (lesen/senden) und Benachrichtigungen. Das ist nötig, um das Telefon des Seniors aus der Ferne zu verwalten.</string>
     <string name="permissions_grant">Berechtigungen erteilen</string>
-    <string name="phone_setup_title">Telefonnummer einrichten</string>
     <string name="phone_setup_text">Geben Sie die Telefonnummer des Seniors ein, den Sie verwalten möchten.</string>
     <string name="phone_number">Telefonnummer</string>
-    <string name="invalid_number">Bitte geben Sie eine gültige Nummer ein</string>
     <string name="save">Speichern</string>
     <string name="cancel">Abbrechen</string>
     <string name="close">Schließen</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">Nachricht auf dem Bildschirm</string>
     <string name="screen_message_hint">Nachricht für den Senior eingeben…</string>
     <string name="send">Senden</string>
-    <string name="phone_dialog_title">Telefonnummer festlegen</string>
-    <string name="senior_phone_number">Telefonnummer des Seniors</string>
     <string name="safety_title">Sicherheit &amp; Schutz</string>
     <string name="anti_scam">Anti-Betrugs-Modus</string>
     <string name="anti_scam_desc">Blockiert automatisch Anrufe von unbekannten Nummern, die nicht in der Kontaktliste stehen.</string>

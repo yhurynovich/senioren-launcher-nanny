@@ -11,10 +11,8 @@
     <string name="permissions_title">Permisos necesarios</string>
     <string name="permissions_text">Para funcionar bien, esta app necesita acceso a los SMS (leer/enviar) y a las notificaciones. Hace falta para gestionar a distancia el teléfono de la persona mayor.</string>
     <string name="permissions_grant">Conceder permisos</string>
-    <string name="phone_setup_title">Configurar el número de teléfono</string>
     <string name="phone_setup_text">Escribe el número de teléfono de la persona mayor a la que quieres ayudar.</string>
     <string name="phone_number">Número de teléfono</string>
-    <string name="invalid_number">Escribe un número válido</string>
     <string name="save">Guardar</string>
     <string name="cancel">Cancelar</string>
     <string name="close">Cerrar</string>
@@ -51,8 +49,6 @@
     <string name="screen_message">Mensaje en pantalla</string>
     <string name="screen_message_hint">Escribe un mensaje para la persona mayor…</string>
     <string name="send">Enviar</string>
-    <string name="phone_dialog_title">Configurar el número de teléfono</string>
-    <string name="senior_phone_number">Número de teléfono de la persona mayor</string>
     <string name="safety_title">Seguridad y protección</string>
     <string name="anti_scam">Modo antiestafas</string>
     <string name="anti_scam_desc">Bloquea automáticamente las llamadas de números desconocidos que no están en la lista de contactos.</string>

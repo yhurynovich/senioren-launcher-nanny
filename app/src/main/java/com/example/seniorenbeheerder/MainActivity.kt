@@ -1,6 +1,14 @@
 package com.example.seniorenbeheerder
 
 import androidx.annotation.StringRes
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material.icons.filled.People
+import androidx.compose.runtime.key
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.content.BroadcastReceiver
@@ -64,12 +72,19 @@ import org.osmdroid.config.Configuration
 import com.example.seniorenbeheerder.ui.DashboardScreen
 import com.example.seniorenbeheerder.ui.FittedText
 import com.example.seniorenbeheerder.ui.MAP_USER_AGENT
+import com.example.seniorenbeheerder.ui.ListsScreen
 import com.example.seniorenbeheerder.ui.SafetyScreen
+import com.example.seniorenbeheerder.ui.SeniorBar
+import com.example.seniorenbeheerder.ui.SeniorDialog
 import com.example.seniorenbeheerder.ui.SettingsScreen
 import com.example.seniorenbeheerder.ui.ZorgAgendaScreen
 import com.example.seniorenbeheerder.ui.theme.SeniorenBeheerderTheme
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        /** Extra: the number ([com.example.seniorenbeheerder.data.Senior.id]) of the senior to show. */
+        const val SENIOR = "senior"
+    }
     // Kept by Android when the phone is rotated or the text size changes, so what the senior's phone reported stays.
     private val viewModel: SeniorenViewModel by viewModels {
         viewModelFactory { initializer { SeniorenViewModel(applicationContext) } }
@@ -81,6 +96,10 @@ class MainActivity : ComponentActivity() {
         // Before any map is drawn: load() puts back the package name as the app's name for the map server.
         Configuration.getInstance().load(applicationContext, getSharedPreferences("osmdroid", Context.MODE_PRIVATE))
         Configuration.getInstance().userAgentValue = MAP_USER_AGENT
+
+        // From a notification about one senior: show that one.
+        val senior = intent.getIntExtra(SENIOR, -1)
+        if (savedInstanceState == null && senior >= 0) viewModel.show(senior)
 
         enableEdgeToEdge()
         setContent {
@@ -97,8 +116,7 @@ class MainActivity : ComponentActivity() {
 fun SetupHandler(viewModel: SeniorenViewModel) {
     val context = LocalContext.current
     val permissionsEssentialMsg = stringResource(R.string.permissions_essential)
-    val invalidNumberMsg = stringResource(R.string.invalid_number)
-    var showPrivacyDialog by remember { mutableStateOf(!viewModel.state.isPrivacyAccepted) }
+    var showPrivacyDialog by remember { mutableStateOf(!viewModel.isPrivacyAccepted) }
     var showPermissionDialog by remember { mutableStateOf(false) }
     var showPhoneSetupDialog by remember { mutableStateOf(false) }
 
@@ -128,8 +146,8 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
         }
     }
 
-    LaunchedEffect(viewModel.state.isPrivacyAccepted) {
-        if (viewModel.state.isPrivacyAccepted) {
+    LaunchedEffect(viewModel.isPrivacyAccepted) {
+        if (viewModel.isPrivacyAccepted) {
             val missingPermissions = requiredPermissions.filter {
                 ContextCompat.checkSelfPermission(context, it) != PackageManager.PERMISSION_GRANTED
             }
@@ -189,40 +207,8 @@ fun SetupHandler(viewModel: SeniorenViewModel) {
     }
 
     if (showPhoneSetupDialog) {
-        var tempNumber by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = { /* Don't dismiss without action */ },
-            title = { Text(stringResource(R.string.phone_setup_title), fontWeight = FontWeight.Bold) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.phone_setup_text))
-                    Spacer(modifier = Modifier.height(16.dp))
-                    OutlinedTextField(
-                        value = tempNumber,
-                        onValueChange = { tempNumber = it },
-                        label = { Text(stringResource(R.string.phone_number)) },
-                        placeholder = { Text("+316...") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        if (tempNumber.isNotEmpty()) {
-                            viewModel.updatePhoneNumber(tempNumber)
-                            showPhoneSetupDialog = false
-                        } else {
-                            Toast.makeText(context, invalidNumberMsg, Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                ) {
-                    Text(stringResource(R.string.save))
-                }
-            }
-        )
+        SeniorDialog(null, canRemove = false, isTaken = { false }, isFirst = true, onRemove = {}, onClose = {},
+            onSave = { name, number, photo -> viewModel.saveSenior(viewModel.shownId, name, number, photo); showPhoneSetupDialog = false })
     }
 }
 
@@ -234,11 +220,9 @@ fun SmsListener(viewModel: SeniorenViewModel) {
             override fun onReceive(context: Context?, intent: Intent?) {
                 Log.d("MainActivity", "Received SMS_UPDATED broadcast")
                 val body = intent?.getStringExtra("body") ?: ""
-                // Only replies from the senior's phone update the dashboard.
-                if (viewModel.isFromSenior(intent?.getStringExtra("sender"))) {
-                    val sentAt = intent?.getLongExtra("sentAt", 0L)?.takeIf { it > 0 } ?: System.currentTimeMillis()
-                    viewModel.onReply(body, sentAt, overTelegram = false)
-                }
+                // Only replies from a senior's phone, and only to what is shown of that senior.
+                val sentAt = intent?.getLongExtra("sentAt", 0L)?.takeIf { it > 0 } ?: System.currentTimeMillis()
+                viewModel.onSms(intent?.getStringExtra("sender"), body, sentAt)
             }
         }
         val filter = IntentFilter(com.example.seniorenbeheerder.sms.SmsReceiver.ACTION_SMS_UPDATED)
@@ -254,36 +238,46 @@ fun SmsListener(viewModel: SeniorenViewModel) {
 fun SeniorenBeheerderApp(viewModel: SeniorenViewModel) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.DASHBOARD) }
 
+    var editShown by remember { mutableStateOf(false) }
+
     Scaffold(
+        topBar = { SeniorBar(viewModel, Modifier.windowInsetsPadding(WindowInsets.statusBars), editShown) { editShown = false } },
         bottomBar = { TabBar(currentDestination) { currentDestination = it } }
     ) { innerPadding ->
         val modifier = Modifier.padding(innerPadding)
-        when (currentDestination) {
-            AppDestinations.DASHBOARD -> DashboardScreen(viewModel, modifier)
+        // Another senior: nothing that was typed or opened for the last one stays.
+        key(viewModel.shownId) { when (currentDestination) {
+            AppDestinations.DASHBOARD -> DashboardScreen(viewModel, modifier) { editShown = true }
+            AppDestinations.LIJSTEN -> ListsScreen(viewModel, modifier)
             AppDestinations.ZORG -> ZorgAgendaScreen(viewModel, modifier)
             AppDestinations.INSTELLINGEN -> SettingsScreen(viewModel, modifier)
             AppDestinations.VEILIGHEID -> SafetyScreen(viewModel, modifier)
-        }
+        } }
     }
 }
 
 @Composable
 fun TabBar(current: AppDestinations, onSelect: (AppDestinations) -> Unit) {
     val labels = AppDestinations.entries.map { stringResource(it.label) }
-    NavigationBar {
-        AppDestinations.entries.forEach { destination ->
-            NavigationBarItem(
-                selected = current == destination,
-                onClick = { onSelect(destination) },
-                icon = { Icon(destination.icon, contentDescription = stringResource(destination.label)) },
-                label = { FittedText(stringResource(destination.label), maxLines = 1, group = labels) }
-            )
+    // Five words next to each other: past this text size the longest ("Einstellungen") no longer fit, however small they are made.
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, minOf(density.fontScale, 1.5f))) {
+        NavigationBar {
+            AppDestinations.entries.forEach { destination ->
+                NavigationBarItem(
+                    selected = current == destination,
+                    onClick = { onSelect(destination) },
+                    icon = { Icon(destination.icon, contentDescription = stringResource(destination.label)) },
+                    label = { FittedText(stringResource(destination.label), maxLines = 1, group = labels) }
+                )
+            }
         }
     }
 }
 
 enum class AppDestinations(@StringRes val label: Int, val icon: ImageVector) {
     DASHBOARD(R.string.nav_dashboard, Icons.Default.Home),
+    LIJSTEN(R.string.nav_contacts, Icons.Default.People),
     ZORG(R.string.nav_care, Icons.Default.DateRange),
     INSTELLINGEN(R.string.nav_settings, Icons.Default.Settings),
     VEILIGHEID(R.string.nav_safety, Icons.Default.Lock)

@@ -205,7 +205,7 @@ fun SettingsContent(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
-                Button(onClick = { onSavePin(helperPin) }, modifier = Modifier.align(Alignment.End), enabled = helperPin.length == 4 && helperPin != state.pin) {
+                Button(onClick = { onSavePin(helperPin) }, modifier = Modifier.align(Alignment.End), enabled = helperPin.length == 4 && (helperPin != state.pin || state.pinOutdated)) {
                     Text(stringResource(R.string.save))
                 }
             }

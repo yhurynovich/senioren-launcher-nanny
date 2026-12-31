@@ -214,8 +214,12 @@ object NannyTelegram {
 
     /** The same with a picture; [text] is the command written under it. */
     suspend fun sendPhotoToSenior(ctx: Context, number: String, path: String, width: Int, height: Int, text: String): TgSend =
-        send(digitsOf(ctx, number), text, obj("inputMessagePhoto").put("photo", obj("inputFileLocal").put("path", path))
-            .put("width", width).put("height", height).put("caption", obj("formattedText").put("text", text)), 60_000)
+        send(digitsOf(ctx, number), text, photoMessage(path, width, height, text), 60_000)
+
+    /** TDLib wants the file inside an inputPhoto, or it refuses the message. */
+    internal fun photoMessage(path: String, width: Int, height: Int, text: String): JSONObject = obj("inputMessagePhoto")
+        .put("photo", obj("inputPhoto").put("photo", obj("inputFileLocal").put("path", path)).put("width", width).put("height", height))
+        .put("caption", obj("formattedText").put("text", text))
 
     private suspend fun send(digits: String, text: String, content: JSONObject, timeoutMs: Long): TgSend {
         // Just after the app starts TDLib is still connecting: give it a moment before falling back to SMS.

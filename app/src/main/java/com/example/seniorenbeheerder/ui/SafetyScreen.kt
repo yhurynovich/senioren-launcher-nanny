@@ -39,6 +39,7 @@ fun SafetyContent(
     modifier: Modifier = Modifier
 ) {
     var showSosDialog by remember { mutableStateOf(false) }
+    var showStopDialog by remember { mutableStateOf(false) }
     var showBlockDialog by remember { mutableStateOf(false) }
     var blockNumberInput by remember { mutableStateOf("") }
 
@@ -190,6 +191,17 @@ fun SafetyContent(
             Spacer(Modifier.width(12.dp))
             Text(stringResource(R.string.force_sos), style = MaterialTheme.typography.headlineSmall)
         }
+        OutlinedButton(
+            onClick = { showStopDialog = true },
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(16.dp)
+        ) {
+            Icon(Icons.Default.Close, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.sos_stop), style = MaterialTheme.typography.titleLarge)
+        }
+        // A refusal (wrong PIN) belongs here too: an SOS that goes on must not look stopped.
+        (state.sosReply ?: state.problem)?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
     }
 
     if (showSosDialog) {
@@ -213,6 +225,18 @@ fun SafetyContent(
                     Text(stringResource(R.string.cancel))
                 }
             }
+        )
+    }
+
+    if (showStopDialog) {
+        AlertDialog(
+            onDismissRequest = { showStopDialog = false },
+            title = { Text(stringResource(R.string.sos_stop)) },
+            text = { Text(stringResource(R.string.sos_stop_text)) },
+            confirmButton = {
+                Button(onClick = { onSendCommand("#SOS_STOP"); showStopDialog = false }) { Text(stringResource(R.string.sos_stop_yes)) }
+            },
+            dismissButton = { TextButton(onClick = { showStopDialog = false }) { Text(stringResource(R.string.cancel)) } }
         )
     }
 

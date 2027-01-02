@@ -26,7 +26,7 @@ Cette application est **Senioren Launcher Nanny** (pour l'aidant) et fait partie
 
 - **Tableau de bord** : état du téléphone de la personne âgée en temps réel.
 - **Plusieurs seniors** : une seule application pour plusieurs téléphones, chacun avec son nom, sa photo, son PIN, son chiffrement et son canal. La barre du haut indique le téléphone que vous commandez ; la liste montre la batterie et la dernière réponse de chacun.
-- **Onglet Contacts** : consultez et modifiez les contacts, les réveils et les numéros bloqués du téléphone du senior, choisissez qui reçoit le SOS et envoyez la photo d'un contact (photos par Telegram seulement). Qui reçoit le SOS ne peut être modifié que par message chiffré ou par Telegram. Nécessite un launcher plus récent que la version 1.7.0.
+- **Onglet Contacts** : consultez et modifiez les contacts, les réveils et les numéros bloqués du téléphone du senior, choisissez qui reçoit le SOS et envoyez la photo d'un contact (photos par Telegram seulement). Qui reçoit le SOS ne peut être modifié que par message chiffré ou par Telegram. Nécessite le launcher 1.8.0 ou plus récent.
 - **Assistant de configuration** : réglage rapide des autorisations et du numéro de téléphone.
 - **Localisation** : affichage immédiat de la position GPS sur la carte (`#WAAR`).
 - **Interaction rapide** : boutons directs « Rappelez-moi » et « Trouver le téléphone (sonnerie) ».

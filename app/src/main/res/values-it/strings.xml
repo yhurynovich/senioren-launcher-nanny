@@ -200,4 +200,7 @@
     <string name="home_lock">Blocca la schermata iniziale</string>
     <string name="home_lock_desc">I riquadri non possono essere spostati, tolti o aggiunti per sbaglio. Si possono ancora ordinare dalle impostazioni del telefono.</string>
     <string name="display_not_allowed">Non ancora consentito sul telefono dell’anziano. Attiva lì “Luminosità e durata dello schermo”: Impostazioni del launcher → Impostazioni avanzate.</string>
+    <string name="sos_stop">Ferma l\'SOS</string>
+    <string name="sos_stop_text">Il telefono dell\'anziano smette di chiamare aiuto, e chi ha ricevuto l\'allarme legge che l\'ha fermato lei. Lo faccia solo se è sicuro che l\'aiuto non serve più o che qualcuno è già sul posto.</string>
+    <string name="sos_stop_yes">SÌ, FERMA</string>
 </resources>

@@ -76,6 +76,15 @@ class SeniorenViewModelTest {
         assertEquals("it worked, so it is allowed", true to 9, model.state.displayAllowed to model.state.brightnessLevel)
     }
 
+    @Test fun theAnswerToStopTheSosIsShown() {
+        model.handleIncomingSms("Sionro Remote:\n🛑 SOS остановлен. Все, кто получил тревогу, получат сообщение.")
+        assertEquals("🛑 SOS остановлен. Все, кто получил тревогу, получат сообщение.", model.state.sosReply)
+        model.handleIncomingSms("Sionro Remote: 📊 Status:\n🔋 50%")
+        assertTrue("another answer leaves it", model.state.sosReply!!.startsWith("🛑"))
+        model.sendCommand("#SOS_STOP")
+        assertEquals("asked again: the old answer is gone", null, model.state.sosReply)
+    }
+
     @Test fun positionKeepsTheTimeItWasSent() {
         val anHourAgo = System.currentTimeMillis() - 3_600_000
         model.handleIncomingSms(location, anHourAgo)

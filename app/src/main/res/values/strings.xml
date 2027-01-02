@@ -203,4 +203,7 @@
     <string name="home_lock">Startscherm vergrendelen</string>
     <string name="home_lock_desc">De tegels kunnen niet per ongeluk worden verplaatst, verwijderd of toegevoegd. Indelen kan nog in de instellingen op de telefoon zelf.</string>
     <string name="display_not_allowed">Nog niet toegestaan op de telefoon van de senior. Zet daar ‘Helderheid en schermtijd’ aan: Instellingen van de launcher → Geavanceerde Instellingen.</string>
+    <string name="sos_stop">SOS stoppen</string>
+    <string name="sos_stop_text">De telefoon van de senior belt niemand meer om hulp, en iedereen die het alarm kreeg, leest dat u het hebt gestopt. Doe dit alleen als u zeker weet dat er geen hulp meer nodig is, of dat er al iemand bij is.</string>
+    <string name="sos_stop_yes">JA, STOPPEN</string>
 </resources>

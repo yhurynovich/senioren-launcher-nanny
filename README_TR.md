@@ -26,7 +26,7 @@ Bu uygulama **Senioren Launcher Nanny**'dir (bakım veren için) ve bir ekosiste
 
 - **Pano**: Yaşlı kişinin telefonunun anlık durumu.
 - **Birden fazla yakın**: birkaç telefon için tek uygulama; her birinin kendi adı, fotoğrafı, PIN'i, şifrelemesi ve kanalı vardır. Üstteki çubuk kimin telefonunu yönettiğinizi gösterir; listede herkesin pili ve son yanıtı görünür.
-- **Kişiler sekmesi**: yakınınızın telefonundaki kişileri, alarmları ve engellenen numaraları görün ve değiştirin, SOS'u kimin alacağını seçin ve bir kişinin fotoğrafını gönderin (fotoğraflar yalnızca Telegram ile). SOS'u kimin alacağı yalnızca şifreli olarak veya Telegram ile değiştirilebilir. 1.7.0'dan yeni bir launcher gerekir.
+- **Kişiler sekmesi**: yakınınızın telefonundaki kişileri, alarmları ve engellenen numaraları görün ve değiştirin, SOS'u kimin alacağını seçin ve bir kişinin fotoğrafını gönderin (fotoğraflar yalnızca Telegram ile). SOS'u kimin alacağı yalnızca şifreli olarak veya Telegram ile değiştirilebilir. Launcher 1.8.0 veya daha yenisi gerekir.
 - **Kurulum Sihirbazı**: İzinlerin ve telefon numarasının hızlı ayarlanması.
 - **Konum İsteği**: GPS konumunun harita üzerinde anında gösterilmesi (`#WAAR`).
 - **Hızlı Etkileşim**: "Beni geri ara" ve "Telefonu bul (çaldır)" için doğrudan düğmeler.

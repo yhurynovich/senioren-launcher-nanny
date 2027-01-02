@@ -200,4 +200,7 @@
     <string name="home_lock">Verrouiller l’écran d’accueil</string>
     <string name="home_lock_desc">Les tuiles ne peuvent pas être déplacées, supprimées ou ajoutées par accident. On peut toujours les organiser depuis les réglages du téléphone.</string>
     <string name="display_not_allowed">Pas encore autorisé sur le téléphone du senior. Activez-y « Luminosité et mise en veille de l’écran » : Paramètres du lanceur → Paramètres avancés.</string>
+    <string name="sos_stop">Arrêter le SOS</string>
+    <string name="sos_stop_text">Le téléphone de l\'aîné n\'appelle plus à l\'aide, et toutes les personnes alertées lisent que vous l\'avez arrêté. Ne le faites que si vous êtes sûr que l\'aide n\'est plus nécessaire ou que quelqu\'un est déjà sur place.</string>
+    <string name="sos_stop_yes">OUI, ARRÊTER</string>
 </resources>

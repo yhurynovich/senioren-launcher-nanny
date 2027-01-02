@@ -200,4 +200,7 @@
     <string name="home_lock">Startbildschirm sperren</string>
     <string name="home_lock_desc">Kacheln können nicht versehentlich verschoben, entfernt oder hinzugefügt werden. Anordnen geht weiterhin über die Einstellungen am Telefon selbst.</string>
     <string name="display_not_allowed">Auf dem Telefon des Seniors noch nicht erlaubt. Schalten Sie dort „Helligkeit und Bildschirm-Zeit“ ein: Einstellungen des Launchers → Erweiterte Einstellungen.</string>
+    <string name="sos_stop">SOS stoppen</string>
+    <string name="sos_stop_text">Das Telefon der betreuten Person ruft niemanden mehr um Hilfe, und alle, die den Alarm bekamen, lesen, dass Sie ihn gestoppt haben. Tun Sie das nur, wenn Sie sicher sind, dass keine Hilfe mehr nötig ist oder schon jemand dort ist.</string>
+    <string name="sos_stop_yes">JA, STOPPEN</string>
 </resources>

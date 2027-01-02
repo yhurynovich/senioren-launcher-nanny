@@ -200,4 +200,7 @@
     <string name="home_lock">Bloquear la pantalla de inicio</string>
     <string name="home_lock_desc">Los iconos no se pueden mover, quitar ni añadir por accidente. Se pueden ordenar desde los ajustes del propio teléfono.</string>
     <string name="display_not_allowed">Aún no está permitido en el teléfono de la persona mayor. Activa allí «Brillo y tiempo de pantalla»: Ajustes del launcher → Ajustes avanzados.</string>
+    <string name="sos_stop">Detener el SOS</string>
+    <string name="sos_stop_text">El teléfono de la persona mayor deja de llamar para pedir ayuda, y todos los que recibieron la alarma leen que usted la ha detenido. Hágalo solo si está seguro de que ya no hace falta ayuda o de que ya hay alguien allí.</string>
+    <string name="sos_stop_yes">SÍ, DETENER</string>
 </resources>

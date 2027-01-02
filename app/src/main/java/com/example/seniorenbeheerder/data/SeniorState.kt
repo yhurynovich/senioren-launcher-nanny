@@ -38,6 +38,8 @@ data class SeniorState(
     val lastReplyAt: Long? = null,
     /** The last command was refused ("❌ …", "🔒 …"). */
     val problem: String? = null,
+    /** What the senior's phone said to "Stop the SOS" ("🛑 …"). */
+    val sosReply: String? = null,
     /** The helper PIN set on the senior's phone; put in front of every # command (the launcher requires it for changes). */
     val pin: String = "",
     /** The launcher said the PIN was changed on the senior's phone ("🔐 …"): [pin] is out of date until the helper enters the new one. */

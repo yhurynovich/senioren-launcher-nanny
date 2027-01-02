@@ -200,4 +200,7 @@
     <string name="home_lock">Ana ekranı kilitle</string>
     <string name="home_lock_desc">Kutucuklar yanlışlıkla taşınamaz, silinemez veya eklenemez. Telefonun kendi ayarlarından yine düzenlenebilir.</string>
     <string name="display_not_allowed">Yaşlının telefonunda henüz izin verilmedi. Orada “Parlaklık ve ekran süresi” seçeneğini açın: başlatıcının Ayarlar → Gelişmiş ayarlar bölümü.</string>
+    <string name="sos_stop">SOS\'u durdur</string>
+    <string name="sos_stop_text">Yakınınızın telefonu artık yardım için kimseyi aramaz ve alarmı alan herkes, bunu sizin durdurduğunuzu okur. Bunu yalnızca yardıma artık gerek olmadığından veya yanında birinin olduğundan eminseniz yapın.</string>
+    <string name="sos_stop_yes">EVET, DURDUR</string>
 </resources>

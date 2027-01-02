@@ -200,4 +200,7 @@
     <string name="home_lock">Lock the home screen</string>
     <string name="home_lock_desc">Tiles can’t be moved, removed or added by accident. They can still be arranged from the settings on the phone itself.</string>
     <string name="display_not_allowed">Not allowed on the senior’s phone yet. Switch on “Brightness and screen timeout” there: launcher Settings → Advanced Settings.</string>
+    <string name="sos_stop">Stop the SOS</string>
+    <string name="sos_stop_text">The senior\'s phone stops calling for help, and everyone who got the alarm reads that you stopped it. Only do this when you are sure that no help is needed any more, or that somebody is already there.</string>
+    <string name="sos_stop_yes">YES, STOP</string>
 </resources>

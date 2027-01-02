@@ -111,7 +111,7 @@ class SeniorSession(context: Context, val id: Int, private val scope: CoroutineS
         if (trimmed.uppercase().startsWith("#PIN ")) pendingNewPin = trimmed.substringAfter(" ").trim()
         Log.d("SeniorSession", "Sending command: ${trimmed.substringBefore(' ')}")
         if (trimmed.uppercase().startsWith("#WAAR")) prefs.edit().putLong(key(Seniors.LOCATION_ASKED), System.currentTimeMillis()).apply()
-        state = state.copy(isSyncing = true, problem = null)
+        state = state.copy(isSyncing = true, problem = null, sosReply = null)
         transmit(SecureLink.seal(appContext, id, withPin) ?: withPin) { sendFailed(trimmed) }
     }
 
@@ -119,7 +119,7 @@ class SeniorSession(context: Context, val id: Int, private val scope: CoroutineS
     fun sendContactPhoto(contact: Long, file: File, width: Int, height: Int) {
         val text = CommandFormat.build("#CONTACT_FOTO $contact", state.pin) ?: return
         if (!countCommand(if (encrypted) CommandFormat.MAX_ENCRYPTED_PER_HOUR else CommandFormat.MAX_PER_HOUR)) return
-        state = state.copy(isSyncing = true, problem = null)
+        state = state.copy(isSyncing = true, problem = null, sosReply = null)
         val number = state.phoneNumber
         scope.launch {
             when (NannyTelegram.sendPhotoToSenior(appContext, number, file.path, width, height, SecureLink.seal(appContext, id, text) ?: text)) {
@@ -288,7 +288,7 @@ class SeniorSession(context: Context, val id: Int, private val scope: CoroutineS
         newState = newState.copy(lists = lists)
 
         // The launcher replies in the senior's phone language; lines are recognised by the emoji they start with
-        // (🔑 PIN changed, 🔒 PIN problem, ⬆️ upgrade, 📅 agenda, ⏰ alarms, 📶 network, ☎️ last call, 🛡️ privacy,
+        // (🔑 PIN changed, 🔒 PIN problem, 🛑 SOS stopped, ⬆️ upgrade, 📅 agenda, ⏰ alarms, 📶 network, ☎️ last call, 🛡️ privacy,
         // ℹ️/💾 info). The Dutch words are for launchers older than 1.3.2.
         val lines = cleanBody.lines().map { it.trim() }
         fun section(marker: String) = lines.indexOfFirst { it.startsWith(marker) }.takeIf { it >= 0 }
@@ -313,6 +313,8 @@ class SeniorSession(context: Context, val id: Int, private val scope: CoroutineS
         if (statusLines.isNotEmpty()) newState = newState.copy(remoteStatus = statusLines.joinToString("\n"))
 
         cleanBody.lines().map { it.trim() }.filter { it.startsWith("❌") || it.startsWith("🔒") }.takeIf { it.isNotEmpty() }?.let { newState = newState.copy(problem = it.joinToString("\n")) }
+
+        section("🛑")?.let { newState = newState.copy(sosReply = lines[it]) }
 
         // Reset check
         if (cleanBody == "Locatie:") {
